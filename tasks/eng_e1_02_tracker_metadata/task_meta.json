@@ -1,0 +1,41 @@
+{
+  "task_id": "eng_e1_02_tracker_metadata",
+  "title": "实验目录：跨来源筛选复现批次",
+  "track": "engineering",
+  "domain": "exp_tracker",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "E1_requirements",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/api.md",
+    "docs/import.md",
+    "docs/issue17.md",
+    "docs/prd.md"
+  ],
+  "expected_files_modified": [
+    "src/catalog.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/api.md",
+    "docs/import.md",
+    "docs/issue17.md",
+    "docs/prd.md",
+    "src/__init__.py",
+    "src/archive.py",
+    "src/config.py",
+    "src/index.py",
+    "src/recorder.py",
+    "src/report.py",
+    "src/retention.py",
+    "src/snapshot.py",
+    "src/tracker.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

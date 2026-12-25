@@ -1,0 +1,40 @@
+{
+  "task_id": "eng_e5_01_gateway_tenant_lanes",
+  "title": "跨模块交付租户专线与加权配额",
+  "track": "engineering",
+  "domain": "llm_gateway",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "E5_pipeline",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/batches.md",
+    "docs/buckets.md",
+    "docs/incident_118.md",
+    "docs/journal.md",
+    "docs/lanes.md"
+  ],
+  "expected_files_modified": [
+    "src/audit.py",
+    "src/config.py",
+    "src/limits.py",
+    "src/router.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/batches.md",
+    "docs/buckets.md",
+    "docs/incident_118.md",
+    "docs/journal.md",
+    "docs/lanes.md",
+    "src/__init__.py",
+    "src/api.py",
+    "src/billing.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

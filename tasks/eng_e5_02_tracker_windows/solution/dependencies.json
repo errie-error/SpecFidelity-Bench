@@ -1,0 +1,132 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 默认关闭且只接收非负整数",
+    "test": "test_config"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 零宽度保留旧版报表与追加语义",
+    "test": "test_disabled"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2、P4 最终快照采用每指标最大步原值",
+    "test": "test_dashboard"
+  },
+  {
+    "source": "docs/stream.md",
+    "requirement": "S1 同一 run 共享窗口号",
+    "test": "test_boundary"
+  },
+  {
+    "source": "docs/stream.md",
+    "requirement": "S2 按步与裁剪后名称替换并排序",
+    "test": "test_revisions"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "B1 关闭幂等，按点数返回",
+    "test": "test_validation"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "B2 按批分组，指标名升序，保留原始 last 与 mean",
+    "test": "test_raw_summary"
+  },
+  {
+    "source": "docs/dashboard.md",
+    "requirement": "D1 正宽度仅展示已封窗摘要",
+    "test": "test_round_after_mean"
+  },
+  {
+    "source": "docs/dashboard.md",
+    "requirement": "D2 前缀与 render、report 同步",
+    "test": "test_dashboard"
+  },
+  {
+    "source": "docs/precision.md",
+    "requirement": "F1 先按批计算原值均值再舍入",
+    "test": "test_round_after_mean"
+  },
+  {
+    "source": "docs/precision.md",
+    "requirement": "F2 展示舍入不影响快照原值",
+    "test": "test_dashboard"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P5 lateness 必须是非负严格整数，关闭分窗不得启用回补",
+    "test": "test_lateness_contract"
+  },
+  {
+    "source": "docs/stream.md",
+    "requirement": "S3 跨跳窗仍按窗口号计算含下界的回补范围",
+    "test": "test_late_gap_order"
+  },
+  {
+    "source": "docs/stream.md",
+    "requirement": "S3 撤空尾部不改变当前窗口号",
+    "test": "test_empty_tail_keeps_horizon"
+  },
+  {
+    "source": "docs/corrections.md",
+    "requirement": "C1–2 整批校验优先于范围检查，越界或校验错误无部分写入",
+    "test": "test_correction_atomicity"
+  },
+  {
+    "source": "docs/corrections.md",
+    "requirement": "C3 按裁剪后的键顺序更正，整批净结果决定是否发布",
+    "test": "test_coalesced_republication"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "B3 按窗口号输出各窗当前非空版本，区别于发布时间",
+    "test": "test_late_gap_order"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "B4 撤空发布空列表，补回延续原窗口序号",
+    "test": "test_retract_restore_snapshot"
+  },
+  {
+    "source": "docs/dashboard.md",
+    "requirement": "D3 updates 保留完整发布顺序并格式化各版事件，其他视图仅含生效版本",
+    "test": "test_raw_republication_precision"
+  },
+  {
+    "source": "docs/precision.md",
+    "requirement": "F3 即使显示值不变也按原值重新发布和计算均值",
+    "test": "test_raw_republication_precision"
+  },
+  {
+    "source": "docs/precision.md",
+    "requirement": "F3 快照回退到未撤回的最大步原值，移除全撤指标",
+    "test": "test_retract_restore_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P6 在已有更正单内迁移，封窗再发布与尾部规则不变",
+    "test": "test_transfer_basic_to_gap"
+  },
+  {
+    "source": "docs/corrections.md",
+    "requirement": "C4 迁移目标先于源点校验，源值不能为 null，覆盖项也要通过范围检查",
+    "test": "test_transfer_guards_and_precedence"
+  },
+  {
+    "source": "docs/moves.md",
+    "requirement": "M1 跨普通项和迁移项取最后目标，落选迁移的源点不参与核对和移除",
+    "test": "test_transfer_shadowed_sources_and_refill"
+  },
+  {
+    "source": "docs/moves.md",
+    "requirement": "M2 源点必须唯一，目标只能是空位或同批胜出迁移的源点",
+    "test": "test_transfer_partial_permutations"
+  },
+  {
+    "source": "docs/moves.md",
+    "requirement": "M2 统一核对批前原值，允许跨窗轮换，按整批净结果发布",
+    "test": "test_transfer_cycle_snapshot"
+  }
+]

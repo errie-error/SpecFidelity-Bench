@@ -1,0 +1,277 @@
+--- a/src/config.py
++++ b/src/config.py
+@@ -1,5 +1,6 @@
+ """Configuration boundary for the in-process gateway."""
+ from dataclasses import dataclass
++from itertools import product
+ 
+ 
+ DEFAULT = {
+@@ -34,8 +35,7 @@
+     return value
+ 
+ 
+-def load(raw=None):
+-    data = DEFAULT if raw is None else raw
++def _load_v1(data):
+     routes = {}
+     for model, providers in data["routes"].items():
+         if isinstance(providers, str):
+@@ -57,10 +57,253 @@
+     )
+ 
+ 
++def _load_v2(data):
++    if "models" not in data or not isinstance(data["models"], list):
++        raise ValueError("models")
++
++    routes = {}
++    aliases = {}
++    used = set()
++    for item in data["models"]:
++        if not isinstance(item, dict):
++            raise ValueError("model")
++        if "id" not in item or "chain" not in item:
++            raise ValueError("model")
++        model_id = name(item["id"])
++
++        raw_chain = item["chain"]
++        if not isinstance(raw_chain, list) or not raw_chain:
++            raise ValueError("chain")
++        chain = tuple(dict.fromkeys(name(provider) for provider in raw_chain))
++
++        raw_aka = item.get("aka", [])
++        if not isinstance(raw_aka, list):
++            raise ValueError("aka")
++        aka = [name(alias) for alias in raw_aka]
++
++        if model_id in used:
++            raise ValueError("id")
++        used.add(model_id)
++        for alias in aka:
++            if alias in used:
++                raise ValueError("aka")
++            used.add(alias)
++
++        routes[model_id] = chain
++        for alias in aka:
++            aliases[alias] = model_id
++
++    limits = data.get("limits", {})
++    if not isinstance(limits, dict):
++        raise ValueError("limits")
++    burst = number(limits.get("burst", 10), 1)
++    per_second = number(limits.get("per_second", 1), 0)
++    return Settings(routes, aliases, burst, per_second)
++
++
++def load(raw=None):
++    data = DEFAULT if raw is None else raw
++    if isinstance(data, dict) and "version" in data:
++        version = data["version"]
++        if type(version) is not int or version not in (1, 2):
++            raise ValueError("version")
++        if version == 2:
++            return _load_v2(data)
++    return _load_v1(data)
++
++
+ def dump(settings):
++    aliases_by_model = {model: [] for model in settings.routes}
++    for alias, target in settings.aliases.items():
++        if target in aliases_by_model:
++            aliases_by_model[target].append(alias)
++
+     return {
+-        "routes": {m: list(ps) for m, ps in settings.routes.items()},
+-        "aliases": dict(settings.aliases),
+-        "capacity": settings.capacity,
+-        "refill": settings.refill,
++        "version": 2,
++        "models": [
++            {
++                "id": model,
++                "chain": list(providers),
++                "aka": sorted(aliases_by_model[model]),
++            }
++            for model, providers in settings.routes.items()
++        ],
++        "limits": {
++            "burst": settings.capacity,
++            "per_second": settings.refill,
++        },
+     }
++
++
++def _parse_redirects(redirects):
++    if not isinstance(redirects, list):
++        raise ValueError("redirects")
++    edges = []
++    for item in redirects:
++        if not isinstance(item, dict) or "from" not in item or "to" not in item:
++            raise ValueError("redirects")
++        edges.append((name(item["from"]), name(item["to"])))
++    return edges
++
++
++def _parse_choices(choices):
++    if choices is None:
++        return None
++    if not isinstance(choices, dict):
++        raise ValueError("choices")
++    if not choices:
++        return None
++
++    options = {}
++    for raw_source, raw_candidates in choices.items():
++        source = name(raw_source)
++        if source in options:
++            raise ValueError("choices")
++        if not isinstance(raw_candidates, list) or not raw_candidates:
++            raise ValueError("choices")
++        options[source] = tuple(name(candidate) for candidate in raw_candidates)
++    return options
++
++
++def _add_edge(adj, nodes, source, target):
++    nodes.add(source)
++    nodes.add(target)
++    adj.setdefault(source, set()).add(target)
++
++
++def _finish_graph(route_ids, route_set, route_chains, nodes, adj, choice_sources):
++    state = {}
++
++    def visit(node):
++        state[node] = 1
++        for nxt in adj.get(node, ()):
++            mark = state.get(nxt, 0)
++            if mark == 1:
++                raise ValueError("cycle")
++            if mark == 0:
++                visit(nxt)
++        state[node] = 2
++
++    for node in nodes:
++        if state.get(node, 0) == 0:
++            visit(node)
++
++    terminal = {}
++
++    def resolve(node):
++        if node in terminal:
++            return terminal[node]
++        targets = adj.get(node)
++        if not targets:
++            if node not in route_set:
++                raise ValueError("dangling")
++            terminal[node] = node
++            return node
++        result = None
++        for nxt in targets:
++            endpoint = resolve(nxt)
++            if result is None:
++                result = endpoint
++            elif result != endpoint:
++                raise ValueError("conflict")
++        terminal[node] = result
++        return result
++
++    finals = {node: resolve(node) for node in nodes}
++
++    for route_id in route_ids:
++        if adj.get(route_id):
++            endpoint = finals[route_id]
++            if route_chains[route_id] != route_chains[endpoint]:
++                raise ValueError("chain")
++
++    if choice_sources:
++        counts = {}
++        for source in choice_sources:
++            endpoint = finals[source]
++            counts[endpoint] = counts.get(endpoint, 0) + 1
++            if counts[endpoint] > 2:
++                raise ValueError("handoff")
++
++    return finals
++
++
++def _publish(settings, finals):
++    route_ids = list(settings.routes)
++    slots = {}
++    for index, route_id in enumerate(route_ids):
++        endpoint = finals[route_id]
++        if endpoint not in slots or index < slots[endpoint]:
++            slots[endpoint] = index
++
++    active = [route_id for route_id in route_ids if finals[route_id] == route_id]
++    active.sort(key=lambda route_id: slots[route_id])
++
++    aka = {endpoint: set() for endpoint in active}
++    for node, endpoint in finals.items():
++        if node != endpoint:
++            aka[endpoint].add(node)
++
++    merged_routes = {route_id: settings.routes[route_id] for route_id in active}
++    merged_aliases = {}
++    for endpoint in active:
++        for alias in sorted(aka[endpoint]):
++            merged_aliases[alias] = endpoint
++    return dump(Settings(
++        merged_routes,
++        merged_aliases,
++        settings.capacity,
++        settings.refill,
++    ))
++
++
++def migrate(raw, redirects, *, choices=None):
++    settings = load(raw)
++    redirect_edges = _parse_redirects(redirects)
++    options = _parse_choices(choices)
++
++    route_ids = list(settings.routes)
++    route_set = set(route_ids)
++    base_nodes = set(route_ids)
++    base_adj = {}
++    for source, target in settings.aliases.items():
++        _add_edge(base_adj, base_nodes, source, target)
++    for source, target in redirect_edges:
++        _add_edge(base_adj, base_nodes, source, target)
++
++    if options is None:
++        finals = _finish_graph(
++            route_ids, route_set, settings.routes,
++            base_nodes, base_adj, (),
++        )
++        return _publish(settings, finals)
++
++    sources = list(options)
++    ordered_sources = sorted(sources)
++    best_key = None
++    best_finals = None
++    for positions in product(*(range(len(options[source])) for source in sources)):
++        cost = sum(positions)
++
++        adj = {node: set(targets) for node, targets in base_adj.items()}
++        nodes = set(base_nodes)
++        for source, position in zip(sources, positions):
++            _add_edge(adj, nodes, source, options[source][position])
++
++        try:
++            finals = _finish_graph(
++                route_ids, route_set, settings.routes,
++                nodes, adj, sources,
++            )
++        except ValueError:
++            continue
++
++        final_sequence = tuple(finals[source] for source in ordered_sources)
++        key = (cost, final_sequence)
++        if best_key is None or key < best_key:
++            best_key = key
++            best_finals = finals
++
++    if best_finals is None:
++        raise ValueError("handoff")
++    return _publish(settings, best_finals)

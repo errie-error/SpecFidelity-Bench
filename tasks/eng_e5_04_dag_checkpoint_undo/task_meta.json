@@ -1,0 +1,44 @@
+{
+  "task_id": "eng_e5_04_dag_checkpoint_undo",
+  "title": "DAG 失败恢复：依赖约束下的补偿与重发",
+  "track": "engineering",
+  "domain": "dag_runner",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "E5_pipeline",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/checkpoint.md",
+    "docs/fairness.md",
+    "docs/incident.md",
+    "docs/options.md",
+    "docs/receipts.md",
+    "docs/recovery.md"
+  ],
+  "expected_files_modified": [
+    "src/config.py",
+    "src/runner.py",
+    "src/store.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/checkpoint.md",
+    "docs/fairness.md",
+    "docs/incident.md",
+    "docs/options.md",
+    "docs/receipts.md",
+    "docs/recovery.md",
+    "src/__init__.py",
+    "src/cancel.py",
+    "src/executor.py",
+    "src/graph.py",
+    "src/ledger.py",
+    "src/policy.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

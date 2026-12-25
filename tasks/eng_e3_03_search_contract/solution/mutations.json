@@ -1,0 +1,26 @@
+[
+  {
+    "id": "enum_as_score",
+    "file": "src/ranking.py",
+    "old": "type(hit.score) is not int and (\n            type(hit.score) is not float or not isfinite(hit.score)",
+    "new": "(not isinstance(hit.score, int) or isinstance(hit.score, bool)) and (\n            type(hit.score) is not float or not isfinite(hit.score)",
+    "test": "test_score_type_identity",
+    "reason": "只特判 bool 却接受其他整型子类，将状态枚举误作检索分数。"
+  },
+  {
+    "id": "last_equal_representative",
+    "file": "src/ranking.py",
+    "old": "key < winners[hit.doc_id][0]",
+    "new": "key <= winners[hit.doc_id][0]",
+    "test": "test_near_ties",
+    "reason": "同文档同桶同片号错误保留后到对象。"
+  },
+  {
+    "id": "raw_score_order",
+    "file": "src/ranking.py",
+    "old": "-round(hit.score, 6)",
+    "new": "-hit.score",
+    "test": "test_rounded_global_cutoff",
+    "reason": "按原分而非六位舍入分截断，跨文档近似同分次序错误。"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/bulletin.md",
+    "docs/review.md",
+    "docs/rfc.md",
+    "docs/rollout.md",
+    "src/__init__.py",
+    "src/budget.py",
+    "src/engine.py",
+    "src/journal.py",
+    "src/match.py",
+    "src/model.py",
+    "src/policy.py",
+    "src/replay.py",
+    "src/settings.py",
+    "src/table.py",
+    "tests_public/test_smoke.py"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/machine.md",
+    "docs/wire.md",
+    "src/__init__.py",
+    "src/cancel.py",
+    "src/config.py",
+    "src/executor.py",
+    "src/graph.py",
+    "src/policy.py",
+    "src/runner.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ]
+}

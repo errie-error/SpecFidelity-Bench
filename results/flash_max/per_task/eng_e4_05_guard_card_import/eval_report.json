@@ -1,0 +1,150 @@
+{
+  "task_id": "eng_e4_05_guard_card_import",
+  "passed": true,
+  "started": "2026-12-25T09:03:13.608372+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 244.363,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 23,
+  "hidden_total": 23,
+  "items": {
+    "tests_public/test_smoke.py::test_card_precedes_preview": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_team_allowance": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_replay_diff": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_archive": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_legacy_diagnostics": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_expand": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_slot_collision": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_validate": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_atomic_reload": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_preview_delta": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_handwritten_override_keeps_slot": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_parallel_edits_merge_by_business_item": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_snapshot_shrink_is_scoped": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_recreated_slot_changes_preview_only": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stale_batch_conflicts_are_atomic": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_unchanged_baseline_does_not_resurrect": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_snapshot_diagnostics_precede_conflict": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_resume_from_every_export_boundary": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_batch_delta_uses_live_and_normalized_order": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_numbered_tail_reintroduced_by_export": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_interleaved_edits_delete_and_readd": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_basic_sync_preview_and_install": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_opposite_ends_and_retarget": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_global_slot_tie_after_pack_shrink": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_priority_cycles_and_error_precedence": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_all_small_priority_merges": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 21,
+  "prompt_tokens": 1041673,
+  "completion_tokens": 68859,
+  "reasoning_tokens": 38877,
+  "seconds": 244.795
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "reverse_history_scan",
+    "file": "src/index.py",
+    "old": "offset = self._heads.get(run, {}).get(str(step))\n        return deepcopy(self._rows[offset]) if offset is not None else None",
+    "new": "for row in reversed(self._rows):\n            if row[\"run\"] == run and row[\"step\"] == step:\n                return deepcopy(row) if row[\"path\"] is not None else None\n        return None",
+    "test": "test_lookup_work",
+    "reason": "保留旧版倒序扫描，正确结果掩盖查询随历史长度增长。"
+  },
+  {
+    "id": "omit_empty_runs",
+    "file": "src/index.py",
+    "old": "\"heads\": self._heads",
+    "new": "\"heads\": {k: v for k, v in self._heads.items() if v}",
+    "test": "test_upgrade",
+    "reason": "导出时误删无活跃步的 run。"
+  },
+  {
+    "id": "lexical_step_sort",
+    "file": "src/index.py",
+    "old": "sorted(map(int, self._heads.get(run, {})))",
+    "new": "map(int, sorted(self._heads.get(run, {})))",
+    "test": "test_resurrection",
+    "reason": "按十进制字符串排序而非按数值排序。"
+  },
+  {
+    "id": "forget_local_delete",
+    "file": "src/index.py",
+    "old": "if key in local:",
+    "new": "if key in local and self._rows[local[key]][\"path\"] is not None:",
+    "test": "test_prune_vs_remote",
+    "reason": "只用活跃键判定本地是否写过，导致旧分支覆盖清理产生的墓碑。"
+  },
+  {
+    "id": "import_only_tips",
+    "file": "src/index.py",
+    "old": "for row in remote._rows[cursor:]:",
+    "new": "for row in (entry[\"row\"] for entry in remote.changes(cursor)):",
+    "test": "test_merge_history_and_retry",
+    "reason": "把变更摘要当作完整日志重放，丢失接纳键中途覆盖和删除记录。"
+  },
+  {
+    "id": "resolve_equal_earlier_rows",
+    "file": "src/index.py",
+    "old": "row is remote._rows[tips[key]]",
+    "new": "row == remote._rows[tips[key]]",
+    "test": "test_transfer_interleaved_audit_and_retry",
+    "reason": "按末行内容定位归并位置，重复写入相同内容时提前且重复追加归并记录。"
+  },
+  {
+    "id": "treat_null_as_missing",
+    "file": "src/index.py",
+    "old": "if value is not _MISSING:",
+    "new": "if value is not _MISSING and value is not None:",
+    "test": "test_transfer_new_objects_and_null",
+    "reason": "将扩展字段中的显式 null 误作删除，丢失嵌套标注。"
+  }
+]

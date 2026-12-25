@@ -1,0 +1,67 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 上游全失败也只扣一次且不退费。",
+    "test": "test_failed_attempts_still_charged"
+  },
+  {
+    "source": "docs/lanes.md",
+    "requirement": "C3 命中规范模型后稳定前移首选，不影响其他租户。",
+    "test": "test_stable_promotion"
+  },
+  {
+    "source": "docs/buckets.md",
+    "requirement": "Q1–Q2 按加权缺口向上取整，超容量不返回等待秒数。",
+    "test": "test_weighted_wait"
+  },
+  {
+    "source": "docs/journal.md",
+    "requirement": "J1 回退后 first 仍是计划首选，逐行保留原序列化格式。",
+    "test": "test_fallback_journal_format"
+  },
+  {
+    "source": "docs/incident_118.md",
+    "requirement": "T1 租户键不能去空白或折叠大小写。",
+    "test": "test_exact_tenant_routing"
+  },
+  {
+    "source": "docs/incident_118.md",
+    "requirement": "T2 省略倍率与显式倍率 1 命中后均需专桶。",
+    "test": "test_exact_tenant_buckets"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4 在线请求和离线预占在同一网关争用真实额度。",
+    "test": "test_pending_refill_ceiling"
+  },
+  {
+    "source": "docs/batches.md",
+    "requirement": "B2 先校验整批，失败不保留批次，重复键优先处理。",
+    "test": "test_batch_validation_before_quota"
+  },
+  {
+    "source": "docs/batches.md",
+    "requirement": "B1/B3 保留独立的排队内容和终态回执，回放不产生副作用。",
+    "test": "test_detached_terminal_replay"
+  },
+  {
+    "source": "docs/buckets.md",
+    "requirement": "Q3 同桶合计，跨桶原子准入，等待取最大缺口时间，不可恢复优先。",
+    "test": "test_atomic_mixed_bucket_wait"
+  },
+  {
+    "source": "docs/buckets.md",
+    "requirement": "Q4 先按原预占上限回填再移除预占，新增空间不追溯回填。",
+    "test": "test_settle_after_idle_interval"
+  },
+  {
+    "source": "docs/journal.md",
+    "requirement": "J2 仅记录已发送项，逐行写入批次键、实际消费和尾部释放之后的余额。",
+    "test": "test_partial_batch_settlement"
+  },
+  {
+    "source": "docs/incident_118.md",
+    "requirement": "T1–T2 同批次号的精确租户使用不同专线，单位倍率仍隔离。",
+    "test": "test_batch_namespace_and_lane_choice"
+  }
+]

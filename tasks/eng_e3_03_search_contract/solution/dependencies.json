@@ -1,0 +1,22 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1：零容量仍验到首错，后续元素不消费。",
+    "test": "test_zero_validation"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2：选出代表后再排序截断并保留原对象。",
+    "test": "test_near_ties"
+  },
+  {
+    "source": "docs/errors.md",
+    "requirement": "E2–E3：内建数值类型须按身份判定，子类分数报错并定位。",
+    "test": "test_score_type_identity"
+  },
+  {
+    "source": "docs/order.md",
+    "requirement": "O1–O2：同一六位分数桶按原始 ID 排序，禁止原分破平。",
+    "test": "test_rounded_global_cutoff"
+  }
+]

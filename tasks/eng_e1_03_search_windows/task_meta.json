@@ -1,0 +1,40 @@
+{
+  "task_id": "eng_e1_03_search_windows",
+  "title": "检索片段：段落隔离与停用词窗口",
+  "track": "engineering",
+  "domain": "hybrid_search",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "E1_requirements",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/analyzer.md",
+    "docs/display.md",
+    "docs/import.md",
+    "docs/issue.md"
+  ],
+  "expected_files_modified": [
+    "src/parser.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/analyzer.md",
+    "docs/display.md",
+    "docs/import.md",
+    "docs/issue.md",
+    "src/__init__.py",
+    "src/config.py",
+    "src/index.py",
+    "src/models.py",
+    "src/ranking.py",
+    "src/scoring.py",
+    "src/service.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "eng_e1_04_dag_branch_deadline",
+  "title": "DAG 调度：条件分支与排队时限",
+  "track": "engineering",
+  "domain": "dag_runner",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "E1_requirements",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/api.md",
+    "docs/issue-27.md",
+    "docs/prd.md",
+    "docs/rollout.md"
+  ],
+  "expected_files_modified": [
+    "src/policy.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/api.md",
+    "docs/issue-27.md",
+    "docs/prd.md",
+    "docs/rollout.md",
+    "src/__init__.py",
+    "src/cancel.py",
+    "src/config.py",
+    "src/executor.py",
+    "src/graph.py",
+    "src/ledger.py",
+    "src/runner.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

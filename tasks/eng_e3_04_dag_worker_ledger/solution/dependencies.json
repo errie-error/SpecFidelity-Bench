@@ -1,0 +1,17 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P3：历史键冲突先于未知节点和事件错误判定。",
+    "test": "test_priority"
+  },
+  {
+    "source": "docs/machine.md",
+    "requirement": "T1：失败态仅可重试，终态无出边。",
+    "test": "test_edge_matrix"
+  },
+  {
+    "source": "docs/wire.md",
+    "requirement": "W1/W2：旧键回执也应隔离，订阅内容与当前投影不受影响。",
+    "test": "test_replay_isolation"
+  }
+]

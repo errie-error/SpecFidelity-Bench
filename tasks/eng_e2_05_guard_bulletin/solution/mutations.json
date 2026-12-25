@@ -1,0 +1,26 @@
+[
+  {
+    "id": "alias_unweighted",
+    "file": "src/defaults.py",
+    "old": "job.units * 2 > 4",
+    "new": "job.units * (2 if job.tool == \"proof\" else 1) > 4",
+    "test": "test_sheet_over_cap",
+    "reason": "计量阶段按入口原名选费率，漏掉试印别名。"
+  },
+  {
+    "id": "exclude_demo_subteams",
+    "file": "src/defaults.py",
+    "old": "job.team in (\"lab/\", \"lab/demo\")",
+    "new": "job.team == \"lab/\" or job.team.startswith(\"lab/demo\")",
+    "test": "test_demo_scope",
+    "reason": "把精确演示队排除误作整棵子队树排除。"
+  },
+  {
+    "id": "inclusive_freeze_end",
+    "file": "src/defaults.py",
+    "old": "20 <= job.tick % 24 < 22",
+    "new": "20 <= job.tick % 24 <= 22",
+    "test": "test_freeze_clock",
+    "reason": "沿用旧公告的闭区间，未执行发布计划的右端开放。"
+  }
+]

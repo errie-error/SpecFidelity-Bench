@@ -1,0 +1,165 @@
+{
+  "task_id": "eng_e5_04_dag_checkpoint_undo",
+  "passed": true,
+  "started": "2026-12-25T09:04:23.269075+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 321.697,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 25,
+  "hidden_total": 25,
+  "items": {
+    "tests_public/test_smoke.py::test_resume_sum": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_worker_and_operator": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_retry_budget": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_cycle": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_switch": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_trip": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_reverse": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_each_cut": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_last_failure": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transient": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_legacy": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_version_type": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_canonical_undo_error": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_parent_order_across_restart": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_undo_budget_at_startup": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_lost_ack_uses_one_business_key": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_mixed_recovery_every_boundary": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_retry_rebuilds_isolated_arguments": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_same_message_distinct_terminal_errors": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_resume_pending_from_wire": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_history_cannot_skip_or_replay_work": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_history_matches_operator_protocol": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_timeout_then_permanent_from_snapshot": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_forward_retry_before_rollback": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_basic_independent_release": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_block_through_cached_and_unmanaged": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_multiple_unconfirmed_receipts": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_replay_requires_exact_ready_winner": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_all_small_schedules": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 21,
+  "prompt_tokens": 1239951,
+  "completion_tokens": 76164,
+  "reasoning_tokens": 63897,
+  "seconds": 322.176
+}

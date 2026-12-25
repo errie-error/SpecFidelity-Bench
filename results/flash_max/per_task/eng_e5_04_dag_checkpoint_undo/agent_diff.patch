@@ -1,0 +1,351 @@
+--- a/src/config.py
++++ b/src/config.py
+@@ -9,7 +9,13 @@
+ 
+ def settings(options):
+     options = options or {}
++    retries = natural(options.get("retries", 0), "retries")
++    cache = bool(options.get("cache", True))
++    rollback = options.get("rollback", False)
++    if type(rollback) is not bool:
++        raise ValueError("rollback")
+     return {
+-        "retries": natural(options.get("retries", 0), "retries"),
+-        "cache": bool(options.get("cache", True)),
++        "retries": retries,
++        "cache": cache,
++        "rollback": rollback,
+     }
+--- a/src/runner.py
++++ b/src/runner.py
+@@ -1,4 +1,6 @@
+ """Serial driver. Step boundaries are safe points for checkpointing."""
++from copy import deepcopy
++
+ from .config import natural, settings
+ from .executor import Executor
+ from .graph import Graph
+@@ -6,15 +8,188 @@
+ from .store import Journal
+ 
+ 
++_LEGACY_UNDO_KEYS = frozenset(("node", "error"))
++_RECEIPT_UNDO_KEYS = frozenset(("node", "error", "attempt", "retry"))
++
++
++def _canonical(value):
++    """Canonical JSON-native output ordering used while rollback is enabled."""
++    if isinstance(value, dict):
++        return {key: _canonical(value[key]) for key in sorted(value)}
++    if isinstance(value, list):
++        return [_canonical(item) for item in value]
++    return deepcopy(value)
++
++
++def _undo_declaration(job):
++    undo = job.get("undo")
++    if undo is None:
++        return None
++    if isinstance(undo, dict):
++        return {
++            "style": "receipt",
++            "op": undo.get("op"),
++            "retries": undo.get("retries"),
++        }
++    return {"style": "legacy", "op": undo, "retries": None}
++
++
+ class Runner:
+     def __init__(self, jobs, options=None, plugins=None, cache=None, snapshot=None):
++        raw_options = options or {}
+         self.graph = Graph(jobs)
+         self.options = settings(options)
+-        self.executor = Executor(plugins)
++        self.log = Journal(snapshot)
+         self.cache = {} if cache is None else cache
+-        self.log = Journal(snapshot)
++        self._fair = bool(
++            self.options["rollback"] and raw_options.get("undo_order") == "fair"
++        )
++
++        if self.options["rollback"]:
++            self._validate_undo_budgets()
+         if tuple(self.log.index) != self.graph.order[:len(self.log.rows)]:
+             raise ValueError("invalid prefix")
++        if self.options["rollback"] and self.log.undo:
++            self._validate_undo_history()
++        self.executor = Executor(plugins)
++
++    def _validate_undo_budgets(self):
++        for job in self.graph.jobs.values():
++            undo = job.get("undo")
++            if isinstance(undo, dict):
++                retries = undo.get("retries")
++                if type(retries) is not int or retries < 0:
++                    raise ValueError("undo.retries")
++
++    def _undo_candidates(self):
++        """Build the R1 candidate set in reverse forward settlement order."""
++        candidates = []
++        for index in range(len(self.log.rows) - 1, -1, -1):
++            row = self.log.rows[index]
++            if row["state"] != "ok":
++                continue
++            decl = _undo_declaration(self.graph.jobs[row["node"]])
++            if decl is None:
++                continue
++            candidate = {
++                "node": row["node"],
++                "row": row,
++                "forward_index": index,
++                "style": decl["style"],
++                "op": decl["op"],
++                "retries": decl["retries"],
++                "attempts": 0,
++                "finalized": False,
++                "last_error": None,
++                "descendants": set(),
++            }
++            candidates.append(candidate)
++        if self._fair:
++            for candidate in candidates:
++                candidate["descendants"] = self._graph_descendants(candidate["node"])
++        return candidates
++
++    def _graph_descendants(self, name):
++        seen = set()
++        stack = list(self.graph.children.get(name, ()))
++        while stack:
++            child = stack.pop()
++            if child in seen:
++                continue
++            seen.add(child)
++            stack.extend(self.graph.children.get(child, ()))
++        return seen
++
++    def _select_undo(self, candidates):
++        if self._fair:
++            unfinalized = [c for c in candidates if not c["finalized"]]
++            ready = []
++            for candidate in unfinalized:
++                descendants = candidate["descendants"]
++                if any(
++                    not other["finalized"] and other["node"] in descendants
++                    for other in unfinalized
++                    if other is not candidate
++                ):
++                    continue
++                ready.append(candidate)
++            if not ready:
++                return None
++            return min(
++                ready,
++                key=lambda c: (c["attempts"], -c["forward_index"]),
++            )
++        for candidate in candidates:
++            if not candidate["finalized"]:
++                return candidate
++        return None
++
++    def _validate_undo_history(self):
++        if not self.log.rows or self.log.rows[-1]["state"] != "failed":
++            raise ValueError("undo history")
++
++        candidates = self._undo_candidates()
++        for record in self.log.undo:
++            if not isinstance(record, dict):
++                raise ValueError("undo history")
++            expected = self._select_undo(candidates)
++            if expected is None:
++                raise ValueError("undo history")
++
++            keys = frozenset(record.keys())
++            if expected["style"] == "legacy":
++                if keys != _LEGACY_UNDO_KEYS:
++                    raise ValueError("undo history")
++            else:
++                if keys != _RECEIPT_UNDO_KEYS:
++                    raise ValueError("undo history")
++
++            if record["node"] != expected["node"]:
++                raise ValueError("undo history")
++            error = record["error"]
++            if error is not None and type(error) is not str:
++                raise ValueError("undo history")
++
++            if expected["style"] == "legacy":
++                expected["attempts"] += 1
++                expected["finalized"] = True
++                expected["last_error"] = None
++                continue
++
++            attempt = record["attempt"]
++            retry = record["retry"]
++            if type(attempt) is not int:
++                raise ValueError("undo history")
++            if attempt != expected["attempts"] + 1:
++                raise ValueError("undo history")
++            if type(retry) is not bool:
++                raise ValueError("undo history")
++            if retry:
++                if type(error) is not str:
++                    raise ValueError("undo history")
++                if attempt > expected["retries"]:
++                    raise ValueError("undo history")
++                expected["last_error"] = error
++            else:
++                expected["finalized"] = True
++                expected["last_error"] = None
++            expected["attempts"] += 1
++
++    def _prepare_undo_state(self):
++        candidates = self._undo_candidates()
++        by_node = {candidate["node"]: candidate for candidate in candidates}
++        for record in self.log.undo:
++            candidate = by_node[record["node"]]
++            candidate["attempts"] += 1
++            if candidate["style"] == "legacy":
++                candidate["finalized"] = True
++                candidate["last_error"] = None
++            elif record["retry"]:
++                candidate["last_error"] = record["error"]
++            else:
++                candidate["finalized"] = True
++                candidate["last_error"] = None
++        return candidates
+ 
+     def _execute(self, job, deps):
+         limit = natural(job.get("retries", self.options["retries"]), "retries")
+@@ -28,7 +203,7 @@
+             else:
+                 return "ok", value, attempt
+ 
+-    def step(self):
++    def _forward_step(self, canonicalize):
+         cursor = len(self.log.rows)
+         if cursor == len(self.graph.order):
+             return False
+@@ -40,11 +215,67 @@
+         if action == "skip":
+             result = "skipped", None, 0
+         elif self.options["cache"] and name in self.cache:
+-            result = "cached", self.cache[name], 0
++            value = self.cache[name]
++            if canonicalize:
++                value = _canonical(value)
++            result = "cached", value, 0
+         else:
+             result = self._execute(job, deps)
++            if canonicalize and result[0] == "ok":
++                result = "ok", _canonical(result[1]), result[2]
+         self.log.append(name, *result)
+         return True
++
++    def _compensation_step(self):
++        candidates = self._prepare_undo_state()
++        candidate = self._select_undo(candidates)
++        if candidate is None:
++            return False
++
++        node = candidate["node"]
++        attempt = candidate["attempts"] + 1
++        deps = self.graph.parents[node]
++        inputs = self.log.inputs(deps)
++
++        if candidate["style"] == "legacy":
++            payload = deepcopy(candidate["row"]["value"])
++        else:
++            failed_node = next(
++                row["node"] for row in self.log.rows if row["state"] == "failed"
++            )
++            payload = {
++                "key": [failed_node, node],
++                "attempt": attempt,
++                "result": deepcopy(candidate["row"]["value"]),
++                "last_error": candidate["last_error"],
++            }
++
++        error = None
++        retry = False
++        try:
++            undo_job = {"op": candidate["op"], "value": payload}
++            self.executor.run(undo_job, inputs)
++        except Exception as exc:
++            error = str(exc)
++            if (
++                candidate["style"] == "receipt"
++                and isinstance(exc, TimeoutError)
++                and attempt <= candidate["retries"]
++            ):
++                retry = True
++
++        if candidate["style"] == "legacy":
++            self.log.append_undo(node, error)
++        else:
++            self.log.append_undo(node, error, attempt=attempt, retry=retry)
++        return True
++
++    def step(self):
++        if self.options["rollback"]:
++            if any(row["state"] == "failed" for row in self.log.rows):
++                return self._compensation_step()
++            return self._forward_step(canonicalize=True)
++        return self._forward_step(canonicalize=False)
+ 
+     def run(self):
+         while self.step():
+--- a/src/store.py
++++ b/src/store.py
+@@ -1,18 +1,27 @@
+ """Portable JSON checkpoints. One entry per settled job."""
+ from copy import deepcopy
+ import json
++
++
++_MISSING = object()
+ 
+ 
+ class Journal:
+     def __init__(self, snapshot=None):
+         self.rows = []
+         self.index = {}
++        self.undo = []
+         if snapshot is not None:
+             data = json.loads(snapshot)
+-            if data["version"] != 1:
++            if not isinstance(data, dict):
++                raise ValueError("version")
++            version = data.get("version", _MISSING)
++            if type(version) is not int or version not in (1, 2):
+                 raise ValueError("version")
+             for row in data["rows"]:
+                 self.append(**row)
++            if version == 2:
++                self.undo = deepcopy(data["undo"])
+ 
+     def append(self, node, state, value, attempts):
+         if node in self.index:
+@@ -21,6 +30,13 @@
+         self.rows.append(row)
+         self.index[node] = row
+ 
++    def append_undo(self, node, error, attempt=_MISSING, retry=_MISSING):
++        record = {"node": node, "error": deepcopy(error)}
++        if attempt is not _MISSING or retry is not _MISSING:
++            record["attempt"] = attempt
++            record["retry"] = retry
++        self.undo.append(record)
++
+     def inputs(self, names):
+         return {name: deepcopy(self.index[name]["value"]) for name in names}
+ 
+@@ -28,5 +44,8 @@
+         return {row["node"]: row["state"] for row in self.rows}
+ 
+     def dump(self):
+-        data = {"version": 1, "rows": self.rows}
++        if self.undo:
++            data = {"version": 2, "rows": self.rows, "undo": self.undo}
++        else:
++            data = {"version": 1, "rows": self.rows}
+         return json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))

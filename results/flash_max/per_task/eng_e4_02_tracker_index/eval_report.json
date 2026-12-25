@@ -1,0 +1,140 @@
+{
+  "task_id": "eng_e4_02_tracker_index",
+  "passed": true,
+  "started": "2026-12-25T08:57:50.030981+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 322.997,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 23,
+  "hidden_total": 23,
+  "items": {
+    "tests_public/test_smoke.py::test_run": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_upgrade": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_rebuild": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_resurrection": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_versions": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_isolation": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_prune": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_roundtrip": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_lookup_work": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_corrupt_heads": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_change_feed": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_cursor_boundary": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_branch_ancestry": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_merge_history_and_retry": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_prune_vs_remote": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_tombstone_winners": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_atomic_branch_conflict": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_rebase_after_mixed_winners": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_late_conflict_then_repair": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_basic_disjoint_fields": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_interleaved_audit_and_retry": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_atomic_identity_and_structure": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_new_objects_and_null": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_leaf_edit_matrix": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 22,
+  "prompt_tokens": 1247402,
+  "completion_tokens": 89578,
+  "reasoning_tokens": 55676,
+  "seconds": 323.535
+}

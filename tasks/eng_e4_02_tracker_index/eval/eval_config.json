@@ -1,0 +1,21 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/fields.md",
+    "docs/layout.md",
+    "docs/legacy.md",
+    "docs/merge.md",
+    "src/__init__.py",
+    "src/archive.py",
+    "src/catalog.py",
+    "src/config.py",
+    "src/recorder.py",
+    "src/report.py",
+    "src/retention.py",
+    "src/snapshot.py",
+    "src/tracker.py",
+    "tests_public/test_smoke.py"
+  ]
+}

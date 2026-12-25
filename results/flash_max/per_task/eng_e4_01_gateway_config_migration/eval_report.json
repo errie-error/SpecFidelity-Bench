@@ -1,0 +1,160 @@
+{
+  "task_id": "eng_e4_01_gateway_config_migration",
+  "passed": true,
+  "started": "2026-12-25T08:57:50.047084+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 526.216,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 25,
+  "hidden_total": 25,
+  "items": {
+    "tests_public/test_smoke.py::test_default_route_and_usage": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_legacy_quota": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_basic_stream": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_canonical_dump": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_version_gate": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_v2_only": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_fixed_point": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_reject_bad_catalog": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_old_runtime": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_detached_snapshot": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_empty_provider_chain": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_same_record_alias_collision": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_catalog_limit_domain": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_catalog_container_and_names": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_convergent_archive_replay": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_migration_live_traffic": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_terminal_conflicts_even_equal_routes": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_unreachable_or_cyclic_history": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_retired_chain_order": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_v1_key_collisions_before_merge": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_migration_input_boundary": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_overlapping_archive_diamonds": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_two_release_slot_inheritance": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_basic_ranked_retirement": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_total_cost_beats_first_fit": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_tie_uses_published_ids": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_joint_graph_and_rejection": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_exhaustive_terminal_assignments": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 20,
+  "prompt_tokens": 1221948,
+  "completion_tokens": 124350,
+  "reasoning_tokens": 105548,
+  "seconds": 526.617
+}

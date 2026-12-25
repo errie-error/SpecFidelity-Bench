@@ -1,0 +1,26 @@
+[
+  {
+    "id": "discard_terminal_error",
+    "file": "src/router.py",
+    "old": "                return Outcome(status, provider, body, attempts)",
+    "new": "                return Outcome(status, provider, body if status < 400 else None, attempts)",
+    "test": "test_terminal_error_body",
+    "reason": "提前返回时只保留成功响应内容，丢弃上游错误体。"
+  },
+  {
+    "id": "fallback_on_internal_error",
+    "file": "src/router.py",
+    "old": "status not in (429, 502, 503, 504)",
+    "new": "status not in (429, 500, 502, 503, 504)",
+    "test": "test_terminal_set",
+    "reason": "误用评审版可恢复集合，遇到 500 继续切换。"
+  },
+  {
+    "id": "stale_chain_budget",
+    "file": "src/router.py",
+    "old": "len(attempts) == 4",
+    "new": "len(attempts) == 3",
+    "test": "test_global_cap",
+    "reason": "沿用 ADR 的三次上限，截断第四次合法调用。"
+  }
+]

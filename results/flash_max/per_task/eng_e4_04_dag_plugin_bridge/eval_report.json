@@ -1,0 +1,170 @@
+{
+  "task_id": "eng_e4_04_dag_plugin_bridge",
+  "passed": true,
+  "started": "2026-12-25T08:57:50.083385+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 339.319,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 26,
+  "hidden_total": 26,
+  "items": {
+    "tests_public/test_smoke.py::test_resume_sum": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_worker_and_operator": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_retry_budget": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "tests_public/test_smoke.py::test_cycle": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_hybrid": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_late_routes": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_broken_routes": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_handler_error": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_retry_context": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_old_manifest": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_direct_collect": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_collect_override": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_old_callback": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_collect_nested_isolation": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_bound_sdk_callback": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_legacy_bind_before_call": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_management_method_is_not_a_job": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_intersection_per_route": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_declared_but_missing_capability": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_route_errors_precede_rejection": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_retry_renegotiates_after_failover": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_denied_route_in_runner": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_shared_client_redeclares_versions": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_retry_switches_to_builtin_collect": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_basic_choose_cheaper_site": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_nested_total_and_tie": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_revisit_shared_suffix": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_diagnostics_after_backtracking": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_reprice_and_renegotiate_between_attempts": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_transfer_flat_quotes_oracle": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 21,
+  "prompt_tokens": 1030509,
+  "completion_tokens": 82942,
+  "reasoning_tokens": 66538,
+  "seconds": 339.8
+}

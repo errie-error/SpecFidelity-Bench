@@ -1,0 +1,57 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 零预算取消最新保障",
+    "test": "test_zero"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 最新项抵一个普通名额",
+    "test": "test_budget"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 交错登记仍按输入顺序输出",
+    "test": "test_interleaved_quotas"
+  },
+  {
+    "source": "docs/rfc.md",
+    "requirement": "R1 负配额错误码",
+    "test": "test_prune"
+  },
+  {
+    "source": "docs/rfc.md",
+    "requirement": "R2 最新并列取最小字符串 ID",
+    "test": "test_latest_tie"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "C1 各 run 的未锁定项分别选最新",
+    "test": "test_interleaved_quotas"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "C2 同分先按步降序再按 ID 升序",
+    "test": "test_score_ties"
+  },
+  {
+    "source": "docs/adr.md",
+    "requirement": "D1 锁定项不抵扣预算",
+    "test": "test_scopes"
+  },
+  {
+    "source": "docs/adr.md",
+    "requirement": "D2 低档仍可补齐空位",
+    "test": "test_delayed_scores"
+  },
+  {
+    "source": "docs/scoring.md",
+    "requirement": "Q1 非有限值不可用，不区分无穷符号",
+    "test": "test_backfill"
+  },
+  {
+    "source": "docs/scoring.md",
+    "requirement": "Q1–2 缺字段与 None 同档且低于负数",
+    "test": "test_delayed_scores"
+  }
+]

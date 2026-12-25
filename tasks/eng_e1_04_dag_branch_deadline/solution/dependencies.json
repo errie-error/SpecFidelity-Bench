@@ -1,0 +1,27 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1：依赖未齐也必须先裁决超时。",
+    "test": "test_positive_deadline_live"
+  },
+  {
+    "source": "docs/api.md",
+    "requirement": "A1：取消、跳过、父超时均已结束但不算业务失败。",
+    "test": "test_failure_class"
+  },
+  {
+    "source": "docs/prd.md",
+    "requirement": "B1：即便已观察到失败，三种分支也必须等待全部父节点结束。",
+    "test": "test_still_retrying"
+  },
+  {
+    "source": "docs/issue-27.md",
+    "requirement": "D1：显式零并非关闭，窗口耗尽的动作名为 timeout。",
+    "test": "test_zero"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "Q1：父重试不停表，正窗口边界及跳过边界后都已到期。",
+    "test": "test_positive_deadline_live"
+  }
+]

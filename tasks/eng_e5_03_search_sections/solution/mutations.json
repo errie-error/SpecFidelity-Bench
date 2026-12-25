@@ -1,0 +1,58 @@
+[
+  {
+    "id": "boolean_title_hit",
+    "file": "src/scoring.py",
+    "old": "len(title.intersection(query))",
+    "new": "bool(title.intersection(query))",
+    "test": "test_multiple_title_matches",
+    "reason": "把标题匹配数压缩成是否命中，漏掉第二个不同标题词。"
+  },
+  {
+    "id": "constant_length_normalization",
+    "file": "src/scoring.py",
+    "old": "len(passage.terms), index.average_length,",
+    "new": "index.average_length, index.average_length,",
+    "test": "test_unequal_body_length_scores",
+    "reason": "用全局均长替代当前正文片长，抹平 BM25 长度差异。"
+  },
+  {
+    "id": "repeat_heading_tf",
+    "file": "src/index.py",
+    "old": "counts.update(dict.fromkeys(words(passage.label), 1))",
+    "new": "counts.update(words(passage.label))",
+    "test": "test_posting_counts",
+    "reason": "标题词按出现次数累加而非每片去重后加一次。"
+  },
+  {
+    "id": "merge_repeated_headings",
+    "file": "src/index.py",
+    "old": "sections[passage.key] = doc.doc_id, ordinal",
+    "new": "sections[passage.key] = doc.doc_id, passage.label",
+    "test": "test_boundaries_survive_identical_flattened_passages",
+    "reason": "用展示文本代替物理章节身份，把两节各自不足的证据拼成一次错误召回。"
+  },
+  {
+    "id": "local_winner_before_dedup",
+    "file": "src/index.py",
+    "old": "for mask, (units, bit) in choices.items():",
+    "new": "for mask, (units, bit) in [max(choices.items(), key=lambda pair: pair[1])]:",
+    "test": "test_global_pool_precedes_limit",
+    "reason": "每本先只留最高分章节，导致热门摘要冲突后无法切换到次选填补空缺。"
+  },
+  {
+    "id": "count_without_relevance",
+    "file": "src/index.py",
+    "old": "proposal = (size + 1, total + units, selected | bit)",
+    "new": "proposal = (size + 1, total, selected | bit)",
+    "test": "test_best_total_switches_shared_examples",
+    "reason": "仅最大化覆盖手册数后按到达次序选择，忽略等量组合之间的总相关性差异。"
+  },
+  {
+    "id": "lead_only_coverage",
+    "file": "src/scoring.py",
+    "old": "score=lead.score + bonus",
+    "new": "score=lead.score",
+    "test": "test_section_coverage_decides_duplicate_winner",
+    "reason": "章节门槛使用跨片证据，但精选分仍只考虑代表片覆盖率，错选同摘要的低覆盖章节。"
+  }
+]

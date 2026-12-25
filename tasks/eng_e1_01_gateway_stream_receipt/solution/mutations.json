@@ -1,0 +1,26 @@
+[
+  {
+    "id": "trust_debug_cache",
+    "file": "src/billing.py",
+    "old": "if kind == \"cache\":",
+    "new": "if kind == \"usage\":\n            cached = max(cached, event.get(\"cache\", {}).get(\"tokens\", 0))\n        if kind == \"cache\":",
+    "test": "test_debug_cache_is_not_a_receipt",
+    "reason": "把 usage 的嵌套调试统计也当作可抵扣的前缀长度。"
+  },
+  {
+    "id": "latest_snapshot",
+    "file": "src/billing.py",
+    "old": "max(cached, event[\"tokens\"])",
+    "new": "event[\"tokens\"]",
+    "test": "test_cache_reconnect_window",
+    "reason": "用最后一个缓存快照覆盖乱序到达的更高确认值。"
+  },
+  {
+    "id": "zero_sequence_unkeyed",
+    "file": "src/billing.py",
+    "old": "if \"seq\" in event:",
+    "new": "if event.get(\"seq\"):",
+    "test": "test_zero_wins",
+    "reason": "误把零号帧当成没有序号的旧帧，导致重发重复计费。"
+  }
+]

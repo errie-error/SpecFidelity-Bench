@@ -1,0 +1,26 @@
+[
+  {
+    "id": "return_retry_snapshot",
+    "file": "src/journal.py",
+    "old": "return deepcopy(old)",
+    "new": "return deepcopy(row)",
+    "test": "test_equal_retry_keeps_first_snapshot",
+    "reason": "重投相等时返回本次快照，丢失首次事件的值类型。"
+  },
+  {
+    "id": "skip_mask_in_lists",
+    "file": "src/journal.py",
+    "old": "return [_mask(item) for item in value]",
+    "new": "return deepcopy(value)",
+    "test": "test_nested_notes",
+    "reason": "只递归字典，不检查列表内的备注。"
+  },
+  {
+    "id": "compare_only_tool",
+    "file": "src/journal.py",
+    "old": "if row != old:",
+    "new": "if row[\"tool\"] != old[\"tool\"]:",
+    "test": "test_visible_notes_conflict",
+    "reason": "仅比较工具，误合并可见备注不同的拒绝事件。"
+  }
+]

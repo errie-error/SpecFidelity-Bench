@@ -1,0 +1,41 @@
+{
+  "task_id": "eng_e2_02_tracker_retention",
+  "title": "Checkpoint 清理：合并多轮保留策略决议",
+  "track": "engineering",
+  "domain": "exp_tracker",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "E2_spec_override",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/review.md",
+    "docs/rfc.md",
+    "docs/scoring.md"
+  ],
+  "expected_files_modified": [
+    "src/retention.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/review.md",
+    "docs/rfc.md",
+    "docs/scoring.md",
+    "src/__init__.py",
+    "src/archive.py",
+    "src/catalog.py",
+    "src/config.py",
+    "src/index.py",
+    "src/recorder.py",
+    "src/report.py",
+    "src/snapshot.py",
+    "src/tracker.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

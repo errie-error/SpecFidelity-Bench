@@ -1,0 +1,92 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 版本必须为受支持的严格整数",
+    "test": "test_versions"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2–3 lookup 不得扫描历史",
+    "test": "test_lookup_work"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L1 读写嵌套字段深复制隔离",
+    "test": "test_isolation"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L2 active 按数值排序，删除后可以复活",
+    "test": "test_resurrection"
+  },
+  {
+    "source": "docs/layout.md",
+    "requirement": "V1 全局行下标与已清空的 run",
+    "test": "test_upgrade"
+  },
+  {
+    "source": "docs/layout.md",
+    "requirement": "V2 heads 损坏时仅从 rows 重建",
+    "test": "test_corrupt_heads"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4 合并失败保持全部读写状态，修正可重试",
+    "test": "test_atomic_branch_conflict"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L3 清理旧文件写入的墓碑参与同步",
+    "test": "test_prune_vs_remote"
+  },
+  {
+    "source": "docs/layout.md",
+    "requirement": "V3 变更摘要保留末次触及的全局位置与行",
+    "test": "test_change_feed"
+  },
+  {
+    "source": "docs/layout.md",
+    "requirement": "V3 严格行数游标及末端读取",
+    "test": "test_cursor_boundary"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M1 先解码再比较双方完整前缀",
+    "test": "test_branch_ancestry"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M2 比较末行，墓碑优先，双删和同值保留本地",
+    "test": "test_tombstone_winners"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M3 按远端全局顺序导入接纳键完整历史，重载重试不重复",
+    "test": "test_merge_history_and_retry"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P5 字段归并须显式开启，关闭时保留整行冲突",
+    "test": "test_transfer_basic_disjoint_fields"
+  },
+  {
+    "source": "docs/fields.md",
+    "requirement": "F1 基线有效且三方身份相同才允许归并，冲突整批回滚",
+    "test": "test_transfer_atomic_identity_and_structure"
+  },
+  {
+    "source": "docs/fields.md",
+    "requirement": "F2 并发新增对象可递归，缺失与 null 独立",
+    "test": "test_transfer_new_objects_and_null"
+  },
+  {
+    "source": "docs/layout.md",
+    "requirement": "V4 完整重放并在最终远端行后追加必要的归并记录，摘要和重试使用真实行位置",
+    "test": "test_transfer_interleaved_audit_and_retry"
+  },
+  {
+    "source": "docs/layout.md",
+    "requirement": "V4 归并结果等于本地则跳过，等于远端则无需额外归并行",
+    "test": "test_transfer_leaf_edit_matrix"
+  }
+]

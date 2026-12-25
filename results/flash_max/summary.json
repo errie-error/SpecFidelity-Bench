@@ -1,0 +1,117 @@
+{
+  "model": "deepseek-flash",
+  "tasks": {
+    "passed": 8,
+    "total": 8,
+    "rate": 1
+  },
+  "hidden_cases": {
+    "passed": 195,
+    "total": 195,
+    "rate": 1
+  },
+  "diagnostics": {
+    "plan_contract": {
+      "passed": 48,
+      "total": 48,
+      "rate": 1
+    },
+    "retrieval": {
+      "passed": 31,
+      "total": 31,
+      "rate": 1
+    },
+    "core_logic": {
+      "passed": 75,
+      "total": 75,
+      "rate": 1
+    },
+    "regression": {
+      "passed": 41,
+      "total": 41,
+      "rate": 1
+    }
+  },
+  "stop": {
+    "LimitsExceeded": 8
+  },
+  "totals": {
+    "prompt_tokens": 9185987,
+    "completion_tokens": 740038,
+    "turns": 160,
+    "tools": 163,
+    "reasoning_tokens": 558900,
+    "length_stops": 3
+  },
+  "mean_seconds": 364.943,
+  "layer": {
+    "L4": {
+      "passed": 5,
+      "total": 5,
+      "rate": 1
+    },
+    "L5": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1
+    }
+  },
+  "domain": {
+    "llm_gateway": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1
+    },
+    "exp_tracker": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1
+    },
+    "hybrid_search": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1
+    },
+    "dag_runner": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1
+    },
+    "policy_guard": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1
+    }
+  },
+  "difficulty": {
+    "hard": {
+      "passed": 8,
+      "total": 8,
+      "rate": 1
+    }
+  },
+  "case_groups": {
+    "standard": {
+      "passed": 136,
+      "total": 136,
+      "rate": 1
+    },
+    "stress": {
+      "passed": 16,
+      "total": 16,
+      "rate": 1
+    },
+    "basic": {
+      "passed": 8,
+      "total": 8,
+      "rate": 1
+    },
+    "combined": {
+      "passed": 35,
+      "total": 35,
+      "rate": 1
+    }
+  },
+  "mini_swe_agent": "3.1.0",
+  "reasoning_effort": "max"
+}

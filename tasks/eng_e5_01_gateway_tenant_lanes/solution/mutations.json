@@ -1,0 +1,50 @@
+[
+  {
+    "id": "strip_tenant_on_import",
+    "file": "src/config.py",
+    "old": "lanes[tenant] = lane",
+    "new": "lanes[tenant.strip()] = lane",
+    "test": "test_exact_tenant_routing",
+    "reason": "套用模型名称清洗规则，合并两个精确租户标识。"
+  },
+  {
+    "id": "unit_weight_shared",
+    "file": "src/limits.py",
+    "old": "key = (tenant, model) if rule else tenant",
+    "new": "key = (tenant, model) if rule and rule[\"weight\"] != 1 else tenant",
+    "test": "test_exact_tenant_buckets",
+    "reason": "按倍率而非按专线命中分桶，单位倍率专线挤占普通流量。"
+  },
+  {
+    "id": "journal_last_provider",
+    "file": "src/audit.py",
+    "old": "\"first\": route.providers[0],",
+    "new": "\"first\": outcome.provider if outcome else route.providers[0],",
+    "test": "test_fallback_journal_format",
+    "reason": "回退成功后用最终响应供应商覆盖计划首选。"
+  },
+  {
+    "id": "batch_earliest_retry",
+    "file": "src/limits.py",
+    "old": "return max(waits)",
+    "new": "return min(wait for wait in waits if wait)",
+    "test": "test_atomic_mixed_bucket_wait",
+    "reason": "按最早恢复的不足桶建议重试，其他桶届时仍无法预占。"
+  },
+  {
+    "id": "refill_held_capacity",
+    "file": "src/limits.py",
+    "old": "min(capacity - bucket.held, bucket.tokens + earned)",
+    "new": "min(capacity, bucket.tokens + earned)",
+    "test": "test_pending_refill_ceiling",
+    "reason": "回填把排队预占也变成在线可用量，导致同一份额度卖两次。"
+  },
+  {
+    "id": "refund_failed_attempt",
+    "file": "src/limits.py",
+    "old": "if index >= sent:",
+    "new": "if index >= sent - 1 and sent < len(prices):",
+    "test": "test_partial_batch_settlement",
+    "reason": "批次中途终止时误把触发停止的已发送失败项也作为尾部退款。"
+  }
+]

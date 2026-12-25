@@ -1,0 +1,14 @@
+[project]
+name = "specfidelity-bench"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["pytest==8.4.2", "python-dotenv==1.2.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["harness/tests"]
+markers = [
+    "retrieval: details distributed among multiple sources",
+    "core_logic: algorithm and state transitions",
+    "plan_contract: priority and interface requirements",
+    "regression: retained behavior and compatibility",
+]

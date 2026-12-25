@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1–P2 上线单四次总预算覆盖旧版本。",
+    "test": "test_global_cap"
+  },
+  {
+    "source": "docs/adr_004.md",
+    "requirement": "A1 将 500 从可恢复集合删除。",
+    "test": "test_terminal_set"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "V2 每家只有一个共享原地机会，换家后重置。",
+    "test": "test_retry_scope"
+  },
+  {
+    "source": "docs/rfc.md",
+    "requirement": "R2 返回最后一次的状态、供应商和原始响应内容。",
+    "test": "test_terminal_error_body"
+  },
+  {
+    "source": "docs/rollout_429.md",
+    "requirement": "G1 撤销 429 直接切换，继承 504 策略。",
+    "test": "test_final_override"
+  },
+  {
+    "source": "docs/rollout_429.md",
+    "requirement": "G2 重试后终止只透传最新错误，允许非 JSON 内容。",
+    "test": "test_terminal_error_body"
+  }
+]

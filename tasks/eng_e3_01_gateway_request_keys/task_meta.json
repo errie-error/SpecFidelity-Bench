@@ -1,0 +1,34 @@
+{
+  "task_id": "eng_e3_01_gateway_request_keys",
+  "title": "为网关提供幂等请求契约",
+  "track": "engineering",
+  "domain": "llm_gateway",
+  "fidelity_layer": "L3_contract",
+  "sub_dimension": "E3_interface",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/replay.md",
+    "docs/schema.md"
+  ],
+  "expected_files_modified": [
+    "src/api.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/replay.md",
+    "docs/schema.md",
+    "src/__init__.py",
+    "src/audit.py",
+    "src/billing.py",
+    "src/config.py",
+    "src/limits.py",
+    "src/router.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

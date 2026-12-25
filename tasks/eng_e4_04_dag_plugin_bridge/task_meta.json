@@ -1,0 +1,40 @@
+{
+  "task_id": "eng_e4_04_dag_plugin_bridge",
+  "title": "DAG 执行器：灰度分流与插件协商",
+  "track": "engineering",
+  "domain": "dag_runner",
+  "fidelity_layer": "L4_integration",
+  "sub_dimension": "E4_migration",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/bridge.md",
+    "docs/legacy.md",
+    "docs/rollout.md",
+    "docs/routing.md"
+  ],
+  "expected_files_modified": [
+    "src/executor.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/bridge.md",
+    "docs/legacy.md",
+    "docs/rollout.md",
+    "docs/routing.md",
+    "src/__init__.py",
+    "src/cancel.py",
+    "src/config.py",
+    "src/graph.py",
+    "src/ledger.py",
+    "src/policy.py",
+    "src/runner.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

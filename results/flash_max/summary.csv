@@ -1,0 +1,9 @@
+task_id,layer,domain,difficulty,passed,hidden_passed,hidden_total,stop,turns,tools,prompt_tokens,completion_tokens,agent_seconds,failed_cases,violations,reasoning_tokens,length_stops
+eng_e4_01_gateway_config_migration,L4,llm_gateway,hard,True,25,25,LimitsExceeded,20,20,1221948,124350,526.216,,,105548,1
+eng_e4_02_tracker_index,L4,exp_tracker,hard,True,23,23,LimitsExceeded,20,22,1247402,89578,322.997,,,55676,0
+eng_e4_03_search_delta,L4,hybrid_search,hard,True,24,24,LimitsExceeded,20,19,812597,93959,392.523,,,72035,1
+eng_e4_04_dag_plugin_bridge,L4,dag_runner,hard,True,26,26,LimitsExceeded,20,21,1030509,82942,339.319,,,66538,0
+eng_e4_05_guard_card_import,L4,policy_guard,hard,True,23,23,LimitsExceeded,20,21,1041673,68859,244.363,,,38877,0
+eng_e5_02_tracker_windows,L5,exp_tracker,hard,True,23,23,LimitsExceeded,20,20,1341943,86633,313.184,,,58585,0
+eng_e5_04_dag_checkpoint_undo,L5,dag_runner,hard,True,25,25,LimitsExceeded,20,21,1239951,76164,321.697,,,63897,0
+eng_e5_05_guard_window,L5,policy_guard,hard,True,26,26,LimitsExceeded,20,19,1249964,117553,459.247,,,97744,1

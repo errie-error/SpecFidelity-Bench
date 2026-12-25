@@ -1,0 +1,237 @@
+--- a/src/index.py
++++ b/src/index.py
+@@ -1,9 +1,97 @@
+ from collections import Counter
+ 
+ from .config import Settings
+-from .models import Document, Hit
++from .models import Document, Hit, Passage
+ from .parser import parse, words
+ from .scoring import score
++
++
++class _ReadView:
++    """Immutable view of one published index version for readers."""
++
++    __slots__ = ("documents", "passages", "postings", "total_length")
++
++    def __init__(self, documents, passages, postings, total_length):
++        self.documents = documents
++        self.passages = passages
++        self.postings = postings
++        self.total_length = total_length
++
++    @property
++    def average_length(self):
++        if not self.passages:
++            return 0.0
++        return self.total_length / len(self.passages)
++
++
++def _better_alignment(candidate, current):
++    """Compare (count, distance, pair_sequence) alignment results."""
++    if current is None:
++        return True
++    if candidate[0] != current[0]:
++        return candidate[0] > current[0]
++    if candidate[1] != current[1]:
++        return candidate[1] < current[1]
++    return candidate[2] < current[2]
++
++
++def _align_passages(new_passages, old_passages):
++    """Return {new_index: selected_old_passage} for one aligned document."""
++    if not new_passages or not old_passages:
++        return {}
++
++    new_entries = sorted(enumerate(new_passages), key=lambda row: row[1].part)
++    old_entries = sorted(enumerate(old_passages), key=lambda row: row[1].part)
++    n = len(new_entries)
++    m = len(old_entries)
++
++    # best[i][j] is the best (count, distance, pairs) for suffixes
++    # new_entries[i:] and old_entries[j:].  Pairs are sorted by new part,
++    # then the whole sequence is compared lexicographically as a final tie.
++    best = [[(0, 0, ()) for _ in range(m + 1)] for _ in range(n + 1)]
++    for i in range(n - 1, -1, -1):
++        new_passage = new_entries[i][1]
++        for j in range(m - 1, -1, -1):
++            old_passage = old_entries[j][1]
++            candidate = best[i + 1][j]
++            skipping_old = best[i][j + 1]
++            if _better_alignment(skipping_old, candidate):
++                candidate = skipping_old
++            if (new_passage.terms == old_passage.terms
++                    and new_passage.label == old_passage.label):
++                count, distance, pairs = best[i + 1][j + 1]
++                pair = (new_passage.part, old_passage.part)
++                paired = (
++                    count + 1,
++                    distance + abs(new_passage.part - old_passage.part),
++                    (pair,) + pairs,
++                )
++                if _better_alignment(paired, candidate):
++                    candidate = paired
++            best[i][j] = candidate
++
++    new_index_by_part = {passage.part: index for index, passage in new_entries}
++    old_passage_by_part = {passage.part: passage for _, passage in old_entries}
++    selected = {}
++    for new_part, old_part in best[0][0][2]:
++        selected[new_index_by_part[new_part]] = old_passage_by_part[old_part]
++    return selected
++
++
++def _ordered_same_items(left, right):
++    """True when two dicts have identical ordered (key, value) sequences."""
++    if len(left) != len(right):
++        return False
++    return all(a == b for a, b in zip(left.items(), right.items()))
++
++
++def _group_passages(passages):
++    grouped = {}
++    for passage in passages.values():
++        grouped.setdefault(passage.doc_id, []).append(passage)
++    for items in grouped.values():
++        items.sort(key=lambda passage: passage.part)
++    return grouped
+ 
+ 
+ class Index:
+@@ -43,8 +131,8 @@
+             "tokens": self.total_length,
+         }
+ 
+-    def apply(self, changes):
+-        """Apply Documents and deletion ids in order, then rebuild."""
++    def apply(self, changes, *, align=False):
++        """Apply Documents and deletion ids in order, then publish final diff."""
+         documents = self.documents.copy()
+         for item in changes:
+             if isinstance(item, Document):
+@@ -53,25 +141,119 @@
+                 documents.pop(item, None)
+             else:
+                 raise TypeError("change")
+-        self._build(documents)
++
++        if tuple(documents.values()) == tuple(self.documents.values()):
++            return None
++
++        old_documents = self.documents
++        old_passages = self.passages
++        old_postings = self.postings
++        old_by_doc = _group_passages(old_passages)
++
++        first_doc_by_text = {}
++        for old_doc in old_documents.values():
++            first_doc_by_text.setdefault(old_doc.text, old_doc)
++
++        passages = {}
++        for doc in documents.values():
++            source = None
++            same_id = old_documents.get(doc.doc_id)
++            if same_id is not None and same_id.text == doc.text:
++                source = same_id
++            else:
++                source = first_doc_by_text.get(doc.text)
++
++            if source is not None:
++                source_passages = old_by_doc.get(source.doc_id, ())
++                if source.doc_id == doc.doc_id:
++                    # Same-id whole-document hits reuse the published
++                    # Passage instances directly (C1).
++                    for passage in source_passages:
++                        passages[passage.key] = passage
++                else:
++                    # Cross-id relocation keeps the source's part/content
++                    # and shares each immutable terms tuple object.
++                    for source_passage in source_passages:
++                        passage = Passage(
++                            doc.doc_id,
++                            source_passage.part,
++                            source_passage.terms,
++                            source_passage.label,
++                        )
++                        passages[passage.key] = passage
++                continue
++
++            # Only documents without a whole-document source are parsed,
++            # exactly once, in final document order.
++            parsed = list(parse(doc, self.settings))
++            if align:
++                old_same_id = old_by_doc.get(doc.doc_id, ())
++                selected = _align_passages(parsed, old_same_id)
++                for index, passage in enumerate(parsed):
++                    chosen = selected.get(index)
++                    if chosen is None:
++                        final_passage = passage
++                    elif passage.part == chosen.part:
++                        final_passage = chosen
++                    else:
++                        final_passage = Passage(
++                            passage.doc_id,
++                            passage.part,
++                            chosen.terms,
++                            passage.label,
++                        )
++                    passages[final_passage.key] = final_passage
++            else:
++                for passage in parsed:
++                    previous = old_passages.get(passage.key)
++                    if previous is not None and previous == passage:
++                        passages[passage.key] = previous
++                    else:
++                        passages[passage.key] = passage
++
++        postings = {}
++        total_length = 0
++        for passage in passages.values():
++            total_length += len(passage.terms)
++            for term, frequency in Counter(passage.terms).items():
++                postings.setdefault(term, {})[passage.key] = frequency
++
++        # Reuse a published posting dict only when its complete ordered
++        # (passage-key, frequency) sequence is unchanged (C2).
++        for term, posting in postings.items():
++            previous = old_postings.get(term)
++            if previous is not None and _ordered_same_items(previous, posting):
++                postings[term] = previous
++
++        self.documents = documents
++        self.passages = passages
++        self.postings = postings
++        self.total_length = total_length
++        return None
+ 
+     def candidates(self, text, group=None):
+         """Collect in first matching query term / posting order."""
++        # This generator body only executes on the first next(), which is
++        # when the read version is pinned.
+         query = tuple(dict.fromkeys(words(text)))
++        postings = self.postings
++        passages = self.passages
++        documents = self.documents
++        view = _ReadView(documents, passages, postings, self.total_length)
+         keys = dict.fromkeys(
+             key
+             for term in query
+-            for key in self.postings.get(term, {})
++            for key in postings.get(term, {})
+         )
+         for key in keys:
+-            passage = self.passages[key]
+-            doc = self.documents[passage.doc_id]
++            passage = passages[key]
++            doc = documents[passage.doc_id]
+             if group is not None and doc.group != group:
+                 continue
+             yield Hit(
+                 doc.doc_id,
+                 passage.part,
+-                score(self, passage, query),
++                score(view, passage, query),
+                 " ".join(passage.terms),
+                 passage.label,
+             )

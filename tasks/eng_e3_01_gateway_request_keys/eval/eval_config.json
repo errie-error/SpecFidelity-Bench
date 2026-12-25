@@ -1,0 +1,16 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/replay.md",
+    "docs/schema.md",
+    "src/__init__.py",
+    "src/audit.py",
+    "src/billing.py",
+    "src/config.py",
+    "src/limits.py",
+    "src/router.py",
+    "tests_public/test_smoke.py"
+  ]
+}

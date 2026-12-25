@@ -1,0 +1,57 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 一次遍历，保留重复 ID 与输入顺序",
+    "test": "test_stream"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 默认值按提交时快照冻结",
+    "test": "test_frozen"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 两个入口共享逐键覆盖语义",
+    "test": "test_blank_override"
+  },
+  {
+    "source": "docs/prd.md",
+    "requirement": "R1 labels、env、defaults 按键分层",
+    "test": "test_layers"
+  },
+  {
+    "source": "docs/prd.md",
+    "requirement": "R2 所有过滤条件同时成立",
+    "test": "test_imported_keys"
+  },
+  {
+    "source": "docs/api.md",
+    "requirement": "A1 任选及空列表，A2 Unicode casefold、内部空白不折叠",
+    "test": "test_choices"
+  },
+  {
+    "source": "docs/api.md",
+    "requirement": "A2 两侧裁剪后空串可命中",
+    "test": "test_blank_override"
+  },
+  {
+    "source": "docs/issue17.md",
+    "requirement": "I1 撤销与缺失均匹配 None",
+    "test": "test_tombstone"
+  },
+  {
+    "source": "docs/issue17.md",
+    "requirement": "I2 空白仍为已设置值",
+    "test": "test_blank_override"
+  },
+  {
+    "source": "docs/import.md",
+    "requirement": "M1 精确原列名和 search 的 self 列",
+    "test": "test_imported_keys"
+  },
+  {
+    "source": "docs/import.md",
+    "requirement": "M2 高优先级显式清空不能回退",
+    "test": "test_blank_override"
+  }
+]

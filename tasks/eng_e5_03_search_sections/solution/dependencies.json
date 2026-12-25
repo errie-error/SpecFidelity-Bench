@@ -1,0 +1,82 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2：快照重开后按最终分排序再截断，过滤不缩小统计范围。",
+    "test": "test_ranking_roundtrip"
+  },
+  {
+    "source": "docs/options.md",
+    "requirement": "O1–O2：严格布尔类型、宽度错误优先，启用才导出。",
+    "test": "test_options"
+  },
+  {
+    "source": "docs/manual.md",
+    "requirement": "M1–M2：标题开启新节，空节跳过，正文独立切片、片号连续。",
+    "test": "test_section_boundaries"
+  },
+  {
+    "source": "docs/relevance.md",
+    "requirement": "R1：频率合并但长度只计正文，异长片的 BM25 归一项不同。",
+    "test": "test_unequal_body_length_scores"
+  },
+  {
+    "source": "docs/relevance.md",
+    "requirement": "R2：标题比例按 0.35 系数在融合之后加入。",
+    "test": "test_multiple_title_matches"
+  },
+  {
+    "source": "docs/title_fix.md",
+    "requirement": "T1–T2：标题仅计不同命中词，正文独有词及未登录词只进入标题比例分母。",
+    "test": "test_multiple_title_matches"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2、P4：替换、重开、删组后同一精选规则生效，分组查询与批量前缀一致。",
+    "test": "test_selection_differential_across_rebuilds"
+  },
+  {
+    "source": "docs/options.md",
+    "requirement": "O3：精选只在章节模式下合法，严格布尔，旧快照不隐式升级。",
+    "test": "test_diverse_option_requires_sections"
+  },
+  {
+    "source": "docs/manual.md",
+    "requirement": "M3：同名节和空标题节必须按实际标题边界划分，不能从连续相同标签推断。",
+    "test": "test_boundaries_survive_identical_flattened_passages"
+  },
+  {
+    "source": "docs/relevance.md",
+    "requirement": "R3：按可见命中词计算门槛，保留全局 BM25 统计。",
+    "test": "test_group_gates_evidence_but_not_bm25"
+  },
+  {
+    "source": "docs/relevance.md",
+    "requirement": "R4：先选代表，再仅替换覆盖率，原单片分不变。",
+    "test": "test_cross_piece_score_and_lead_tie"
+  },
+  {
+    "source": "docs/relevance.md",
+    "requirement": "R4：首个命中片决定提名位置，最优片决定展示。",
+    "test": "test_nomination_order_is_first_evidence_not_lead"
+  },
+  {
+    "source": "docs/selection.md",
+    "requirement": "S1–S3：手册与摘要双重去重，先最大化数量，再交给原排序器截断。",
+    "test": "test_global_pool_precedes_limit"
+  },
+  {
+    "source": "docs/selection.md",
+    "requirement": "S2：相同手册数的组合按全局总微分择优。",
+    "test": "test_best_total_switches_shared_examples"
+  },
+  {
+    "source": "docs/selection.md",
+    "requirement": "S2：逐项舍入后求和，平分取编号列表字典序最小者。",
+    "test": "test_tie_uses_encounter_order_and_integer_utility"
+  },
+  {
+    "source": "docs/relevance.md",
+    "requirement": "R4：跨片覆盖率在摘要去重选择前生效。",
+    "test": "test_section_coverage_decides_duplicate_winner"
+  }
+]

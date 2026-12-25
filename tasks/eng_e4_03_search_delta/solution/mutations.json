@@ -1,0 +1,66 @@
+[
+  {
+    "id": "publish_prefix_on_failure",
+    "file": "src/index.py",
+    "old": "        for item in changes:\n            if isinstance(item, Document):\n                documents[item.doc_id] = item\n            elif isinstance(item, str):\n                documents.pop(item, None)\n            else:\n                raise TypeError(\"change\")",
+    "new": "        try:\n            for item in changes:\n                if isinstance(item, Document):\n                    documents[item.doc_id] = item\n                elif isinstance(item, str):\n                    documents.pop(item, None)\n                else:\n                    raise TypeError(\"change\")\n        except Exception:\n            self._build(documents)\n            raise",
+    "test": "test_iterator_failure_is_atomic",
+    "reason": "批次中断时发布已处理的有效前缀，破坏整批原子性。"
+  },
+  {
+    "id": "unordered_noop",
+    "file": "src/index.py",
+    "old": "list(documents.items()) == list(self.documents.items())",
+    "new": "documents == self.documents",
+    "test": "test_reinsert",
+    "reason": "忽略文档顺序，将删除后同内容重插误判为无变化。"
+  },
+  {
+    "id": "replace_identical_postings",
+    "file": "src/index.py",
+    "old": "old if list(old.items()) == list(ordered.items()) else ordered",
+    "new": "ordered",
+    "test": "test_posting_views",
+    "reason": "只保证新倒排内容正确，却替换了本应复用的逐词映射。"
+  },
+  {
+    "id": "last_mirror_wins",
+    "file": "src/index.py",
+    "old": "sources.setdefault(doc.text, doc.doc_id)",
+    "new": "sources[doc.text] = doc.doc_id",
+    "test": "test_deleted_source_fans_out_in_old_order",
+    "reason": "同文多副本归档时选择最后一份，打破旧读者词元缓存的来源优先级。"
+  },
+  {
+    "id": "discard_unchanged_slots",
+    "file": "src/index.py",
+    "old": "                if previous == row:\n                    row = previous\n",
+    "new": "",
+    "test": "test_partial_edit_retains_equal_slots",
+    "reason": "局部编辑后丢弃整篇的旧预览对象，包括同键同值的未变片段。"
+  },
+  {
+    "id": "reparse_migrated_bodies",
+    "file": "src/index.py",
+    "old": "source = sources.get(doc.text)",
+    "new": "source = None",
+    "test": "test_swap_rekeys_both_indexes",
+    "reason": "只按本 ID 识别缓存命中，交换正文时错误地向分词服务重新提交两篇。"
+  },
+  {
+    "id": "anchor_equal_slots_before_alignment",
+    "file": "src/index.py",
+    "old": "cost - 1, drift + abs(s - d)",
+    "new": "cost - 1 - (len(old) if s == d else 0), drift + abs(s - d)",
+    "test": "test_transfer_sacrifice_equal_slot_for_longer_run",
+    "reason": "优先锁定所有同位相等的片段，再考虑跨位复用，可能截断更长的匹配。"
+  },
+  {
+    "id": "earliest_match_without_drift",
+    "file": "src/index.py",
+    "old": "drift + abs(s - d)",
+    "new": "drift",
+    "test": "test_transfer_distance_then_target_order",
+    "reason": "匹配数相同时直接按片号取最早方案，忽略跨位距离导致不必要的预览失效。"
+  }
+]

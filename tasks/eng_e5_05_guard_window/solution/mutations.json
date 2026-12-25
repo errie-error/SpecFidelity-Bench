@@ -1,0 +1,58 @@
+[
+  {
+    "id": "late_only_on_denial",
+    "file": "src/budget.py",
+    "old": "if period < last:",
+    "new": "if period < last and not choice.allowed:",
+    "test": "test_late_allowed_does_not_charge",
+    "reason": "只为策略拒绝检查迟到，允许的旧单被扣到当前期。"
+  },
+  {
+    "id": "cache_only_approved",
+    "file": "src/engine.py",
+    "old": "if settings.span is not None and key in self._receipts:",
+    "new": "if settings.span is not None and key in self._receipts and self._receipts[key][\"allowed\"]:",
+    "test": "test_retry",
+    "reason": "忽略拒绝回执的缓存，重投时再次推进账本。"
+  },
+  {
+    "id": "report_raw_units",
+    "file": "src/engine.py",
+    "old": "job.units * settings.rates.get(job.tool, 1)",
+    "new": "job.units",
+    "test": "test_multi_unit_charge",
+    "reason": "回执误报申请单位数而不是账本实际扣量。"
+  },
+  {
+    "id": "cap_previous_period_credit",
+    "file": "src/budget.py",
+    "old": "self._credit[team] = self._credit.get(team, 0) + refund",
+    "new": "self._credit[team] = min(self._used.get(team, 0), self._credit.get(team, 0) + refund)",
+    "test": "test_budget_cross_period_credit_expires",
+    "reason": "错误地将上期补额限制在当期用量之内，使余额不能高于基础额度。"
+  },
+  {
+    "id": "audit_refund_by_submission_period",
+    "file": "src/journal.py",
+    "old": "source = origins[row[\"notes\"][\"of\"]]",
+    "new": "source = period",
+    "test": "test_journal_rebuilds_original_periods",
+    "reason": "把退款记到冲正请求期而非原单期，错算历史净额并漏记跨期补额。"
+  },
+  {
+    "id": "pool_ignore_expiring_credit",
+    "file": "src/budget.py",
+    "old": "extra = refund if charge.period < period else 0",
+    "new": "extra = 0",
+    "test": "test_transfer_credit_tie_and_remaining_claims",
+    "reason": "只最大化总退款，等额直接按候选序分摊，导致上期原单过期前没有优先退回。"
+  },
+  {
+    "id": "pool_credit_whole_receipt",
+    "file": "src/journal.py",
+    "old": "current[\"credit_in\"] += part[\"amount\"]",
+    "new": "current[\"credit_in\"] -= charged",
+    "test": "test_transfer_replay_split_audit_and_retries",
+    "reason": "遇到上期原单仍按单票口径把整张合并退单记入补额，重复计入当期退款。"
+  }
+]

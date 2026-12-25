@@ -1,0 +1,97 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P5：每拍至多结算一个动作，故障当拍不得补偿。",
+    "test": "test_each_cut"
+  },
+  {
+    "source": "docs/checkpoint.md",
+    "requirement": "J2：版本只接受整数 1 和 2，拒绝其他类型及缺失字段。",
+    "test": "test_version_type"
+  },
+  {
+    "source": "docs/incident.md",
+    "requirement": "I2：正向结算时递归排序值对象，连续与恢复的错误文本和日志一致。",
+    "test": "test_canonical_undo_error"
+  },
+  {
+    "source": "docs/recovery.md",
+    "requirement": "R1/R2：逆序补偿全图已执行成功的节点，排除缓存，出错仍继续。",
+    "test": "test_reverse"
+  },
+  {
+    "source": "docs/options.md",
+    "requirement": "O：仅接受布尔开关，默认关闭。",
+    "test": "test_switch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P5：中间超时独占一拍，任意边界重启不改变补偿进度和正向报告。",
+    "test": "test_mixed_recovery_every_boundary"
+  },
+  {
+    "source": "docs/options.md",
+    "requirement": "O2：回执式额外预算严格校验，开关关闭则忽略。",
+    "test": "test_undo_budget_at_startup"
+  },
+  {
+    "source": "docs/receipts.md",
+    "requirement": "A1：以触发者与被补偿者组成稳定的业务键，重发不能产生新操作。",
+    "test": "test_lost_ack_uses_one_business_key"
+  },
+  {
+    "source": "docs/receipts.md",
+    "requirement": "A2：只有超时且尚有预算才能重发，不能按错误字符串决定。",
+    "test": "test_same_message_distinct_terminal_errors"
+  },
+  {
+    "source": "docs/checkpoint.md",
+    "requirement": "J1/J3：保留所有尝试，从末条 retry、attempt 和 error 恢复未确认操作。",
+    "test": "test_resume_pending_from_wire"
+  },
+  {
+    "source": "docs/checkpoint.md",
+    "requirement": "J3：恢复时拒绝不可能的候选顺序、尝试序号和重发计划。",
+    "test": "test_history_cannot_skip_or_replay_work"
+  },
+  {
+    "source": "docs/recovery.md",
+    "requirement": "R1/R2：两类补偿共用逆序队列；旧式超时直接终结，缓存不可入队。",
+    "test": "test_mixed_recovery_every_boundary"
+  },
+  {
+    "source": "docs/incident.md",
+    "requirement": "I2：重发也从规范化输出构造参数，父映射独立遵守 needs 顺序。",
+    "test": "test_retry_rebuilds_isolated_arguments"
+  },
+  {
+    "source": "docs/options.md",
+    "requirement": "O3：显式 fair 改变调度，不增加 settings 字段。",
+    "test": "test_transfer_basic_independent_release"
+  },
+  {
+    "source": "docs/fairness.md",
+    "requirement": "F1：依赖约束按完整图传递，候选后代终态失败也能释放阻塞。",
+    "test": "test_transfer_block_through_cached_and_unmanaged"
+  },
+  {
+    "source": "docs/fairness.md",
+    "requirement": "F1：在所有就绪者中先比尝试次数，再按正向结算逆序打破平手。",
+    "test": "test_transfer_all_small_schedules"
+  },
+  {
+    "source": "docs/fairness.md",
+    "requirement": "F2：恢复时按当拍全局优先级验证每一笔历史，不只核对各节点自己的序号。",
+    "test": "test_transfer_replay_requires_exact_ready_winner"
+  },
+  {
+    "source": "docs/receipts.md",
+    "requirement": "A1/A2：同节点的上次错误、递增序号与预算不受其他节点回执影响。",
+    "test": "test_transfer_multiple_unconfirmed_receipts"
+  },
+  {
+    "source": "docs/checkpoint.md",
+    "requirement": "J3：构造时拒绝不可能的交错记录，接受仍有多笔超时的合法前缀。",
+    "test": "test_transfer_replay_requires_exact_ready_winner"
+  }
+]

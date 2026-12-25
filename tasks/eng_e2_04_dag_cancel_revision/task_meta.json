@@ -1,0 +1,40 @@
+{
+  "task_id": "eng_e2_04_dag_cancel_revision",
+  "title": "DAG 控制面：升级取消传播协议",
+  "track": "engineering",
+  "domain": "dag_runner",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "E2_spec_override",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/incident.md",
+    "docs/review.md",
+    "docs/rfc.md"
+  ],
+  "expected_files_modified": [
+    "src/cancel.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/incident.md",
+    "docs/review.md",
+    "docs/rfc.md",
+    "src/__init__.py",
+    "src/config.py",
+    "src/executor.py",
+    "src/graph.py",
+    "src/ledger.py",
+    "src/policy.py",
+    "src/runner.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P4：将事故热修扩展到下游中继，两态均可传递。",
+    "test": "test_relay_without_rewrite"
+  },
+  {
+    "source": "docs/incident.md",
+    "requirement": "I：已有 draining 或 cancelled 的起点转发且不能重复写入或上报。",
+    "test": "test_relay_without_rewrite"
+  },
+  {
+    "source": "docs/adr.md",
+    "requirement": "A：四种不可撤销的结算态截断所在路径，包括点名起点。",
+    "test": "test_closed"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "M：屏障只保护下游，点名起点不受保护。",
+    "test": "test_alternate"
+  },
+  {
+    "source": "docs/rfc.md",
+    "requirement": "R：变更列表按 graph.order 去重，不能波及旁支。",
+    "test": "test_diamond"
+  }
+]

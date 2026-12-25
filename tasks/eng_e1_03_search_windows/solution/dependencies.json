@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1：段间延续文内片号，保留文档 ID 和空标签。",
+    "test": "test_windows_indented_break"
+  },
+  {
+    "source": "docs/display.md",
+    "requirement": "D1：单换行可跨，符合空行条件的两个 LF 则不能跨。",
+    "test": "test_windows_indented_break"
+  },
+  {
+    "source": "docs/import.md",
+    "requirement": "C1：先将 CRLF 归一；C2：空格和 tab 可混合缩进。",
+    "test": "test_windows_indented_break"
+  },
+  {
+    "source": "docs/import.md",
+    "requirement": "C2：NBSP 不属于可忽略的空行缩进。",
+    "test": "test_nbsp_is_not_indentation"
+  },
+  {
+    "source": "docs/analyzer.md",
+    "requirement": "A2：完整停用词在计算窗口宽度前删除。",
+    "test": "test_short_tail"
+  },
+  {
+    "source": "docs/issue.md",
+    "requirement": "I1：步长为宽度减一，有新词的短尾不回填。",
+    "test": "test_short_tail"
+  }
+]

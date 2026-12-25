@@ -1,0 +1,318 @@
+--- a/src/index.py
++++ b/src/index.py
+@@ -2,16 +2,158 @@
+ from copy import deepcopy
+ 
+ 
++_MISSING = object()
++_FIXED_FIELDS = frozenset(("run", "step", "path", "artifact"))
++
++
++def _run_key(run):
++    """Normalize a run string for internal hash lookups.
++
++    Valid runs are strings (possibly a str subclass preserving normal string
++    equality/hash/ordering).  Converting to a plain str keeps dictionary
++    lookups independent of any instrumentation on the subclass.
++    """
++    return run if type(run) is str else str(run)
++
++
++def _row_key(row):
++    return (_run_key(row["run"]), row["step"])
++
++
++def _decode_document(text):
++    """Decode a v1 array or v2 object into its complete row list."""
++    data = json.loads(text)
++    if isinstance(data, list):
++        return data
++    if isinstance(data, dict):
++        if "version" not in data:
++            raise ValueError("version")
++        version = data["version"]
++        if type(version) is not int or version != 2:
++            raise ValueError("version")
++        rows = data.get("rows")
++        if not isinstance(rows, list):
++            raise ValueError("rows")
++        return rows
++    raise ValueError("version")
++
++
++def _value_equal(left, right):
++    """Python equality semantics, with a distinct missing sentinel."""
++    if left is _MISSING or right is _MISSING:
++        return left is right
++    return left == right
++
++
++def _same_field(rows, name):
++    """Whether a field has the same presence and value in every row."""
++    first = rows[0]
++    present = name in first
++    value = first[name] if present else _MISSING
++    for row in rows[1:]:
++        row_present = name in row
++        if row_present != present:
++            return False
++        if present and not _value_equal(value, row[name]):
++            return False
++    return True
++
++
++def _union_keys(*mappings):
++    seen = set()
++    keys = []
++    for mapping in mappings:
++        for key in mapping:
++            if key not in seen:
++                seen.add(key)
++                keys.append(key)
++    return keys
++
++
++def _merge_value(base, local, remote):
++    """Three-way merge of one JSON value using fields.md F2."""
++    if _value_equal(local, remote):
++        return local
++    if _value_equal(local, base):
++        return remote
++    if _value_equal(remote, base):
++        return local
++
++    if (
++        isinstance(local, dict)
++        and isinstance(remote, dict)
++        and (base is _MISSING or isinstance(base, dict))
++    ):
++        base_dict = {} if base is _MISSING else base
++        merged = {}
++        for key in _union_keys(base_dict, local, remote):
++            base_value = base_dict[key] if key in base_dict else _MISSING
++            local_value = local[key] if key in local else _MISSING
++            remote_value = remote[key] if key in remote else _MISSING
++            value = _merge_value(base_value, local_value, remote_value)
++            if value is not _MISSING:
++                merged[key] = value
++        # An empty object is a value and is retained.
++        return merged
++
++    raise ValueError("conflict")
++
++
++def _merge_fields_row(base_rows, key, local_row, remote_row):
++    """Merge extension fields of a pair of divergent effective rows (F1/F2)."""
++    base_row = None
++    for row in base_rows:
++        if _row_key(row) == key:
++            base_row = row
++
++    # Legacy L2: the last baseline write is effective; a tombstone has no
++    # fallback to an older effective row.
++    if base_row is None or base_row.get("path") is None:
++        raise ValueError("conflict")
++
++    for field in ("path", "artifact"):
++        if not _same_field((base_row, local_row, remote_row), field):
++            raise ValueError("conflict")
++
++    result = deepcopy(local_row)
++    for field in _union_keys(base_row, local_row, remote_row):
++        if field in _FIXED_FIELDS:
++            continue
++        base_value = base_row[field] if field in base_row else _MISSING
++        local_value = local_row[field] if field in local_row else _MISSING
++        remote_value = remote_row[field] if field in remote_row else _MISSING
++        merged = _merge_value(base_value, local_value, remote_value)
++        if merged is _MISSING:
++            result.pop(field, None)
++        else:
++            result[field] = deepcopy(merged)
++    return result
++
++
+ class Index:
+     """Local checkpoint journal. Each put supersedes the previous location."""
+ 
+     def __init__(self, rows=()):
+         self._rows = []
++        # (normalized run, step) -> (latest row, global row index)
++        self._last = {}
++        # normalized run -> {step: (latest row, global row index)}
++        self._by_run = {}
++        # normalized run -> all rows for the run in arrival order
++        self._history = {}
+         for row in rows:
+             self.append(row)
+ 
+     def append(self, row):
+-        self._rows.append(deepcopy(row))
++        stored = deepcopy(row)
++        run = _run_key(stored["run"])
++        step = stored["step"]
++        entry = (stored, len(self._rows))
++
++        self._rows.append(stored)
++        self._last[(run, step)] = entry
++        self._by_run.setdefault(run, {})[step] = entry
++        self._history.setdefault(run, []).append(stored)
+ 
+     def put(self, run, step, path, **attrs):
+         self.append(dict(attrs, run=run, step=step, path=path))
+@@ -20,29 +162,142 @@
+         self.put(run, step, None)
+ 
+     def history(self, run):
+-        return deepcopy([row for row in self._rows if row["run"] == run])
++        return deepcopy(self._history.get(_run_key(run), []))
+ 
+     def lookup(self, run, step):
+-        for row in reversed(self._rows):
+-            if row["run"] == run and row["step"] == step:
+-                return deepcopy(row) if row["path"] is not None else None
+-        return None
++        entry = self._last.get((_run_key(run), step))
++        if entry is None:
++            return None
++        row = entry[0]
++        return deepcopy(row) if row.get("path") is not None else None
+ 
+     def active(self, run):
+-        by_step = {}
+-        for row in self.history(run):
+-            by_step[row["step"]] = row
+-        return [row for _, row in sorted(by_step.items()) if row["path"] is not None]
++        steps = self._by_run.get(_run_key(run))
++        if not steps:
++            return []
++        result = []
++        for step in sorted(steps):
++            row = steps[step][0]
++            if row.get("path") is not None:
++                result.append(deepcopy(row))
++        return result
+ 
+     def latest(self, run):
+         rows = self.active(run)
+         return rows[-1] if rows else None
+ 
+-    def dumps(self, version=1):
+-        if version != 1:
++    def dumps(self, version=2):
++        if type(version) is not int or version not in (1, 2):
+             raise ValueError("version")
+-        return json.dumps(self._rows, ensure_ascii=False)
++        if version == 1:
++            return json.dumps(self._rows, ensure_ascii=False)
++
++        heads = {}
++        for run, steps in self._by_run.items():
++            step_map = {}
++            for step in sorted(steps):
++                row, index = steps[step]
++                if row.get("path") is not None:
++                    step_map[str(step)] = index
++            heads[run] = step_map
++        payload = {"version": 2, "rows": self._rows, "heads": heads}
++        return json.dumps(payload, ensure_ascii=False)
+ 
+     @classmethod
+     def loads(cls, text):
+-        return cls(json.loads(text))
++        return cls(_decode_document(text))
++
++    def changes(self, cursor):
++        if type(cursor) is not int or cursor < 0 or cursor > len(self._rows):
++            raise ValueError("cursor")
++
++        last = {}
++        for offset in range(cursor, len(self._rows)):
++            row = self._rows[offset]
++            last[_row_key(row)] = (offset, row)
++
++        ordered = sorted(last.values(), key=lambda item: item[0])
++        return [
++            {"offset": offset, "row": deepcopy(row)}
++            for offset, row in ordered
++        ]
++
++    def merge(self, base_text, incoming_text, fields=False):
++        if type(fields) is not bool:
++            raise ValueError("fields")
++
++        base_rows = _decode_document(base_text)
++        remote_rows = _decode_document(incoming_text)
++        local_rows = self._rows
++        base_len = len(base_rows)
++
++        if base_len > len(local_rows) or base_len > len(remote_rows):
++            raise ValueError("base")
++        for index in range(base_len):
++            base_row = base_rows[index]
++            if base_row != local_rows[index] or base_row != remote_rows[index]:
++                raise ValueError("base")
++
++        local_last = {}
++        for index in range(base_len, len(local_rows)):
++            row = local_rows[index]
++            local_last[_row_key(row)] = row
++
++        remote_last = {}
++        for offset in range(base_len, len(remote_rows)):
++            row = remote_rows[offset]
++            remote_last[_row_key(row)] = (offset, row)
++
++        accepted = {}
++        merged_rows = {}
++
++        # Decide every key before mutating the index (M3 atomicity).
++        for key, (_, remote_row) in remote_last.items():
++            local_row = local_last.get(key, _MISSING)
++            if local_row is _MISSING:
++                accepted[key] = True
++                continue
++
++            local_tombstone = local_row.get("path") is None
++            remote_tombstone = remote_row.get("path") is None
++            if local_tombstone or remote_tombstone:
++                # Tombstones win to avoid resurrecting a cleaned artifact.
++                # When both are tombstones (or only local is), keep local.
++                accepted[key] = remote_tombstone and not local_tombstone
++                continue
++
++            if local_row == remote_row:
++                accepted[key] = False
++                continue
++
++            if not fields:
++                raise ValueError("conflict")
++
++            merged = _merge_fields_row(base_rows, key, local_row, remote_row)
++            if merged == local_row:
++                accepted[key] = False
++            else:
++                accepted[key] = True
++                merged_rows[key] = (merged, remote_row)
++
++        if not any(accepted.values()):
++            return 0
++
++        added = 0
++        for offset in range(base_len, len(remote_rows)):
++            row = remote_rows[offset]
++            key = _row_key(row)
++            if not accepted.get(key, False):
++                continue
++
++            self.append(row)
++            added += 1
++
++            audit = merged_rows.get(key)
++            if audit is not None and remote_last[key][0] == offset:
++                merged, remote_last_row = audit
++                if merged != remote_last_row:
++                    self.append(merged)
++                    added += 1
++
++        return added

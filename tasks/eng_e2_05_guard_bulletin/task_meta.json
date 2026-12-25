@@ -1,0 +1,44 @@
+{
+  "task_id": "eng_e2_05_guard_bulletin",
+  "title": "按画室公告更新未列名操作",
+  "track": "engineering",
+  "domain": "policy_guard",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "E2_spec_override",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/bulletin.md",
+    "docs/review.md",
+    "docs/rfc.md",
+    "docs/rollout.md"
+  ],
+  "expected_files_modified": [
+    "src/defaults.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/adr.md",
+    "docs/bulletin.md",
+    "docs/review.md",
+    "docs/rfc.md",
+    "docs/rollout.md",
+    "src/__init__.py",
+    "src/budget.py",
+    "src/engine.py",
+    "src/journal.py",
+    "src/match.py",
+    "src/model.py",
+    "src/policy.py",
+    "src/replay.py",
+    "src/settings.py",
+    "src/table.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2：0.5 属于高档，此时词法权重为 0.6。",
+    "test": "test_cutover"
+  },
+  {
+    "source": "docs/adr.md",
+    "requirement": "D1–D2：继承低档 0.8 词法权重与有评级时 0.9/0.1 混合比。",
+    "test": "test_rated_low_band_search"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "V1：对聚合值做一次饱和变换。",
+    "test": "test_aggregate_first"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "V2：零是有效评级，None 才直接返回相关性。",
+    "test": "test_rating_presence"
+  },
+  {
+    "source": "docs/rfc.md",
+    "requirement": "F1–F2：以所有不同查询词作覆盖率分母，覆盖率权重为词法权重的补数。",
+    "test": "test_rated_low_band_search"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "S1：低档及未评级输出同样取消五位舍入。",
+    "test": "test_low_band_precision"
+  }
+]

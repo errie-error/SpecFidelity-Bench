@@ -1,0 +1,26 @@
+[
+  {
+    "id": "probe_before_validation",
+    "file": "src/snapshot.py",
+    "old": "def save(path, payload):",
+    "new": "def save(path, payload):\n    if Path(path).exists() and Path(path).is_dir():\n        raise IsADirectoryError(path)",
+    "test": "test_validate_before_io",
+    "reason": "验证前先探测目标是否存在。"
+  },
+  {
+    "id": "reserve_destination",
+    "file": "src/snapshot.py",
+    "old": "except FileNotFoundError:\n        pass",
+    "new": "except FileNotFoundError:\n        target.touch()",
+    "test": "test_first_failure",
+    "reason": "首次发布提前占用目标，替换失败留下空文件。"
+  },
+  {
+    "id": "ascii_escape",
+    "file": "src/snapshot.py",
+    "old": "ensure_ascii=False",
+    "new": "ensure_ascii=True",
+    "test": "test_bytes",
+    "reason": "转义非 ASCII 导致等价 JSON 在字节级不兼容。"
+  }
+]

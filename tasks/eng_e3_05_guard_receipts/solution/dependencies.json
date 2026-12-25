@@ -1,0 +1,22 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P3：按最终事件的 Python 相等性去重并返回首次快照。",
+    "test": "test_equal_retry_keeps_first_snapshot"
+  },
+  {
+    "source": "docs/privacy.md",
+    "requirement": "D1：穿过列表递归遮盖，保留近似键和键原文。",
+    "test": "test_nested_notes"
+  },
+  {
+    "source": "docs/wire.md",
+    "requirement": "W1：listed 强制提供来源，limit 可无来源，其他原因禁止来源。",
+    "test": "test_source_matrix"
+  },
+  {
+    "source": "docs/wire.md",
+    "requirement": "W2：紧凑排序、中文原文、无尾换行。",
+    "test": "test_wire_copy"
+  }
+]

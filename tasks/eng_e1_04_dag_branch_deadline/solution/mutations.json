@@ -1,0 +1,26 @@
+[
+  {
+    "id": "defer_busy_timeout",
+    "file": "src/policy.py",
+    "old": "timeout is not None and age >= timeout",
+    "new": "timeout is not None and age >= timeout and (timeout == 0 or not any(s in LIVE for s in parents.values()))",
+    "test": "test_positive_deadline_live",
+    "reason": "仅零窗口能中断等待，正窗口错误地等到父节点结束才检查。"
+  },
+  {
+    "id": "count_non_success_as_failure",
+    "file": "src/policy.py",
+    "old": "\"failed\" in values",
+    "new": "any(s not in GOOD for s in values)",
+    "test": "test_failure_class",
+    "reason": "将跳过、取消及超时也计为业务失败。"
+  },
+  {
+    "id": "retry_is_settled",
+    "file": "src/policy.py",
+    "old": "if any(s in LIVE for s in values):",
+    "new": "if any(s in LIVE - {\"retry\"} for s in values):",
+    "test": "test_still_retrying",
+    "reason": "父作业处于重试间隙时提早放行分支。"
+  }
+]

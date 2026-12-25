@@ -1,0 +1,40 @@
+{
+  "task_id": "eng_e4_03_search_delta",
+  "title": "索引热更新：文档迁移、片段复用与跨版本读取",
+  "track": "engineering",
+  "domain": "hybrid_search",
+  "fidelity_layer": "L4_integration",
+  "sub_dimension": "E4_migration",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/alignment.md",
+    "docs/batch.md",
+    "docs/cache.md",
+    "docs/relocation.md"
+  ],
+  "expected_files_modified": [
+    "src/index.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/alignment.md",
+    "docs/batch.md",
+    "docs/cache.md",
+    "docs/relocation.md",
+    "src/__init__.py",
+    "src/config.py",
+    "src/models.py",
+    "src/parser.py",
+    "src/ranking.py",
+    "src/scoring.py",
+    "src/service.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

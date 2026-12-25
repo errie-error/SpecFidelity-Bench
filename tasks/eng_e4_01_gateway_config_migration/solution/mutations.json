@@ -1,0 +1,58 @@
+[
+  {
+    "id": "empty_provider_list",
+    "file": "src/config.py",
+    "old": "if not isinstance(providers, list) or not providers:",
+    "new": "if not isinstance(providers, list):",
+    "test": "test_empty_provider_chain",
+    "reason": "只检查链的容器类型，允许没有任何可调度供应商的模型。"
+  },
+  {
+    "id": "allow_self_alias",
+    "file": "src/config.py",
+    "old": "if target not in routes or alias in routes:",
+    "new": "if target not in routes or (alias in routes and alias != target):",
+    "test": "test_same_record_alias_collision",
+    "reason": "误把指向自身的同名别名当作无害配置。"
+  },
+  {
+    "id": "unchecked_refill",
+    "file": "src/config.py",
+    "old": "number(data.get(\"refill\", 1), 0)",
+    "new": "data.get(\"refill\", 1)",
+    "test": "test_catalog_limit_domain",
+    "reason": "共用加载器将回填率直接写入运行态，跳过整数与下界校验。"
+  },
+  {
+    "id": "redirect_last_writer",
+    "file": "src/config.py",
+    "old": "targets.setdefault(source, set()).add(target)",
+    "new": "targets[source] = {target}",
+    "test": "test_terminal_conflicts_even_equal_routes",
+    "reason": "把多机房清单按最后写入覆盖，原别名会被静默改绑到不相干的模型。"
+  },
+  {
+    "id": "unordered_failover_equivalence",
+    "file": "src/config.py",
+    "old": "if chain != base.routes[destination]:",
+    "new": "if set(chain) != set(base.routes[destination]):",
+    "test": "test_retired_chain_order",
+    "reason": "将相同供应商集合当作可无损合并，允许改变第二跳回退顺序。"
+  },
+  {
+    "id": "reserve_for_first_source",
+    "file": "src/config.py",
+    "old": "key = (sum(ranks), destinations)",
+    "new": "key = (ranks, destinations)",
+    "test": "test_transfer_total_cost_beats_first_fit",
+    "reason": "按源名顺序优先满足各自最高可行志愿，牺牲后续来源的代价超过先到者节省的代价。"
+  },
+  {
+    "id": "tie_on_handoff_spelling",
+    "file": "src/config.py",
+    "old": "key = (sum(ranks), destinations)",
+    "new": "key = (sum(ranks), tuple(menus[s][rank] for s, rank in zip(sources, ranks)))",
+    "test": "test_transfer_tie_uses_published_ids",
+    "reason": "总代价相同时按候选别名的拼写裁决，没有追到发布时的规范 ID。"
+  }
+]

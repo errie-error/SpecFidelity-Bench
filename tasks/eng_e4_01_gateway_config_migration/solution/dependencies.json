@@ -1,0 +1,82 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 入口只接受缺版本、整数 1 或整数 2，其他版本的异常文案固定。",
+    "test": "test_version_gate"
+  },
+  {
+    "source": "docs/catalog.md",
+    "requirement": "C1 名称去空白后同条 ID 和别名也须互斥。",
+    "test": "test_same_record_alias_collision"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L1 旧额度的整数类型和取值下界也约束新版映射。",
+    "test": "test_catalog_limit_domain"
+  },
+  {
+    "source": "docs/catalog.md",
+    "requirement": "C2 limits 的 burst 与 per_second 分别沿用 capacity 与 refill。",
+    "test": "test_catalog_limit_domain"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 先按原入口校验快照，独立清单不能修复原配置错误。",
+    "test": "test_migration_input_boundary"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L1 存量同键保留首位与末值，别名也遵循旧规则。",
+    "test": "test_v1_key_collisions_before_merge"
+  },
+  {
+    "source": "docs/redirects.md",
+    "requirement": "R2 所有路径必须抵达同一原模型，不能覆盖存量别名。",
+    "test": "test_terminal_conflicts_even_equal_routes"
+  },
+  {
+    "source": "docs/redirects.md",
+    "requirement": "R3 全链有序一致才可下线，包括间接转移的模型。",
+    "test": "test_retired_chain_order"
+  },
+  {
+    "source": "docs/redirects.md",
+    "requirement": "R4 合并组继承最早槽位，重放同一清单稳定。",
+    "test": "test_convergent_archive_replay"
+  },
+  {
+    "source": "docs/catalog.md",
+    "requirement": "C3 迁移导出保留显式限额、完整模型结构和排序后的别名列表。",
+    "test": "test_convergent_archive_replay"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4 默认和空选择表沿用原接口，非空表加入迁移。",
+    "test": "test_transfer_basic_ranked_retirement"
+  },
+  {
+    "source": "docs/handoffs.md",
+    "requirement": "H1 候选源按 L1 规范化后互斥，所有选项均校验名称，选择追加而不覆盖。",
+    "test": "test_transfer_joint_graph_and_rejection"
+  },
+  {
+    "source": "docs/redirects.md",
+    "requirement": "R2–R3 在联合选择后的整张图上检查路径、汇合和有序供应商链。",
+    "test": "test_transfer_joint_graph_and_rejection"
+  },
+  {
+    "source": "docs/handoffs.md",
+    "requirement": "H2 经不同别名到达同一终点的候选源合计最多两个，固定指向仍然有效。",
+    "test": "test_transfer_exhaustive_terminal_assignments"
+  },
+  {
+    "source": "docs/handoffs.md",
+    "requirement": "H3 按原下标总和最小化，而非逐源优先满足。",
+    "test": "test_transfer_total_cost_beats_first_fit"
+  },
+  {
+    "source": "docs/handoffs.md",
+    "requirement": "H3 同代价时按规范化源名升序对应的终点 ID 序列裁决。",
+    "test": "test_transfer_tie_uses_published_ids"
+  }
+]

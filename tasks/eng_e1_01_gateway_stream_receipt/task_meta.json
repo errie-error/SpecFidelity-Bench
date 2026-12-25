@@ -1,0 +1,38 @@
+{
+  "task_id": "eng_e1_01_gateway_stream_receipt",
+  "title": "修正断线重连后的流式账单",
+  "track": "engineering",
+  "domain": "llm_gateway",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "E1_requirements",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/events.md",
+    "docs/incident_91.md",
+    "docs/issue_73.md",
+    "docs/pricing.md"
+  ],
+  "expected_files_modified": [
+    "src/billing.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/events.md",
+    "docs/incident_91.md",
+    "docs/issue_73.md",
+    "docs/pricing.md",
+    "src/__init__.py",
+    "src/api.py",
+    "src/audit.py",
+    "src/config.py",
+    "src/limits.py",
+    "src/router.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

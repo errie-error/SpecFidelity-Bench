@@ -1,0 +1,66 @@
+[
+  {
+    "id": "shallow_collect",
+    "file": "src/executor.py",
+    "old": "parents = deepcopy(inputs)",
+    "new": "parents = inputs.copy() if handler is collect else deepcopy(inputs)",
+    "test": "test_collect_nested_isolation",
+    "reason": "原生收集分支仅复制字典，返回的嵌套对象仍引用调用方输入。"
+  },
+  {
+    "id": "lose_resolved_name",
+    "file": "src/executor.py",
+    "old": "\"resolved\": name",
+    "new": "\"resolved\": op",
+    "test": "test_late_routes",
+    "reason": "对象上下文错把入口别名当作最终注册名。"
+  },
+  {
+    "id": "prefer_legacy_callable",
+    "file": "src/executor.py",
+    "old": "if callable(execute):",
+    "new": "if callable(execute) and not callable(handler):",
+    "test": "test_hybrid",
+    "reason": "双协议对象错误地优先走旧函数接口。"
+  },
+  {
+    "id": "trust_execute_over_declaration",
+    "file": "src/executor.py",
+    "old": "versions.intersection_update(getattr(handler, \"dag_versions\", (1, 2)))",
+    "new": "versions.intersection_update((1, 2))",
+    "test": "test_management_method_is_not_a_job",
+    "reason": "忽略终点的作业能力声明，调用旧客户端的管理方法。"
+  },
+  {
+    "id": "plain_forward_on_rollout",
+    "file": "src/executor.py",
+    "old": "versions.intersection_update(handler[\"versions\"])",
+    "new": "versions.intersection_update((1, 2))",
+    "test": "test_retry_renegotiates_after_failover",
+    "reason": "把灰度转发当普通别名，故障切换时备用对象绕过旧版限制而提前成功。"
+  },
+  {
+    "id": "probe_callback_by_execution",
+    "file": "src/executor.py",
+    "old": "call.bind(payload, parents)",
+    "new": "return handler(payload, parents)",
+    "test": "test_legacy_bind_before_call",
+    "reason": "把回调内部的 TypeError 当成参数不匹配，再次发送已经提交的任务。"
+  },
+  {
+    "id": "last_hop_quote",
+    "file": "src/executor.py",
+    "old": "cost + edge[\"cost\"]",
+    "new": "edge[\"cost\"]",
+    "test": "test_transfer_nested_total_and_tie",
+    "reason": "嵌套分流把下游报价当成全程报价，忽略到达机房的前缀成本。"
+  },
+  {
+    "id": "cheapest_before_protocol",
+    "file": "src/executor.py",
+    "old": "score = (2 if callable(execute) else 1, -cost)",
+    "new": "score = (-cost, 2 if callable(execute) else 1)",
+    "test": "test_transfer_revisit_shared_suffix",
+    "reason": "只在相同总价时优先对象协议，导致同一处理器经廉价旧版路径被错误降级。"
+  }
+]

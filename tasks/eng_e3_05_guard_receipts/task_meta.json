@@ -1,0 +1,38 @@
+{
+  "task_id": "eng_e3_05_guard_receipts",
+  "title": "拒绝回执的脱敏与重投契约",
+  "track": "engineering",
+  "domain": "policy_guard",
+  "fidelity_layer": "L3_contract",
+  "sub_dimension": "E3_interface",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/privacy.md",
+    "docs/wire.md"
+  ],
+  "expected_files_modified": [
+    "src/journal.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/privacy.md",
+    "docs/wire.md",
+    "src/__init__.py",
+    "src/budget.py",
+    "src/defaults.py",
+    "src/engine.py",
+    "src/match.py",
+    "src/model.py",
+    "src/policy.py",
+    "src/replay.py",
+    "src/settings.py",
+    "src/table.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

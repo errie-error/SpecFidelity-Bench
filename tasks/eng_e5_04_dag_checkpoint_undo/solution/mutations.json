@@ -1,0 +1,66 @@
+[
+  {
+    "id": "defer_order_until_dump",
+    "file": "src/runner.py",
+    "old": "sort_keys=True",
+    "new": "sort_keys=False",
+    "test": "test_canonical_undo_error",
+    "reason": "只在导出时排序，连续运行与恢复得到不同的补偿异常串。"
+  },
+  {
+    "id": "numeric_version_equality",
+    "file": "src/store.py",
+    "old": "type(data.get(\"version\")) is not int or data[\"version\"] not in (1, 2)",
+    "new": "data.get(\"version\") not in (1, 2)",
+    "test": "test_version_type",
+    "reason": "数值相等检查错误接受 true 和 2.0 作为协议版本。"
+  },
+  {
+    "id": "compensate_cache_hit",
+    "file": "src/runner.py",
+    "old": "if row[\"state\"] == \"ok\" and \"undo\"",
+    "new": "if row[\"state\"] in (\"ok\", \"cached\") and \"undo\"",
+    "test": "test_reverse",
+    "reason": "将未执行过正向算子的缓存命中误纳入补偿。"
+  },
+  {
+    "id": "key_per_delivery",
+    "file": "src/runner.py",
+    "old": "\"key\": [failed, name]",
+    "new": "\"key\": [failed, name, self._attempt]",
+    "test": "test_lost_ack_uses_one_business_key",
+    "reason": "把投递次数并入业务键，已提交但丢失回执时服务端无法识别重发。"
+  },
+  {
+    "id": "forget_pending_attempt_on_restart",
+    "file": "src/runner.py",
+    "old": "            self._advance(entry)",
+    "new": "            self._advance(entry)\n        self._attempt = 1",
+    "test": "test_resume_pending_from_wire",
+    "reason": "只恢复当前补偿节点，丢失已消耗的尝试次数和最后的超时文案。"
+  },
+  {
+    "id": "retry_every_undo_error",
+    "file": "src/runner.py",
+    "old": "isinstance(exc, TimeoutError)",
+    "new": "isinstance(exc, Exception)",
+    "test": "test_same_message_distinct_terminal_errors",
+    "reason": "把所有回执式异常都看作回执丢失，错误重发本应终结的永久故障。"
+  },
+  {
+    "id": "only_direct_dependents",
+    "file": "src/runner.py",
+    "old": "set(self.graph.descendants(name))",
+    "new": "set(self.graph.children[name])",
+    "test": "test_transfer_block_through_cached_and_unmanaged",
+    "reason": "仅检查直接子节点是否仍需补偿，遗漏经缓存和无补偿节点传递的占用。"
+  },
+  {
+    "id": "one_retry_class",
+    "file": "src/runner.py",
+    "old": "key=lambda name: self._pending.get(name, {}).get(\"attempt\", 0)",
+    "new": "key=lambda name: name in self._pending",
+    "test": "test_transfer_multiple_unconfirmed_receipts",
+    "reason": "只区分首次与重发，多个未确认节点之间始终按逆序，第三次投递抢在另一笔第二次之前。"
+  }
+]

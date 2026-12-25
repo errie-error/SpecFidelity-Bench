@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 首个 done 后不可预读。",
+    "test": "test_no_overread"
+  },
+  {
+    "source": "docs/events.md",
+    "requirement": "S1/S3 区分独立缓存帧、嵌套调试统计及未知帧。",
+    "test": "test_debug_cache_is_not_a_receipt"
+  },
+  {
+    "source": "docs/issue_73.md",
+    "requirement": "I1 同号生成增量首次为准，包括零值。",
+    "test": "test_zero_wins"
+  },
+  {
+    "source": "docs/pricing.md",
+    "requirement": "B1–B2 计算折扣单价，缓存抵扣封顶为输入量。",
+    "test": "test_high_water_mark"
+  },
+  {
+    "source": "docs/incident_91.md",
+    "requirement": "H1 同号缓存快照依然取窗口内最大值。",
+    "test": "test_cache_reconnect_window"
+  },
+  {
+    "source": "docs/incident_91.md",
+    "requirement": "H2 调试预取量不可用作缺失样本的替代值。",
+    "test": "test_debug_cache_is_not_a_receipt"
+  }
+]

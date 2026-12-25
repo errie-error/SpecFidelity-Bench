@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1：先比较团队距离，再比较工具精度。",
+    "test": "test_distance_first"
+  },
+  {
+    "source": "docs/groups.md",
+    "requirement": "G1：逐段向上查找，不在不匹配的直属父队停止。",
+    "test": "test_grandparent_before_global"
+  },
+  {
+    "source": "docs/dispatch.md",
+    "requirement": "D1：跨多层的祖先仍比全局精确卡近。",
+    "test": "test_grandparent_before_global"
+  },
+  {
+    "source": "docs/tools.md",
+    "requirement": "T1：单星恰一段，双星可空也可跨段。",
+    "test": "test_tail_sizes"
+  },
+  {
+    "source": "docs/tools.md",
+    "requirement": "T2：先比字面段数，再比尾部模式。",
+    "test": "test_literal_count"
+  },
+  {
+    "source": "docs/issue_17.md",
+    "requirement": "I1：同精度拒绝优先，同效果按原表顺序。",
+    "test": "test_tie"
+  }
+]

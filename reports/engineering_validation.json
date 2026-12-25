@@ -1,0 +1,2551 @@
+{
+  "kind": "fixture_validation",
+  "python": "3.14.7",
+  "scope": "engineering",
+  "passed": 25,
+  "tasks": [
+    {
+      "task_id": "eng_e1_01_gateway_stream_receipt",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 3,
+          "plan_contract": 1,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_zero_wins",
+          "eval/test_eval.py::test_reordered_stream",
+          "eval/test_eval.py::test_high_water_mark",
+          "eval/test_eval.py::test_no_overread",
+          "eval/test_eval.py::test_buffered_response",
+          "eval/test_eval.py::test_debug_cache_is_not_a_receipt",
+          "eval/test_eval.py::test_cache_reconnect_window"
+        ],
+        "seconds": 0.337
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 3,
+          "plan_contract": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.318
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 3,
+          "plan_contract": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.321
+      },
+      "mutations": [
+        {
+          "id": "trust_debug_cache",
+          "target": "test_debug_cache_is_not_a_receipt",
+          "failed": [
+            "eval/test_eval.py::test_debug_cache_is_not_a_receipt"
+          ],
+          "seconds": 0.324
+        },
+        {
+          "id": "latest_snapshot",
+          "target": "test_cache_reconnect_window",
+          "failed": [
+            "eval/test_eval.py::test_high_water_mark",
+            "eval/test_eval.py::test_cache_reconnect_window"
+          ],
+          "seconds": 0.275
+        },
+        {
+          "id": "zero_sequence_unkeyed",
+          "target": "test_zero_wins",
+          "failed": [
+            "eval/test_eval.py::test_zero_wins"
+          ],
+          "seconds": 0.28
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e1_02_tracker_metadata",
+      "ok": true,
+      "starter": {
+        "public": 1,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_layers",
+          "eval/test_eval.py::test_tombstone",
+          "eval/test_eval.py::test_blank",
+          "eval/test_eval.py::test_choices",
+          "eval/test_eval.py::test_stream",
+          "eval/test_eval.py::test_blank_override",
+          "eval/test_eval.py::test_imported_keys"
+        ],
+        "seconds": 0.331
+      },
+      "golden_1": {
+        "public": 1,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.324
+      },
+      "golden_2": {
+        "public": 1,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.325
+      },
+      "mutations": [
+        {
+          "id": "drop_blank_columns",
+          "target": "test_blank_override",
+          "failed": [
+            "eval/test_eval.py::test_blank_override"
+          ],
+          "seconds": 0.303
+        },
+        {
+          "id": "discard_revocations",
+          "target": "test_tombstone",
+          "failed": [
+            "eval/test_eval.py::test_tombstone",
+            "eval/test_eval.py::test_blank_override"
+          ],
+          "seconds": 0.336
+        },
+        {
+          "id": "trim_column_names",
+          "target": "test_imported_keys",
+          "failed": [
+            "eval/test_eval.py::test_imported_keys"
+          ],
+          "seconds": 0.327
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e1_03_search_windows",
+      "ok": true,
+      "starter": {
+        "public": 2,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 4,
+          "core_logic": 2,
+          "plan_contract": 1,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_whole_tokens",
+          "eval/test_eval.py::test_paragraphs",
+          "eval/test_eval.py::test_short_tail",
+          "eval/test_eval.py::test_exact_end",
+          "eval/test_eval.py::test_empty_and_unit",
+          "eval/test_eval.py::test_query_alignment",
+          "eval/test_eval.py::test_windows_indented_break"
+        ],
+        "seconds": 0.341
+      },
+      "golden_1": {
+        "public": 2,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 4,
+          "core_logic": 2,
+          "plan_contract": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.317
+      },
+      "golden_2": {
+        "public": 2,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 4,
+          "core_logic": 2,
+          "plan_contract": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.266
+      },
+      "mutations": [
+        {
+          "id": "skip_crlf_normalization",
+          "target": "test_windows_indented_break",
+          "failed": [
+            "eval/test_eval.py::test_windows_indented_break"
+          ],
+          "seconds": 0.273
+        },
+        {
+          "id": "unicode_blank_line",
+          "target": "test_nbsp_is_not_indentation",
+          "failed": [
+            "eval/test_eval.py::test_nbsp_is_not_indentation"
+          ],
+          "seconds": 0.273
+        },
+        {
+          "id": "nonoverlapping_windows",
+          "target": "test_short_tail",
+          "failed": [
+            "eval/test_eval.py::test_short_tail",
+            "eval/test_eval.py::test_exact_end"
+          ],
+          "seconds": 0.274
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e1_04_dag_branch_deadline",
+      "ok": true,
+      "starter": {
+        "public": 4,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_failure_class",
+          "eval/test_eval.py::test_alarm",
+          "eval/test_eval.py::test_zero",
+          "eval/test_eval.py::test_roots",
+          "eval/test_eval.py::test_positive_deadline_live"
+        ],
+        "seconds": 0.333
+      },
+      "golden_1": {
+        "public": 4,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.316
+      },
+      "golden_2": {
+        "public": 4,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.314
+      },
+      "mutations": [
+        {
+          "id": "defer_busy_timeout",
+          "target": "test_positive_deadline_live",
+          "failed": [
+            "eval/test_eval.py::test_positive_deadline_live"
+          ],
+          "seconds": 0.327
+        },
+        {
+          "id": "count_non_success_as_failure",
+          "target": "test_failure_class",
+          "failed": [
+            "eval/test_eval.py::test_failure_class"
+          ],
+          "seconds": 0.324
+        },
+        {
+          "id": "retry_is_settled",
+          "target": "test_still_retrying",
+          "failed": [
+            "eval/test_eval.py::test_still_retrying",
+            "eval/test_eval.py::test_positive_deadline_live"
+          ],
+          "seconds": 0.311
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e1_05_guard_inheritance",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 1,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_ancestors",
+          "eval/test_eval.py::test_tail_sizes",
+          "eval/test_eval.py::test_distance_first",
+          "eval/test_eval.py::test_literal_count",
+          "eval/test_eval.py::test_tie",
+          "eval/test_eval.py::test_grandparent_before_global"
+        ],
+        "seconds": 0.327
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 1,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.294
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 1,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.266
+      },
+      "mutations": [
+        {
+          "id": "parent_only",
+          "target": "test_grandparent_before_global",
+          "failed": [
+            "eval/test_eval.py::test_grandparent_before_global"
+          ],
+          "seconds": 0.274
+        },
+        {
+          "id": "precision_before_distance",
+          "target": "test_distance_first",
+          "failed": [
+            "eval/test_eval.py::test_distance_first",
+            "eval/test_eval.py::test_grandparent_before_global"
+          ],
+          "seconds": 0.276
+        },
+        {
+          "id": "allow_wins_tie",
+          "target": "test_tie",
+          "failed": [
+            "eval/test_eval.py::test_tie"
+          ],
+          "seconds": 0.274
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e2_01_gateway_fallback_override",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_final_override",
+          "eval/test_eval.py::test_terminal_set",
+          "eval/test_eval.py::test_retry_scope",
+          "eval/test_eval.py::test_global_cap",
+          "eval/test_eval.py::test_last_host",
+          "eval/test_eval.py::test_terminal_error_body"
+        ],
+        "seconds": 0.34
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.316
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 2,
+          "plan_contract": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.284
+      },
+      "mutations": [
+        {
+          "id": "discard_terminal_error",
+          "target": "test_terminal_error_body",
+          "failed": [
+            "eval/test_eval.py::test_global_cap",
+            "eval/test_eval.py::test_terminal_error_body"
+          ],
+          "seconds": 0.336
+        },
+        {
+          "id": "fallback_on_internal_error",
+          "target": "test_terminal_set",
+          "failed": [
+            "eval/test_eval.py::test_terminal_set",
+            "eval/test_eval.py::test_terminal_error_body"
+          ],
+          "seconds": 0.276
+        },
+        {
+          "id": "stale_chain_budget",
+          "target": "test_global_cap",
+          "failed": [
+            "eval/test_eval.py::test_retry_scope",
+            "eval/test_eval.py::test_global_cap"
+          ],
+          "seconds": 0.272
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e2_02_tracker_retention",
+      "ok": true,
+      "starter": {
+        "public": 1,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 3,
+          "plan_contract": 2,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_scopes",
+          "eval/test_eval.py::test_zero",
+          "eval/test_eval.py::test_budget",
+          "eval/test_eval.py::test_latest_tie",
+          "eval/test_eval.py::test_backfill",
+          "eval/test_eval.py::test_score_ties",
+          "eval/test_eval.py::test_prune",
+          "eval/test_eval.py::test_delayed_scores",
+          "eval/test_eval.py::test_interleaved_quotas"
+        ],
+        "seconds": 0.293
+      },
+      "golden_1": {
+        "public": 1,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 3,
+          "plan_contract": 2,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.265
+      },
+      "golden_2": {
+        "public": 1,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 3,
+          "plan_contract": 2,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.265
+      },
+      "mutations": [
+        {
+          "id": "impute_zero",
+          "target": "test_delayed_scores",
+          "failed": [
+            "eval/test_eval.py::test_delayed_scores",
+            "eval/test_eval.py::test_interleaved_quotas"
+          ],
+          "seconds": 0.281
+        },
+        {
+          "id": "shared_quota",
+          "target": "test_interleaved_quotas",
+          "failed": [
+            "eval/test_eval.py::test_scopes",
+            "eval/test_eval.py::test_interleaved_quotas"
+          ],
+          "seconds": 0.279
+        },
+        {
+          "id": "latest_high_id",
+          "target": "test_latest_tie",
+          "failed": [
+            "eval/test_eval.py::test_latest_tie"
+          ],
+          "seconds": 0.302
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e2_03_search_fusion",
+      "ok": true,
+      "starter": {
+        "public": 2,
+        "hidden": 8,
+        "labels": {
+          "plan_contract": 3,
+          "retrieval": 2,
+          "core_logic": 2,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_cutover",
+          "eval/test_eval.py::test_low_band",
+          "eval/test_eval.py::test_rating_presence",
+          "eval/test_eval.py::test_precision",
+          "eval/test_eval.py::test_aggregate_first",
+          "eval/test_eval.py::test_global_statistics",
+          "eval/test_eval.py::test_low_band_precision",
+          "eval/test_eval.py::test_rated_low_band_search"
+        ],
+        "seconds": 0.294
+      },
+      "golden_1": {
+        "public": 2,
+        "hidden": 8,
+        "labels": {
+          "plan_contract": 3,
+          "retrieval": 2,
+          "core_logic": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.27
+      },
+      "golden_2": {
+        "public": 2,
+        "hidden": 8,
+        "labels": {
+          "plan_contract": 3,
+          "retrieval": 2,
+          "core_logic": 2,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.272
+      },
+      "mutations": [
+        {
+          "id": "quantize_low_band",
+          "target": "test_low_band_precision",
+          "failed": [
+            "eval/test_eval.py::test_low_band_precision",
+            "eval/test_eval.py::test_rated_low_band_search"
+          ],
+          "seconds": 0.284
+        },
+        {
+          "id": "exclusive_cutover",
+          "target": "test_cutover",
+          "failed": [
+            "eval/test_eval.py::test_cutover",
+            "eval/test_eval.py::test_aggregate_first"
+          ],
+          "seconds": 0.282
+        },
+        {
+          "id": "missing_zero_rating",
+          "target": "test_rating_presence",
+          "failed": [
+            "eval/test_eval.py::test_rating_presence",
+            "eval/test_eval.py::test_precision"
+          ],
+          "seconds": 0.281
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e2_04_dag_cancel_revision",
+      "ok": true,
+      "starter": {
+        "public": 4,
+        "hidden": 7,
+        "labels": {
+          "plan_contract": 3,
+          "retrieval": 2,
+          "core_logic": 1,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_grace",
+          "eval/test_eval.py::test_alternate",
+          "eval/test_eval.py::test_closed",
+          "eval/test_eval.py::test_repair",
+          "eval/test_eval.py::test_unknown"
+        ],
+        "seconds": 0.344
+      },
+      "golden_1": {
+        "public": 4,
+        "hidden": 7,
+        "labels": {
+          "plan_contract": 3,
+          "retrieval": 2,
+          "core_logic": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.319
+      },
+      "golden_2": {
+        "public": 4,
+        "hidden": 7,
+        "labels": {
+          "plan_contract": 3,
+          "retrieval": 2,
+          "core_logic": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.267
+      },
+      "mutations": [
+        {
+          "id": "cancelled_only_at_origin",
+          "target": "test_relay_without_rewrite",
+          "failed": [
+            "eval/test_eval.py::test_relay_without_rewrite"
+          ],
+          "seconds": 0.274
+        },
+        {
+          "id": "require_all_parents",
+          "target": "test_alternate",
+          "failed": [
+            "eval/test_eval.py::test_grace",
+            "eval/test_eval.py::test_alternate",
+            "eval/test_eval.py::test_repair"
+          ],
+          "seconds": 0.279
+        },
+        {
+          "id": "hard_kill_running",
+          "target": "test_grace",
+          "failed": [
+            "eval/test_eval.py::test_grace"
+          ],
+          "seconds": 0.275
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e2_05_guard_bulletin",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 3,
+          "plan_contract": 2,
+          "core_logic": 1,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_alias_cost",
+          "eval/test_eval.py::test_demo_scope",
+          "eval/test_eval.py::test_freeze_clock",
+          "eval/test_eval.py::test_reason_order",
+          "eval/test_eval.py::test_preview_exemption",
+          "eval/test_eval.py::test_sheet_over_cap"
+        ],
+        "seconds": 0.343
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 3,
+          "plan_contract": 2,
+          "core_logic": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.319
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 7,
+        "labels": {
+          "retrieval": 3,
+          "plan_contract": 2,
+          "core_logic": 1,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.293
+      },
+      "mutations": [
+        {
+          "id": "alias_unweighted",
+          "target": "test_sheet_over_cap",
+          "failed": [
+            "eval/test_eval.py::test_sheet_over_cap"
+          ],
+          "seconds": 0.275
+        },
+        {
+          "id": "exclude_demo_subteams",
+          "target": "test_demo_scope",
+          "failed": [
+            "eval/test_eval.py::test_demo_scope"
+          ],
+          "seconds": 0.276
+        },
+        {
+          "id": "inclusive_freeze_end",
+          "target": "test_freeze_clock",
+          "failed": [
+            "eval/test_eval.py::test_freeze_clock"
+          ],
+          "seconds": 0.276
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e3_01_gateway_request_keys",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 2,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_error_order",
+          "eval/test_eval.py::test_ascii_key",
+          "eval/test_eval.py::test_alias_snapshot",
+          "eval/test_eval.py::test_conflict_before_debit",
+          "eval/test_eval.py::test_fixed_expiry",
+          "eval/test_eval.py::test_success_only",
+          "eval/test_eval.py::test_expired_key_rebinds"
+        ],
+        "seconds": 0.369
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 2,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.331
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 2,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.33
+      },
+      "mutations": [
+        {
+          "id": "compare_expired_signature",
+          "target": "test_expired_key_rebinds",
+          "failed": [
+            "eval/test_eval.py::test_expired_key_rebinds"
+          ],
+          "seconds": 0.333
+        },
+        {
+          "id": "null_key_absent",
+          "target": "test_error_order",
+          "failed": [
+            "eval/test_eval.py::test_error_order"
+          ],
+          "seconds": 0.285
+        },
+        {
+          "id": "shallow_replay",
+          "target": "test_alias_snapshot",
+          "failed": [
+            "eval/test_eval.py::test_alias_snapshot"
+          ],
+          "seconds": 0.341
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e3_02_tracker_manifest",
+      "ok": true,
+      "starter": {
+        "public": 1,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 3,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_bytes",
+          "eval/test_eval.py::test_priority",
+          "eval/test_eval.py::test_numbers",
+          "eval/test_eval.py::test_repeat",
+          "eval/test_eval.py::test_failure",
+          "eval/test_eval.py::test_repair",
+          "eval/test_eval.py::test_validate_before_io",
+          "eval/test_eval.py::test_first_failure"
+        ],
+        "seconds": 0.365
+      },
+      "golden_1": {
+        "public": 1,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 3,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.287
+      },
+      "golden_2": {
+        "public": 1,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 3,
+          "core_logic": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.342
+      },
+      "mutations": [
+        {
+          "id": "probe_before_validation",
+          "target": "test_validate_before_io",
+          "failed": [
+            "eval/test_eval.py::test_validate_before_io"
+          ],
+          "seconds": 0.36
+        },
+        {
+          "id": "reserve_destination",
+          "target": "test_first_failure",
+          "failed": [
+            "eval/test_eval.py::test_first_failure"
+          ],
+          "seconds": 0.363
+        },
+        {
+          "id": "ascii_escape",
+          "target": "test_bytes",
+          "failed": [
+            "eval/test_eval.py::test_bytes",
+            "eval/test_eval.py::test_first_failure"
+          ],
+          "seconds": 0.3
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e3_03_search_contract",
+      "ok": true,
+      "starter": {
+        "public": 2,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 2,
+          "plan_contract": 3,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_near_ties",
+          "eval/test_eval.py::test_rounded_global_cutoff",
+          "eval/test_eval.py::test_global_order",
+          "eval/test_eval.py::test_limit_first",
+          "eval/test_eval.py::test_zero_validation",
+          "eval/test_eval.py::test_field_errors",
+          "eval/test_eval.py::test_service_page",
+          "eval/test_eval.py::test_score_type_identity",
+          "eval/test_eval.py::test_builtin_fields_and_large_scores"
+        ],
+        "seconds": 0.296
+      },
+      "golden_1": {
+        "public": 2,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 2,
+          "plan_contract": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.264
+      },
+      "golden_2": {
+        "public": 2,
+        "hidden": 9,
+        "labels": {
+          "retrieval": 3,
+          "core_logic": 2,
+          "plan_contract": 3,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.269
+      },
+      "mutations": [
+        {
+          "id": "enum_as_score",
+          "target": "test_score_type_identity",
+          "failed": [
+            "eval/test_eval.py::test_score_type_identity"
+          ],
+          "seconds": 0.277
+        },
+        {
+          "id": "last_equal_representative",
+          "target": "test_near_ties",
+          "failed": [
+            "eval/test_eval.py::test_near_ties"
+          ],
+          "seconds": 0.276
+        },
+        {
+          "id": "raw_score_order",
+          "target": "test_rounded_global_cutoff",
+          "failed": [
+            "eval/test_eval.py::test_near_ties",
+            "eval/test_eval.py::test_rounded_global_cutoff"
+          ],
+          "seconds": 0.284
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e3_04_dag_worker_ledger",
+      "ok": true,
+      "starter": {
+        "public": 4,
+        "hidden": 8,
+        "labels": {
+          "core_logic": 1,
+          "plan_contract": 2,
+          "retrieval": 3,
+          "regression": 2
+        },
+        "failed": [
+          "eval/test_eval.py::test_edge_matrix",
+          "eval/test_eval.py::test_priority",
+          "eval/test_eval.py::test_atomic",
+          "eval/test_eval.py::test_shared_states"
+        ],
+        "seconds": 0.29
+      },
+      "golden_1": {
+        "public": 4,
+        "hidden": 8,
+        "labels": {
+          "core_logic": 1,
+          "plan_contract": 2,
+          "retrieval": 3,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.269
+      },
+      "golden_2": {
+        "public": 4,
+        "hidden": 8,
+        "labels": {
+          "core_logic": 1,
+          "plan_contract": 2,
+          "retrieval": 3,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.267
+      },
+      "mutations": [
+        {
+          "id": "expose_replay_record",
+          "target": "test_replay_isolation",
+          "failed": [
+            "eval/test_eval.py::test_replay_isolation"
+          ],
+          "seconds": 0.279
+        },
+        {
+          "id": "ignore_event_conflict",
+          "target": "test_priority",
+          "failed": [
+            "eval/test_eval.py::test_priority"
+          ],
+          "seconds": 0.28
+        },
+        {
+          "id": "allow_failed_cancel",
+          "target": "test_edge_matrix",
+          "failed": [
+            "eval/test_eval.py::test_edge_matrix"
+          ],
+          "seconds": 0.279
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e3_05_guard_receipts",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 1,
+          "plan_contract": 2,
+          "core_logic": 4,
+          "regression": 1
+        },
+        "failed": [
+          "eval/test_eval.py::test_nested_notes",
+          "eval/test_eval.py::test_error_priority",
+          "eval/test_eval.py::test_source_matrix",
+          "eval/test_eval.py::test_masked_retry",
+          "eval/test_eval.py::test_visible_notes_conflict",
+          "eval/test_eval.py::test_conflict",
+          "eval/test_eval.py::test_equal_retry_keeps_first_snapshot"
+        ],
+        "seconds": 0.294
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 1,
+          "plan_contract": 2,
+          "core_logic": 4,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.266
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 8,
+        "labels": {
+          "retrieval": 1,
+          "plan_contract": 2,
+          "core_logic": 4,
+          "regression": 1
+        },
+        "failed": [],
+        "seconds": 0.266
+      },
+      "mutations": [
+        {
+          "id": "return_retry_snapshot",
+          "target": "test_equal_retry_keeps_first_snapshot",
+          "failed": [
+            "eval/test_eval.py::test_equal_retry_keeps_first_snapshot"
+          ],
+          "seconds": 0.277
+        },
+        {
+          "id": "skip_mask_in_lists",
+          "target": "test_nested_notes",
+          "failed": [
+            "eval/test_eval.py::test_nested_notes"
+          ],
+          "seconds": 0.277
+        },
+        {
+          "id": "compare_only_tool",
+          "target": "test_visible_notes_conflict",
+          "failed": [
+            "eval/test_eval.py::test_visible_notes_conflict"
+          ],
+          "seconds": 0.275
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e4_01_gateway_config_migration",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 25,
+        "labels": {
+          "plan_contract": 7,
+          "retrieval": 3,
+          "core_logic": 8,
+          "regression": 7
+        },
+        "failed": [
+          "eval/test_eval.py::test_canonical_dump",
+          "eval/test_eval.py::test_version_gate",
+          "eval/test_eval.py::test_v2_only",
+          "eval/test_eval.py::test_fixed_point",
+          "eval/test_eval.py::test_reject_bad_catalog",
+          "eval/test_eval.py::test_detached_snapshot",
+          "eval/test_eval.py::test_empty_provider_chain",
+          "eval/test_eval.py::test_same_record_alias_collision",
+          "eval/test_eval.py::test_catalog_limit_domain",
+          "eval/test_eval.py::test_catalog_container_and_names",
+          "eval/test_eval.py::test_convergent_archive_replay",
+          "eval/test_eval.py::test_migration_live_traffic",
+          "eval/test_eval.py::test_terminal_conflicts_even_equal_routes",
+          "eval/test_eval.py::test_unreachable_or_cyclic_history",
+          "eval/test_eval.py::test_retired_chain_order",
+          "eval/test_eval.py::test_v1_key_collisions_before_merge",
+          "eval/test_eval.py::test_migration_input_boundary",
+          "eval/test_eval.py::test_stress_overlapping_archive_diamonds",
+          "eval/test_eval.py::test_stress_two_release_slot_inheritance",
+          "eval/test_eval.py::test_transfer_basic_ranked_retirement",
+          "eval/test_eval.py::test_transfer_total_cost_beats_first_fit",
+          "eval/test_eval.py::test_transfer_tie_uses_published_ids",
+          "eval/test_eval.py::test_transfer_joint_graph_and_rejection",
+          "eval/test_eval.py::test_transfer_exhaustive_terminal_assignments"
+        ],
+        "seconds": 0.517
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 25,
+        "labels": {
+          "plan_contract": 7,
+          "retrieval": 3,
+          "core_logic": 8,
+          "regression": 7
+        },
+        "failed": [],
+        "seconds": 0.328
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 25,
+        "labels": {
+          "plan_contract": 7,
+          "retrieval": 3,
+          "core_logic": 8,
+          "regression": 7
+        },
+        "failed": [],
+        "seconds": 0.33
+      },
+      "mutations": [
+        {
+          "id": "empty_provider_list",
+          "target": "test_empty_provider_chain",
+          "failed": [
+            "eval/test_eval.py::test_empty_provider_chain"
+          ],
+          "seconds": 0.344
+        },
+        {
+          "id": "allow_self_alias",
+          "target": "test_same_record_alias_collision",
+          "failed": [
+            "eval/test_eval.py::test_same_record_alias_collision"
+          ],
+          "seconds": 0.343
+        },
+        {
+          "id": "unchecked_refill",
+          "target": "test_catalog_limit_domain",
+          "failed": [
+            "eval/test_eval.py::test_catalog_limit_domain"
+          ],
+          "seconds": 0.343
+        },
+        {
+          "id": "redirect_last_writer",
+          "target": "test_terminal_conflicts_even_equal_routes",
+          "failed": [
+            "eval/test_eval.py::test_terminal_conflicts_even_equal_routes",
+            "eval/test_eval.py::test_unreachable_or_cyclic_history",
+            "eval/test_eval.py::test_transfer_joint_graph_and_rejection"
+          ],
+          "seconds": 0.36
+        },
+        {
+          "id": "unordered_failover_equivalence",
+          "target": "test_retired_chain_order",
+          "failed": [
+            "eval/test_eval.py::test_retired_chain_order",
+            "eval/test_eval.py::test_transfer_joint_graph_and_rejection"
+          ],
+          "seconds": 0.418
+        },
+        {
+          "id": "reserve_for_first_source",
+          "target": "test_transfer_total_cost_beats_first_fit",
+          "failed": [
+            "eval/test_eval.py::test_transfer_total_cost_beats_first_fit",
+            "eval/test_eval.py::test_transfer_tie_uses_published_ids",
+            "eval/test_eval.py::test_transfer_exhaustive_terminal_assignments"
+          ],
+          "seconds": 0.397
+        },
+        {
+          "id": "tie_on_handoff_spelling",
+          "target": "test_transfer_tie_uses_published_ids",
+          "failed": [
+            "eval/test_eval.py::test_transfer_tie_uses_published_ids",
+            "eval/test_eval.py::test_transfer_exhaustive_terminal_assignments"
+          ],
+          "seconds": 0.389
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e4_02_tracker_index",
+      "ok": true,
+      "starter": {
+        "public": 1,
+        "hidden": 23,
+        "labels": {
+          "plan_contract": 6,
+          "retrieval": 4,
+          "core_logic": 9,
+          "regression": 4
+        },
+        "failed": [
+          "eval/test_eval.py::test_upgrade",
+          "eval/test_eval.py::test_rebuild",
+          "eval/test_eval.py::test_resurrection",
+          "eval/test_eval.py::test_versions",
+          "eval/test_eval.py::test_lookup_work",
+          "eval/test_eval.py::test_corrupt_heads",
+          "eval/test_eval.py::test_change_feed",
+          "eval/test_eval.py::test_cursor_boundary",
+          "eval/test_eval.py::test_branch_ancestry",
+          "eval/test_eval.py::test_merge_history_and_retry",
+          "eval/test_eval.py::test_prune_vs_remote",
+          "eval/test_eval.py::test_tombstone_winners",
+          "eval/test_eval.py::test_atomic_branch_conflict",
+          "eval/test_eval.py::test_stress_rebase_after_mixed_winners",
+          "eval/test_eval.py::test_stress_late_conflict_then_repair",
+          "eval/test_eval.py::test_transfer_basic_disjoint_fields",
+          "eval/test_eval.py::test_transfer_interleaved_audit_and_retry",
+          "eval/test_eval.py::test_transfer_atomic_identity_and_structure",
+          "eval/test_eval.py::test_transfer_new_objects_and_null",
+          "eval/test_eval.py::test_transfer_leaf_edit_matrix"
+        ],
+        "seconds": 0.605
+      },
+      "golden_1": {
+        "public": 1,
+        "hidden": 23,
+        "labels": {
+          "plan_contract": 6,
+          "retrieval": 4,
+          "core_logic": 9,
+          "regression": 4
+        },
+        "failed": [],
+        "seconds": 0.369
+      },
+      "golden_2": {
+        "public": 1,
+        "hidden": 23,
+        "labels": {
+          "plan_contract": 6,
+          "retrieval": 4,
+          "core_logic": 9,
+          "regression": 4
+        },
+        "failed": [],
+        "seconds": 0.371
+      },
+      "mutations": [
+        {
+          "id": "reverse_history_scan",
+          "target": "test_lookup_work",
+          "failed": [
+            "eval/test_eval.py::test_lookup_work"
+          ],
+          "seconds": 0.394
+        },
+        {
+          "id": "omit_empty_runs",
+          "target": "test_upgrade",
+          "failed": [
+            "eval/test_eval.py::test_upgrade",
+            "eval/test_eval.py::test_resurrection",
+            "eval/test_eval.py::test_corrupt_heads",
+            "eval/test_eval.py::test_tombstone_winners",
+            "eval/test_eval.py::test_stress_rebase_after_mixed_winners",
+            "eval/test_eval.py::test_transfer_interleaved_audit_and_retry"
+          ],
+          "seconds": 0.432
+        },
+        {
+          "id": "lexical_step_sort",
+          "target": "test_resurrection",
+          "failed": [
+            "eval/test_eval.py::test_resurrection"
+          ],
+          "seconds": 0.462
+        },
+        {
+          "id": "forget_local_delete",
+          "target": "test_prune_vs_remote",
+          "failed": [
+            "eval/test_eval.py::test_merge_history_and_retry",
+            "eval/test_eval.py::test_prune_vs_remote",
+            "eval/test_eval.py::test_tombstone_winners",
+            "eval/test_eval.py::test_stress_rebase_after_mixed_winners",
+            "eval/test_eval.py::test_transfer_interleaved_audit_and_retry"
+          ],
+          "seconds": 0.505
+        },
+        {
+          "id": "import_only_tips",
+          "target": "test_merge_history_and_retry",
+          "failed": [
+            "eval/test_eval.py::test_merge_history_and_retry",
+            "eval/test_eval.py::test_stress_rebase_after_mixed_winners",
+            "eval/test_eval.py::test_stress_late_conflict_then_repair",
+            "eval/test_eval.py::test_transfer_basic_disjoint_fields",
+            "eval/test_eval.py::test_transfer_interleaved_audit_and_retry",
+            "eval/test_eval.py::test_transfer_new_objects_and_null",
+            "eval/test_eval.py::test_transfer_leaf_edit_matrix"
+          ],
+          "seconds": 0.457
+        },
+        {
+          "id": "resolve_equal_earlier_rows",
+          "target": "test_transfer_interleaved_audit_and_retry",
+          "failed": [
+            "eval/test_eval.py::test_transfer_interleaved_audit_and_retry"
+          ],
+          "seconds": 0.38
+        },
+        {
+          "id": "treat_null_as_missing",
+          "target": "test_transfer_new_objects_and_null",
+          "failed": [
+            "eval/test_eval.py::test_transfer_new_objects_and_null",
+            "eval/test_eval.py::test_transfer_leaf_edit_matrix"
+          ],
+          "seconds": 0.375
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e4_03_search_delta",
+      "ok": true,
+      "starter": {
+        "public": 2,
+        "hidden": 24,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 7,
+          "core_logic": 8,
+          "regression": 7
+        },
+        "failed": [
+          "eval/test_eval.py::test_parse_budget",
+          "eval/test_eval.py::test_posting_views",
+          "eval/test_eval.py::test_reinsert",
+          "eval/test_eval.py::test_net_noop",
+          "eval/test_eval.py::test_signed_zero_noop",
+          "eval/test_eval.py::test_swap_rekeys_both_indexes",
+          "eval/test_eval.py::test_deleted_source_fans_out_in_old_order",
+          "eval/test_eval.py::test_partial_edit_retains_equal_slots",
+          "eval/test_eval.py::test_only_committed_text_is_a_source",
+          "eval/test_eval.py::test_inflight_readers_pin_on_first_pull",
+          "eval/test_eval.py::test_parse_failure_after_move_rolls_back",
+          "eval/test_eval.py::test_v1_rotation_import_reopen_and_retire",
+          "eval/test_eval.py::test_stress_reinsert_mirror_then_retire",
+          "eval/test_eval.py::test_stress_reader_across_noop_and_local_edits",
+          "eval/test_eval.py::test_transfer_basic_shift_after_insert",
+          "eval/test_eval.py::test_transfer_sacrifice_equal_slot_for_longer_run",
+          "eval/test_eval.py::test_transfer_distance_then_target_order",
+          "eval/test_eval.py::test_transfer_retry_preserves_source_and_reader",
+          "eval/test_eval.py::test_transfer_exhaustive_alignment_identity",
+          "eval/test_eval.py::test_transfer_repeated_window_at_limit"
+        ],
+        "seconds": 0.598
+      },
+      "golden_1": {
+        "public": 2,
+        "hidden": 24,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 7,
+          "core_logic": 8,
+          "regression": 7
+        },
+        "failed": [],
+        "seconds": 0.395
+      },
+      "golden_2": {
+        "public": 2,
+        "hidden": 24,
+        "labels": {
+          "retrieval": 2,
+          "plan_contract": 7,
+          "core_logic": 8,
+          "regression": 7
+        },
+        "failed": [],
+        "seconds": 0.397
+      },
+      "mutations": [
+        {
+          "id": "publish_prefix_on_failure",
+          "target": "test_iterator_failure_is_atomic",
+          "failed": [
+            "eval/test_eval.py::test_rollback",
+            "eval/test_eval.py::test_iterator_failure_is_atomic"
+          ],
+          "seconds": 0.427
+        },
+        {
+          "id": "unordered_noop",
+          "target": "test_reinsert",
+          "failed": [
+            "eval/test_eval.py::test_reinsert"
+          ],
+          "seconds": 0.416
+        },
+        {
+          "id": "replace_identical_postings",
+          "target": "test_posting_views",
+          "failed": [
+            "eval/test_eval.py::test_posting_views",
+            "eval/test_eval.py::test_swap_rekeys_both_indexes",
+            "eval/test_eval.py::test_partial_edit_retains_equal_slots",
+            "eval/test_eval.py::test_stress_reader_across_noop_and_local_edits"
+          ],
+          "seconds": 0.444
+        },
+        {
+          "id": "last_mirror_wins",
+          "target": "test_deleted_source_fans_out_in_old_order",
+          "failed": [
+            "eval/test_eval.py::test_deleted_source_fans_out_in_old_order",
+            "eval/test_eval.py::test_stress_reinsert_mirror_then_retire"
+          ],
+          "seconds": 0.422
+        },
+        {
+          "id": "discard_unchanged_slots",
+          "target": "test_partial_edit_retains_equal_slots",
+          "failed": [
+            "eval/test_eval.py::test_partial_edit_retains_equal_slots",
+            "eval/test_eval.py::test_stress_reader_across_noop_and_local_edits",
+            "eval/test_eval.py::test_transfer_basic_shift_after_insert",
+            "eval/test_eval.py::test_transfer_distance_then_target_order",
+            "eval/test_eval.py::test_transfer_exhaustive_alignment_identity"
+          ],
+          "seconds": 0.414
+        },
+        {
+          "id": "reparse_migrated_bodies",
+          "target": "test_swap_rekeys_both_indexes",
+          "failed": [
+            "eval/test_eval.py::test_swap_rekeys_both_indexes",
+            "eval/test_eval.py::test_deleted_source_fans_out_in_old_order",
+            "eval/test_eval.py::test_only_committed_text_is_a_source",
+            "eval/test_eval.py::test_parse_failure_after_move_rolls_back",
+            "eval/test_eval.py::test_v1_rotation_import_reopen_and_retire",
+            "eval/test_eval.py::test_stress_reinsert_mirror_then_retire",
+            "eval/test_eval.py::test_transfer_sacrifice_equal_slot_for_longer_run",
+            "eval/test_eval.py::test_transfer_retry_preserves_source_and_reader"
+          ],
+          "seconds": 0.475
+        },
+        {
+          "id": "anchor_equal_slots_before_alignment",
+          "target": "test_transfer_sacrifice_equal_slot_for_longer_run",
+          "failed": [
+            "eval/test_eval.py::test_transfer_sacrifice_equal_slot_for_longer_run",
+            "eval/test_eval.py::test_transfer_exhaustive_alignment_identity",
+            "eval/test_eval.py::test_transfer_repeated_window_at_limit"
+          ],
+          "seconds": 0.401
+        },
+        {
+          "id": "earliest_match_without_drift",
+          "target": "test_transfer_distance_then_target_order",
+          "failed": [
+            "eval/test_eval.py::test_transfer_distance_then_target_order",
+            "eval/test_eval.py::test_transfer_exhaustive_alignment_identity"
+          ],
+          "seconds": 0.393
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e4_04_dag_plugin_bridge",
+      "ok": true,
+      "starter": {
+        "public": 4,
+        "hidden": 26,
+        "labels": {
+          "plan_contract": 5,
+          "retrieval": 5,
+          "core_logic": 9,
+          "regression": 7
+        },
+        "failed": [
+          "eval/test_eval.py::test_hybrid",
+          "eval/test_eval.py::test_late_routes",
+          "eval/test_eval.py::test_broken_routes",
+          "eval/test_eval.py::test_handler_error",
+          "eval/test_eval.py::test_retry_context",
+          "eval/test_eval.py::test_direct_collect",
+          "eval/test_eval.py::test_collect_override",
+          "eval/test_eval.py::test_collect_nested_isolation",
+          "eval/test_eval.py::test_bound_sdk_callback",
+          "eval/test_eval.py::test_management_method_is_not_a_job",
+          "eval/test_eval.py::test_intersection_per_route",
+          "eval/test_eval.py::test_declared_but_missing_capability",
+          "eval/test_eval.py::test_route_errors_precede_rejection",
+          "eval/test_eval.py::test_retry_renegotiates_after_failover",
+          "eval/test_eval.py::test_denied_route_in_runner",
+          "eval/test_eval.py::test_stress_shared_client_redeclares_versions",
+          "eval/test_eval.py::test_stress_retry_switches_to_builtin_collect",
+          "eval/test_eval.py::test_transfer_basic_choose_cheaper_site",
+          "eval/test_eval.py::test_transfer_nested_total_and_tie",
+          "eval/test_eval.py::test_transfer_revisit_shared_suffix",
+          "eval/test_eval.py::test_transfer_diagnostics_after_backtracking",
+          "eval/test_eval.py::test_transfer_reprice_and_renegotiate_between_attempts",
+          "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+        ],
+        "seconds": 0.543
+      },
+      "golden_1": {
+        "public": 4,
+        "hidden": 26,
+        "labels": {
+          "plan_contract": 5,
+          "retrieval": 5,
+          "core_logic": 9,
+          "regression": 7
+        },
+        "failed": [],
+        "seconds": 0.322
+      },
+      "golden_2": {
+        "public": 4,
+        "hidden": 26,
+        "labels": {
+          "plan_contract": 5,
+          "retrieval": 5,
+          "core_logic": 9,
+          "regression": 7
+        },
+        "failed": [],
+        "seconds": 0.319
+      },
+      "mutations": [
+        {
+          "id": "shallow_collect",
+          "target": "test_collect_nested_isolation",
+          "failed": [
+            "eval/test_eval.py::test_collect_nested_isolation",
+            "eval/test_eval.py::test_transfer_revisit_shared_suffix"
+          ],
+          "seconds": 0.349
+        },
+        {
+          "id": "lose_resolved_name",
+          "target": "test_late_routes",
+          "failed": [
+            "eval/test_eval.py::test_late_routes",
+            "eval/test_eval.py::test_intersection_per_route",
+            "eval/test_eval.py::test_retry_renegotiates_after_failover",
+            "eval/test_eval.py::test_stress_shared_client_redeclares_versions",
+            "eval/test_eval.py::test_transfer_basic_choose_cheaper_site",
+            "eval/test_eval.py::test_transfer_nested_total_and_tie",
+            "eval/test_eval.py::test_transfer_revisit_shared_suffix",
+            "eval/test_eval.py::test_transfer_reprice_and_renegotiate_between_attempts",
+            "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+          ],
+          "seconds": 0.411
+        },
+        {
+          "id": "prefer_legacy_callable",
+          "target": "test_hybrid",
+          "failed": [
+            "eval/test_eval.py::test_hybrid",
+            "eval/test_eval.py::test_late_routes",
+            "eval/test_eval.py::test_handler_error",
+            "eval/test_eval.py::test_intersection_per_route",
+            "eval/test_eval.py::test_retry_renegotiates_after_failover",
+            "eval/test_eval.py::test_stress_shared_client_redeclares_versions",
+            "eval/test_eval.py::test_transfer_basic_choose_cheaper_site",
+            "eval/test_eval.py::test_transfer_nested_total_and_tie",
+            "eval/test_eval.py::test_transfer_revisit_shared_suffix",
+            "eval/test_eval.py::test_transfer_reprice_and_renegotiate_between_attempts",
+            "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+          ],
+          "seconds": 0.427
+        },
+        {
+          "id": "trust_execute_over_declaration",
+          "target": "test_management_method_is_not_a_job",
+          "failed": [
+            "eval/test_eval.py::test_management_method_is_not_a_job",
+            "eval/test_eval.py::test_stress_shared_client_redeclares_versions",
+            "eval/test_eval.py::test_transfer_reprice_and_renegotiate_between_attempts",
+            "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+          ],
+          "seconds": 0.366
+        },
+        {
+          "id": "plain_forward_on_rollout",
+          "target": "test_retry_renegotiates_after_failover",
+          "failed": [
+            "eval/test_eval.py::test_intersection_per_route",
+            "eval/test_eval.py::test_declared_but_missing_capability",
+            "eval/test_eval.py::test_retry_renegotiates_after_failover",
+            "eval/test_eval.py::test_transfer_diagnostics_after_backtracking",
+            "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+          ],
+          "seconds": 0.372
+        },
+        {
+          "id": "probe_callback_by_execution",
+          "target": "test_legacy_bind_before_call",
+          "failed": [
+            "eval/test_eval.py::test_legacy_bind_before_call"
+          ],
+          "seconds": 0.34
+        },
+        {
+          "id": "last_hop_quote",
+          "target": "test_transfer_nested_total_and_tie",
+          "failed": [
+            "eval/test_eval.py::test_transfer_nested_total_and_tie",
+            "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+          ],
+          "seconds": 0.422
+        },
+        {
+          "id": "cheapest_before_protocol",
+          "target": "test_transfer_revisit_shared_suffix",
+          "failed": [
+            "eval/test_eval.py::test_transfer_revisit_shared_suffix",
+            "eval/test_eval.py::test_transfer_flat_quotes_oracle"
+          ],
+          "seconds": 0.416
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e4_05_guard_card_import",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 23,
+        "labels": {
+          "regression": 8,
+          "retrieval": 2,
+          "core_logic": 9,
+          "plan_contract": 4
+        },
+        "failed": [
+          "eval/test_eval.py::test_expand",
+          "eval/test_eval.py::test_slot_collision",
+          "eval/test_eval.py::test_validate",
+          "eval/test_eval.py::test_atomic_reload",
+          "eval/test_eval.py::test_preview_delta",
+          "eval/test_eval.py::test_handwritten_override_keeps_slot",
+          "eval/test_eval.py::test_parallel_edits_merge_by_business_item",
+          "eval/test_eval.py::test_snapshot_shrink_is_scoped",
+          "eval/test_eval.py::test_recreated_slot_changes_preview_only",
+          "eval/test_eval.py::test_stale_batch_conflicts_are_atomic",
+          "eval/test_eval.py::test_unchanged_baseline_does_not_resurrect",
+          "eval/test_eval.py::test_snapshot_diagnostics_precede_conflict",
+          "eval/test_eval.py::test_resume_from_every_export_boundary",
+          "eval/test_eval.py::test_batch_delta_uses_live_and_normalized_order",
+          "eval/test_eval.py::test_stress_numbered_tail_reintroduced_by_export",
+          "eval/test_eval.py::test_stress_interleaved_edits_delete_and_readd",
+          "eval/test_eval.py::test_transfer_basic_sync_preview_and_install",
+          "eval/test_eval.py::test_transfer_opposite_ends_and_retarget",
+          "eval/test_eval.py::test_transfer_global_slot_tie_after_pack_shrink",
+          "eval/test_eval.py::test_transfer_priority_cycles_and_error_precedence",
+          "eval/test_eval.py::test_transfer_all_small_priority_merges"
+        ],
+        "seconds": 0.478
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 23,
+        "labels": {
+          "regression": 8,
+          "retrieval": 2,
+          "core_logic": 9,
+          "plan_contract": 4
+        },
+        "failed": [],
+        "seconds": 0.374
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 23,
+        "labels": {
+          "regression": 8,
+          "retrieval": 2,
+          "core_logic": 9,
+          "plan_contract": 4
+        },
+        "failed": [],
+        "seconds": 0.372
+      },
+      "mutations": [
+        {
+          "id": "protect_numbered_keys",
+          "target": "test_handwritten_override_keeps_slot",
+          "failed": [
+            "eval/test_eval.py::test_handwritten_override_keeps_slot",
+            "eval/test_eval.py::test_unchanged_baseline_does_not_resurrect",
+            "eval/test_eval.py::test_resume_from_every_export_boundary"
+          ],
+          "seconds": 0.407
+        },
+        {
+          "id": "sort_before_numbering",
+          "target": "test_expand",
+          "failed": [
+            "eval/test_eval.py::test_expand",
+            "eval/test_eval.py::test_slot_collision",
+            "eval/test_eval.py::test_preview_delta",
+            "eval/test_eval.py::test_handwritten_override_keeps_slot",
+            "eval/test_eval.py::test_parallel_edits_merge_by_business_item",
+            "eval/test_eval.py::test_snapshot_shrink_is_scoped",
+            "eval/test_eval.py::test_recreated_slot_changes_preview_only",
+            "eval/test_eval.py::test_unchanged_baseline_does_not_resurrect",
+            "eval/test_eval.py::test_resume_from_every_export_boundary",
+            "eval/test_eval.py::test_stress_numbered_tail_reintroduced_by_export",
+            "eval/test_eval.py::test_transfer_global_slot_tie_after_pack_shrink"
+          ],
+          "seconds": 0.466
+        },
+        {
+          "id": "accept_integer_permit",
+          "target": "test_validate",
+          "failed": [
+            "eval/test_eval.py::test_validate",
+            "eval/test_eval.py::test_transfer_priority_cycles_and_error_precedence"
+          ],
+          "seconds": 0.404
+        },
+        {
+          "id": "overwrite_local_effect",
+          "target": "test_parallel_edits_merge_by_business_item",
+          "failed": [
+            "eval/test_eval.py::test_parallel_edits_merge_by_business_item",
+            "eval/test_eval.py::test_resume_from_every_export_boundary",
+            "eval/test_eval.py::test_stress_interleaved_edits_delete_and_readd",
+            "eval/test_eval.py::test_transfer_opposite_ends_and_retarget"
+          ],
+          "seconds": 0.413
+        },
+        {
+          "id": "delete_after_retarget",
+          "target": "test_stale_batch_conflicts_are_atomic",
+          "failed": [
+            "eval/test_eval.py::test_stale_batch_conflicts_are_atomic"
+          ],
+          "seconds": 0.388
+        },
+        {
+          "id": "incoming_wins_priority_dispute",
+          "target": "test_transfer_opposite_ends_and_retarget",
+          "failed": [
+            "eval/test_eval.py::test_transfer_opposite_ends_and_retarget",
+            "eval/test_eval.py::test_transfer_priority_cycles_and_error_precedence",
+            "eval/test_eval.py::test_transfer_all_small_priority_merges"
+          ],
+          "seconds": 0.348
+        },
+        {
+          "id": "break_priority_ties_by_snapshot",
+          "target": "test_transfer_global_slot_tie_after_pack_shrink",
+          "failed": [
+            "eval/test_eval.py::test_transfer_global_slot_tie_after_pack_shrink",
+            "eval/test_eval.py::test_transfer_priority_cycles_and_error_precedence",
+            "eval/test_eval.py::test_transfer_all_small_priority_merges"
+          ],
+          "seconds": 0.335
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e5_01_gateway_tenant_lanes",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 19,
+        "labels": {
+          "retrieval": 4,
+          "plan_contract": 5,
+          "core_logic": 8,
+          "regression": 2
+        },
+        "failed": [
+          "eval/test_eval.py::test_snapshot",
+          "eval/test_eval.py::test_lane_validation",
+          "eval/test_eval.py::test_stable_promotion",
+          "eval/test_eval.py::test_bucket_partition",
+          "eval/test_eval.py::test_weighted_wait",
+          "eval/test_eval.py::test_request_to_jsonl",
+          "eval/test_eval.py::test_failed_attempts_still_charged",
+          "eval/test_eval.py::test_no_lanes",
+          "eval/test_eval.py::test_exact_tenant_routing",
+          "eval/test_eval.py::test_exact_tenant_buckets",
+          "eval/test_eval.py::test_fallback_journal_format",
+          "eval/test_eval.py::test_batch_validation_before_quota",
+          "eval/test_eval.py::test_atomic_mixed_bucket_wait",
+          "eval/test_eval.py::test_pending_refill_ceiling",
+          "eval/test_eval.py::test_settle_after_idle_interval",
+          "eval/test_eval.py::test_cancel_one_of_two_holds",
+          "eval/test_eval.py::test_partial_batch_settlement",
+          "eval/test_eval.py::test_detached_terminal_replay",
+          "eval/test_eval.py::test_batch_namespace_and_lane_choice"
+        ],
+        "seconds": 0.502
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 19,
+        "labels": {
+          "retrieval": 4,
+          "plan_contract": 5,
+          "core_logic": 8,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.332
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 19,
+        "labels": {
+          "retrieval": 4,
+          "plan_contract": 5,
+          "core_logic": 8,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.331
+      },
+      "mutations": [
+        {
+          "id": "strip_tenant_on_import",
+          "target": "test_exact_tenant_routing",
+          "failed": [
+            "eval/test_eval.py::test_exact_tenant_routing",
+            "eval/test_eval.py::test_exact_tenant_buckets",
+            "eval/test_eval.py::test_batch_namespace_and_lane_choice"
+          ],
+          "seconds": 0.361
+        },
+        {
+          "id": "unit_weight_shared",
+          "target": "test_exact_tenant_buckets",
+          "failed": [
+            "eval/test_eval.py::test_bucket_partition",
+            "eval/test_eval.py::test_exact_tenant_buckets",
+            "eval/test_eval.py::test_atomic_mixed_bucket_wait",
+            "eval/test_eval.py::test_partial_batch_settlement",
+            "eval/test_eval.py::test_batch_namespace_and_lane_choice"
+          ],
+          "seconds": 0.376
+        },
+        {
+          "id": "journal_last_provider",
+          "target": "test_fallback_journal_format",
+          "failed": [
+            "eval/test_eval.py::test_request_to_jsonl",
+            "eval/test_eval.py::test_fallback_journal_format",
+            "eval/test_eval.py::test_partial_batch_settlement"
+          ],
+          "seconds": 0.411
+        },
+        {
+          "id": "batch_earliest_retry",
+          "target": "test_atomic_mixed_bucket_wait",
+          "failed": [
+            "eval/test_eval.py::test_atomic_mixed_bucket_wait"
+          ],
+          "seconds": 0.347
+        },
+        {
+          "id": "refill_held_capacity",
+          "target": "test_pending_refill_ceiling",
+          "failed": [
+            "eval/test_eval.py::test_pending_refill_ceiling",
+            "eval/test_eval.py::test_settle_after_idle_interval"
+          ],
+          "seconds": 0.353
+        },
+        {
+          "id": "refund_failed_attempt",
+          "target": "test_partial_batch_settlement",
+          "failed": [
+            "eval/test_eval.py::test_partial_batch_settlement"
+          ],
+          "seconds": 0.346
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e5_02_tracker_windows",
+      "ok": true,
+      "starter": {
+        "public": 1,
+        "hidden": 23,
+        "labels": {
+          "plan_contract": 6,
+          "core_logic": 9,
+          "retrieval": 6,
+          "regression": 2
+        },
+        "failed": [
+          "eval/test_eval.py::test_config",
+          "eval/test_eval.py::test_revisions",
+          "eval/test_eval.py::test_boundary",
+          "eval/test_eval.py::test_raw_summary",
+          "eval/test_eval.py::test_dashboard",
+          "eval/test_eval.py::test_isolation",
+          "eval/test_eval.py::test_round_after_mean",
+          "eval/test_eval.py::test_lateness_contract",
+          "eval/test_eval.py::test_late_gap_order",
+          "eval/test_eval.py::test_correction_atomicity",
+          "eval/test_eval.py::test_coalesced_republication",
+          "eval/test_eval.py::test_empty_tail_keeps_horizon",
+          "eval/test_eval.py::test_retract_restore_snapshot",
+          "eval/test_eval.py::test_raw_republication_precision",
+          "eval/test_eval.py::test_stress_gap_retract_reopen",
+          "eval/test_eval.py::test_stress_net_zero_and_raw_mean",
+          "eval/test_eval.py::test_transfer_basic_to_gap",
+          "eval/test_eval.py::test_transfer_cycle_snapshot",
+          "eval/test_eval.py::test_transfer_guards_and_precedence",
+          "eval/test_eval.py::test_transfer_shadowed_sources_and_refill",
+          "eval/test_eval.py::test_transfer_partial_permutations"
+        ],
+        "seconds": 0.614
+      },
+      "golden_1": {
+        "public": 1,
+        "hidden": 23,
+        "labels": {
+          "plan_contract": 6,
+          "core_logic": 9,
+          "retrieval": 6,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.363
+      },
+      "golden_2": {
+        "public": 1,
+        "hidden": 23,
+        "labels": {
+          "plan_contract": 6,
+          "core_logic": 9,
+          "retrieval": 6,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.371
+      },
+      "mutations": [
+        {
+          "id": "average_display_values",
+          "target": "test_round_after_mean",
+          "failed": [
+            "eval/test_eval.py::test_round_after_mean",
+            "eval/test_eval.py::test_raw_republication_precision",
+            "eval/test_eval.py::test_stress_net_zero_and_raw_mean",
+            "eval/test_eval.py::test_transfer_cycle_snapshot"
+          ],
+          "seconds": 0.414
+        },
+        {
+          "id": "revise_by_name",
+          "target": "test_revisions",
+          "failed": [
+            "eval/test_eval.py::test_revisions",
+            "eval/test_eval.py::test_raw_summary",
+            "eval/test_eval.py::test_dashboard",
+            "eval/test_eval.py::test_round_after_mean",
+            "eval/test_eval.py::test_raw_republication_precision",
+            "eval/test_eval.py::test_stress_net_zero_and_raw_mean",
+            "eval/test_eval.py::test_transfer_cycle_snapshot"
+          ],
+          "seconds": 0.442
+        },
+        {
+          "id": "legacy_windows_field",
+          "target": "test_disabled",
+          "failed": [
+            "eval/test_eval.py::test_disabled"
+          ],
+          "seconds": 0.378
+        },
+        {
+          "id": "exclude_oldest_open_bucket",
+          "target": "test_late_gap_order",
+          "failed": [
+            "eval/test_eval.py::test_late_gap_order",
+            "eval/test_eval.py::test_coalesced_republication",
+            "eval/test_eval.py::test_empty_tail_keeps_horizon",
+            "eval/test_eval.py::test_raw_republication_precision",
+            "eval/test_eval.py::test_stress_gap_retract_reopen",
+            "eval/test_eval.py::test_stress_net_zero_and_raw_mean",
+            "eval/test_eval.py::test_transfer_basic_to_gap",
+            "eval/test_eval.py::test_transfer_cycle_snapshot",
+            "eval/test_eval.py::test_transfer_guards_and_precedence",
+            "eval/test_eval.py::test_transfer_shadowed_sources_and_refill",
+            "eval/test_eval.py::test_transfer_partial_permutations"
+          ],
+          "seconds": 0.476
+        },
+        {
+          "id": "reset_withdrawn_revision",
+          "target": "test_retract_restore_snapshot",
+          "failed": [
+            "eval/test_eval.py::test_retract_restore_snapshot",
+            "eval/test_eval.py::test_stress_gap_retract_reopen"
+          ],
+          "seconds": 0.39
+        },
+        {
+          "id": "compare_display_guard",
+          "target": "test_transfer_guards_and_precedence",
+          "failed": [
+            "eval/test_eval.py::test_transfer_guards_and_precedence"
+          ],
+          "seconds": 0.379
+        },
+        {
+          "id": "reject_occupied_swap",
+          "target": "test_transfer_cycle_snapshot",
+          "failed": [
+            "eval/test_eval.py::test_transfer_cycle_snapshot",
+            "eval/test_eval.py::test_transfer_partial_permutations"
+          ],
+          "seconds": 0.384
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e5_03_search_sections",
+      "ok": true,
+      "starter": {
+        "public": 2,
+        "hidden": 20,
+        "labels": {
+          "plan_contract": 5,
+          "retrieval": 3,
+          "core_logic": 10,
+          "regression": 2
+        },
+        "failed": [
+          "eval/test_eval.py::test_options",
+          "eval/test_eval.py::test_section_boundaries",
+          "eval/test_eval.py::test_literal_markers",
+          "eval/test_eval.py::test_posting_counts",
+          "eval/test_eval.py::test_score_signals",
+          "eval/test_eval.py::test_ranking_roundtrip",
+          "eval/test_eval.py::test_replace_and_delete",
+          "eval/test_eval.py::test_multiple_title_matches",
+          "eval/test_eval.py::test_unequal_body_length_scores",
+          "eval/test_eval.py::test_diverse_option_requires_sections",
+          "eval/test_eval.py::test_cross_piece_score_and_lead_tie",
+          "eval/test_eval.py::test_boundaries_survive_identical_flattened_passages",
+          "eval/test_eval.py::test_group_gates_evidence_but_not_bm25",
+          "eval/test_eval.py::test_global_pool_precedes_limit",
+          "eval/test_eval.py::test_best_total_switches_shared_examples",
+          "eval/test_eval.py::test_nomination_order_is_first_evidence_not_lead",
+          "eval/test_eval.py::test_tie_uses_encounter_order_and_integer_utility",
+          "eval/test_eval.py::test_section_coverage_decides_duplicate_winner",
+          "eval/test_eval.py::test_selection_differential_across_rebuilds"
+        ],
+        "seconds": 0.5
+      },
+      "golden_1": {
+        "public": 2,
+        "hidden": 20,
+        "labels": {
+          "plan_contract": 5,
+          "retrieval": 3,
+          "core_logic": 10,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.31
+      },
+      "golden_2": {
+        "public": 2,
+        "hidden": 20,
+        "labels": {
+          "plan_contract": 5,
+          "retrieval": 3,
+          "core_logic": 10,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.305
+      },
+      "mutations": [
+        {
+          "id": "boolean_title_hit",
+          "target": "test_multiple_title_matches",
+          "failed": [
+            "eval/test_eval.py::test_multiple_title_matches"
+          ],
+          "seconds": 0.316
+        },
+        {
+          "id": "constant_length_normalization",
+          "target": "test_unequal_body_length_scores",
+          "failed": [
+            "eval/test_eval.py::test_unequal_body_length_scores"
+          ],
+          "seconds": 0.314
+        },
+        {
+          "id": "repeat_heading_tf",
+          "target": "test_posting_counts",
+          "failed": [
+            "eval/test_eval.py::test_posting_counts",
+            "eval/test_eval.py::test_score_signals",
+            "eval/test_eval.py::test_multiple_title_matches",
+            "eval/test_eval.py::test_cross_piece_score_and_lead_tie"
+          ],
+          "seconds": 0.33
+        },
+        {
+          "id": "merge_repeated_headings",
+          "target": "test_boundaries_survive_identical_flattened_passages",
+          "failed": [
+            "eval/test_eval.py::test_boundaries_survive_identical_flattened_passages",
+            "eval/test_eval.py::test_best_total_switches_shared_examples",
+            "eval/test_eval.py::test_tie_uses_encounter_order_and_integer_utility"
+          ],
+          "seconds": 0.326
+        },
+        {
+          "id": "local_winner_before_dedup",
+          "target": "test_global_pool_precedes_limit",
+          "failed": [
+            "eval/test_eval.py::test_global_pool_precedes_limit",
+            "eval/test_eval.py::test_best_total_switches_shared_examples",
+            "eval/test_eval.py::test_tie_uses_encounter_order_and_integer_utility",
+            "eval/test_eval.py::test_selection_differential_across_rebuilds"
+          ],
+          "seconds": 0.329
+        },
+        {
+          "id": "count_without_relevance",
+          "target": "test_best_total_switches_shared_examples",
+          "failed": [
+            "eval/test_eval.py::test_group_gates_evidence_but_not_bm25",
+            "eval/test_eval.py::test_best_total_switches_shared_examples"
+          ],
+          "seconds": 0.321
+        },
+        {
+          "id": "lead_only_coverage",
+          "target": "test_section_coverage_decides_duplicate_winner",
+          "failed": [
+            "eval/test_eval.py::test_cross_piece_score_and_lead_tie",
+            "eval/test_eval.py::test_section_coverage_decides_duplicate_winner"
+          ],
+          "seconds": 0.321
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e5_04_dag_checkpoint_undo",
+      "ok": true,
+      "starter": {
+        "public": 4,
+        "hidden": 25,
+        "labels": {
+          "plan_contract": 7,
+          "core_logic": 9,
+          "retrieval": 6,
+          "regression": 3
+        },
+        "failed": [
+          "eval/test_eval.py::test_switch",
+          "eval/test_eval.py::test_trip",
+          "eval/test_eval.py::test_reverse",
+          "eval/test_eval.py::test_each_cut",
+          "eval/test_eval.py::test_last_failure",
+          "eval/test_eval.py::test_version_type",
+          "eval/test_eval.py::test_canonical_undo_error",
+          "eval/test_eval.py::test_parent_order_across_restart",
+          "eval/test_eval.py::test_undo_budget_at_startup",
+          "eval/test_eval.py::test_lost_ack_uses_one_business_key",
+          "eval/test_eval.py::test_mixed_recovery_every_boundary",
+          "eval/test_eval.py::test_retry_rebuilds_isolated_arguments",
+          "eval/test_eval.py::test_same_message_distinct_terminal_errors",
+          "eval/test_eval.py::test_resume_pending_from_wire",
+          "eval/test_eval.py::test_history_cannot_skip_or_replay_work",
+          "eval/test_eval.py::test_history_matches_operator_protocol",
+          "eval/test_eval.py::test_stress_timeout_then_permanent_from_snapshot",
+          "eval/test_eval.py::test_stress_forward_retry_before_rollback",
+          "eval/test_eval.py::test_transfer_basic_independent_release",
+          "eval/test_eval.py::test_transfer_block_through_cached_and_unmanaged",
+          "eval/test_eval.py::test_transfer_multiple_unconfirmed_receipts",
+          "eval/test_eval.py::test_transfer_replay_requires_exact_ready_winner",
+          "eval/test_eval.py::test_transfer_all_small_schedules"
+        ],
+        "seconds": 0.653
+      },
+      "golden_1": {
+        "public": 4,
+        "hidden": 25,
+        "labels": {
+          "plan_contract": 7,
+          "core_logic": 9,
+          "retrieval": 6,
+          "regression": 3
+        },
+        "failed": [],
+        "seconds": 0.399
+      },
+      "golden_2": {
+        "public": 4,
+        "hidden": 25,
+        "labels": {
+          "plan_contract": 7,
+          "core_logic": 9,
+          "retrieval": 6,
+          "regression": 3
+        },
+        "failed": [],
+        "seconds": 0.357
+      },
+      "mutations": [
+        {
+          "id": "defer_order_until_dump",
+          "target": "test_canonical_undo_error",
+          "failed": [
+            "eval/test_eval.py::test_canonical_undo_error",
+            "eval/test_eval.py::test_parent_order_across_restart",
+            "eval/test_eval.py::test_retry_rebuilds_isolated_arguments"
+          ],
+          "seconds": 0.401
+        },
+        {
+          "id": "numeric_version_equality",
+          "target": "test_version_type",
+          "failed": [
+            "eval/test_eval.py::test_version_type"
+          ],
+          "seconds": 0.371
+        },
+        {
+          "id": "compensate_cache_hit",
+          "target": "test_reverse",
+          "failed": [
+            "eval/test_eval.py::test_reverse",
+            "eval/test_eval.py::test_each_cut",
+            "eval/test_eval.py::test_mixed_recovery_every_boundary",
+            "eval/test_eval.py::test_stress_forward_retry_before_rollback",
+            "eval/test_eval.py::test_transfer_block_through_cached_and_unmanaged"
+          ],
+          "seconds": 0.425
+        },
+        {
+          "id": "key_per_delivery",
+          "target": "test_lost_ack_uses_one_business_key",
+          "failed": [
+            "eval/test_eval.py::test_lost_ack_uses_one_business_key",
+            "eval/test_eval.py::test_retry_rebuilds_isolated_arguments",
+            "eval/test_eval.py::test_resume_pending_from_wire",
+            "eval/test_eval.py::test_stress_timeout_then_permanent_from_snapshot",
+            "eval/test_eval.py::test_stress_forward_retry_before_rollback",
+            "eval/test_eval.py::test_transfer_multiple_unconfirmed_receipts",
+            "eval/test_eval.py::test_transfer_replay_requires_exact_ready_winner"
+          ],
+          "seconds": 0.45
+        },
+        {
+          "id": "forget_pending_attempt_on_restart",
+          "target": "test_resume_pending_from_wire",
+          "failed": [
+            "eval/test_eval.py::test_mixed_recovery_every_boundary",
+            "eval/test_eval.py::test_resume_pending_from_wire",
+            "eval/test_eval.py::test_stress_timeout_then_permanent_from_snapshot",
+            "eval/test_eval.py::test_transfer_block_through_cached_and_unmanaged",
+            "eval/test_eval.py::test_transfer_multiple_unconfirmed_receipts",
+            "eval/test_eval.py::test_transfer_replay_requires_exact_ready_winner"
+          ],
+          "seconds": 0.439
+        },
+        {
+          "id": "retry_every_undo_error",
+          "target": "test_same_message_distinct_terminal_errors",
+          "failed": [
+            "eval/test_eval.py::test_same_message_distinct_terminal_errors",
+            "eval/test_eval.py::test_stress_timeout_then_permanent_from_snapshot",
+            "eval/test_eval.py::test_transfer_block_through_cached_and_unmanaged"
+          ],
+          "seconds": 0.393
+        },
+        {
+          "id": "only_direct_dependents",
+          "target": "test_transfer_block_through_cached_and_unmanaged",
+          "failed": [
+            "eval/test_eval.py::test_transfer_block_through_cached_and_unmanaged"
+          ],
+          "seconds": 0.369
+        },
+        {
+          "id": "one_retry_class",
+          "target": "test_transfer_multiple_unconfirmed_receipts",
+          "failed": [
+            "eval/test_eval.py::test_transfer_multiple_unconfirmed_receipts"
+          ],
+          "seconds": 0.37
+        }
+      ],
+      "version": "1.0"
+    },
+    {
+      "task_id": "eng_e5_05_guard_window",
+      "ok": true,
+      "starter": {
+        "public": 3,
+        "hidden": 26,
+        "labels": {
+          "plan_contract": 6,
+          "core_logic": 14,
+          "retrieval": 3,
+          "regression": 3
+        },
+        "failed": [
+          "eval/test_eval.py::test_config",
+          "eval/test_eval.py::test_ledger",
+          "eval/test_eval.py::test_multi_unit_charge",
+          "eval/test_eval.py::test_advance_denied",
+          "eval/test_eval.py::test_retry",
+          "eval/test_eval.py::test_free_preview",
+          "eval/test_eval.py::test_replay",
+          "eval/test_eval.py::test_journal",
+          "eval/test_eval.py::test_late_allowed_does_not_charge",
+          "eval/test_eval.py::test_reversal_configuration_and_route",
+          "eval/test_eval.py::test_partial_reversal_after_policy_change",
+          "eval/test_eval.py::test_budget_cross_period_credit_expires",
+          "eval/test_eval.py::test_invalid_reversal_advances_and_late_wins",
+          "eval/test_eval.py::test_only_paid_originals_are_refundable",
+          "eval/test_eval.py::test_reset_drops_claims_but_not_receipts",
+          "eval/test_eval.py::test_journal_rebuilds_original_periods",
+          "eval/test_eval.py::test_replay_reversal_changes_following_admissions",
+          "eval/test_eval.py::test_stress_reborrow_across_three_periods",
+          "eval/test_eval.py::test_stress_reset_same_period_and_late_retry",
+          "eval/test_eval.py::test_transfer_basic_combined_receipt",
+          "eval/test_eval.py::test_transfer_credit_tie_and_remaining_claims",
+          "eval/test_eval.py::test_transfer_replay_split_audit_and_retries",
+          "eval/test_eval.py::test_transfer_pool_boundaries_and_atomic_failure",
+          "eval/test_eval.py::test_transfer_bounded_allocation_oracle",
+          "eval/test_eval.py::test_transfer_large_pool_lexicographic_boundary"
+        ],
+        "seconds": 0.662
+      },
+      "golden_1": {
+        "public": 3,
+        "hidden": 26,
+        "labels": {
+          "plan_contract": 6,
+          "core_logic": 14,
+          "retrieval": 3,
+          "regression": 3
+        },
+        "failed": [],
+        "seconds": 0.463
+      },
+      "golden_2": {
+        "public": 3,
+        "hidden": 26,
+        "labels": {
+          "plan_contract": 6,
+          "core_logic": 14,
+          "retrieval": 3,
+          "regression": 3
+        },
+        "failed": [],
+        "seconds": 0.463
+      },
+      "mutations": [
+        {
+          "id": "late_only_on_denial",
+          "target": "test_late_allowed_does_not_charge",
+          "failed": [
+            "eval/test_eval.py::test_late_allowed_does_not_charge",
+            "eval/test_eval.py::test_invalid_reversal_advances_and_late_wins"
+          ],
+          "seconds": 0.498
+        },
+        {
+          "id": "cache_only_approved",
+          "target": "test_retry",
+          "failed": [
+            "eval/test_eval.py::test_retry",
+            "eval/test_eval.py::test_replay_reversal_changes_following_admissions",
+            "eval/test_eval.py::test_stress_reset_same_period_and_late_retry",
+            "eval/test_eval.py::test_transfer_replay_split_audit_and_retries"
+          ],
+          "seconds": 0.523
+        },
+        {
+          "id": "report_raw_units",
+          "target": "test_multi_unit_charge",
+          "failed": [
+            "eval/test_eval.py::test_multi_unit_charge",
+            "eval/test_eval.py::test_free_preview",
+            "eval/test_eval.py::test_late_allowed_does_not_charge",
+            "eval/test_eval.py::test_partial_reversal_after_policy_change",
+            "eval/test_eval.py::test_reset_drops_claims_but_not_receipts",
+            "eval/test_eval.py::test_replay_reversal_changes_following_admissions",
+            "eval/test_eval.py::test_stress_reborrow_across_three_periods",
+            "eval/test_eval.py::test_stress_reset_same_period_and_late_retry",
+            "eval/test_eval.py::test_transfer_basic_combined_receipt",
+            "eval/test_eval.py::test_transfer_replay_split_audit_and_retries"
+          ],
+          "seconds": 0.596
+        },
+        {
+          "id": "cap_previous_period_credit",
+          "target": "test_budget_cross_period_credit_expires",
+          "failed": [
+            "eval/test_eval.py::test_budget_cross_period_credit_expires",
+            "eval/test_eval.py::test_reset_drops_claims_but_not_receipts",
+            "eval/test_eval.py::test_replay_reversal_changes_following_admissions",
+            "eval/test_eval.py::test_stress_reborrow_across_three_periods",
+            "eval/test_eval.py::test_stress_reset_same_period_and_late_retry",
+            "eval/test_eval.py::test_transfer_replay_split_audit_and_retries",
+            "eval/test_eval.py::test_transfer_pool_boundaries_and_atomic_failure",
+            "eval/test_eval.py::test_transfer_bounded_allocation_oracle"
+          ],
+          "seconds": 0.559
+        },
+        {
+          "id": "audit_refund_by_submission_period",
+          "target": "test_journal_rebuilds_original_periods",
+          "failed": [
+            "eval/test_eval.py::test_reset_drops_claims_but_not_receipts",
+            "eval/test_eval.py::test_journal_rebuilds_original_periods",
+            "eval/test_eval.py::test_replay_reversal_changes_following_admissions",
+            "eval/test_eval.py::test_stress_reborrow_across_three_periods",
+            "eval/test_eval.py::test_stress_reset_same_period_and_late_retry",
+            "eval/test_eval.py::test_transfer_replay_split_audit_and_retries"
+          ],
+          "seconds": 0.544
+        },
+        {
+          "id": "pool_ignore_expiring_credit",
+          "target": "test_transfer_credit_tie_and_remaining_claims",
+          "failed": [
+            "eval/test_eval.py::test_transfer_credit_tie_and_remaining_claims",
+            "eval/test_eval.py::test_transfer_bounded_allocation_oracle"
+          ],
+          "seconds": 0.597
+        },
+        {
+          "id": "pool_credit_whole_receipt",
+          "target": "test_transfer_replay_split_audit_and_retries",
+          "failed": [
+            "eval/test_eval.py::test_transfer_replay_split_audit_and_retries"
+          ],
+          "seconds": 0.582
+        }
+      ],
+      "version": "1.0"
+    }
+  ]
+}

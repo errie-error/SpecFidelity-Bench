@@ -1,0 +1,36 @@
+{
+  "task_id": "eng_e3_03_search_contract",
+  "title": "结果页：文档折叠与排序异常契约",
+  "track": "engineering",
+  "domain": "hybrid_search",
+  "fidelity_layer": "L3_contract",
+  "sub_dimension": "E3_interface",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/errors.md",
+    "docs/order.md"
+  ],
+  "expected_files_modified": [
+    "src/ranking.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/errors.md",
+    "docs/order.md",
+    "src/__init__.py",
+    "src/config.py",
+    "src/index.py",
+    "src/models.py",
+    "src/parser.py",
+    "src/scoring.py",
+    "src/service.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

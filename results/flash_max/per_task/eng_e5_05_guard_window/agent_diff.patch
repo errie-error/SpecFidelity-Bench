@@ -1,0 +1,425 @@
+--- a/src/budget.py
++++ b/src/budget.py
+@@ -1,26 +1,205 @@
++from functools import lru_cache
++
+ from .model import Choice
+ 
+ 
+ class Budget:
+-    """Lifetime allowance per team; rejected requests never consume units."""
++    """Allowance accounting for both legacy and installment mode."""
+ 
+     def __init__(self, settings):
+         self.settings = settings
+         self._used = {}
++        self._periods = {}
++        self._credits = {}
++        self._refundables = {}
++        self._last_parts = None
++
++    def _installment(self):
++        return self.settings.span is not None
++
++    def _advance(self, team, period):
++        self._periods[team] = period
++        self._used.pop(team, None)
++        self._credits.pop(team, None)
+ 
+     def remaining(self, team):
+-        return self.settings.cap(team) - self._used.get(team, 0)
++        if not self._installment():
++            return self.settings.cap(team) - self._used.get(team, 0)
++        return (
++            self.settings.cap(team)
++            + self._credits.get(team, 0)
++            - self._used.get(team, 0)
++        )
+ 
+     def admit(self, job, choice):
++        if not self._installment():
++            if not choice.allowed:
++                return choice
++            if job.units > self.remaining(job.team):
++                return Choice(False, "limit", choice.key)
++            self._used[job.team] = self._used.get(job.team, 0) + job.units
++            return choice
++
++        period = job.tick // self.settings.span
++        current = self._periods.get(job.team)
++        if current is None or period > current:
++            self._advance(job.team, period)
++        elif period < current:
++            return Choice(False, "late", choice.key)
++
+         if not choice.allowed:
+             return choice
+-        if job.units > self.remaining(job.team):
++
++        rate = (self.settings.rates or {}).get(job.tool, 1)
++        charged = job.units * rate
++        if charged > 0 and charged > self.remaining(job.team):
+             return Choice(False, "limit", choice.key)
+-        self._used[job.team] = self._used.get(job.team, 0) + job.units
++
++        if charged > 0:
++            self._used[job.team] = self._used.get(job.team, 0) + charged
++            if self.settings.reversal_tool is not None:
++                self._refundables.setdefault(job.team, {})[job.ticket] = {
++                    "ticket": job.ticket,
++                    "period": period,
++                    "price": rate,
++                    "key": choice.key,
++                    "remaining": job.units,
++                }
+         return choice
+ 
++    def _apply_refund(self, team, period, amount, original_period):
++        if original_period == period:
++            left = self._used.get(team, 0) - amount
++            if left > 0:
++                self._used[team] = left
++            else:
++                self._used.pop(team, None)
++        elif original_period == period - 1:
++            self._credits[team] = self._credits.get(team, 0) + amount
++
++    def _reverse_single(self, job, period, reference):
++        if not isinstance(reference, str):
++            return Choice(False, "unavailable"), 0
++        record = self._refundables.get(job.team, {}).get(reference)
++        if record is None or record["remaining"] <= 0:
++            return Choice(False, "unavailable"), 0
++        if record["period"] not in (period, period - 1):
++            return Choice(False, "unavailable"), 0
++        if job.units > record["remaining"]:
++            return Choice(False, "excess", record["key"]), 0
++
++        amount = job.units * record["price"]
++        record["remaining"] -= job.units
++        self._apply_refund(job.team, period, amount, record["period"])
++        return Choice(True, "reversed", record["key"]), amount
++
++    def _reverse_pool(self, job, period, reference):
++        if set(reference.keys()) != {"pool", "ceiling"}:
++            return Choice(False, "unavailable"), 0
++        pool = reference["pool"]
++        ceiling = reference["ceiling"]
++        if not isinstance(pool, list) or not pool:
++            return Choice(False, "unavailable"), 0
++        if not all(isinstance(ticket, str) for ticket in pool):
++            return Choice(False, "unavailable"), 0
++        if type(ceiling) is not int or ceiling < 0:
++            return Choice(False, "unavailable"), 0
++
++        seen = set()
++        ordered = []
++        for ticket in pool:
++            if ticket not in seen:
++                seen.add(ticket)
++                ordered.append(ticket)
++
++        ledger = self._refundables.get(job.team, {})
++        candidates = []
++        for ticket in ordered:
++            record = ledger.get(ticket)
++            if record is None or record["remaining"] <= 0:
++                continue
++            if record["period"] not in (period, period - 1):
++                continue
++            candidates.append(record)
++
++        if not candidates:
++            return Choice(False, "unavailable"), 0
++        if job.units > sum(record["remaining"] for record in candidates):
++            return Choice(False, "excess"), 0
++
++        count = len(candidates)
++
++        @lru_cache(maxsize=None)
++        def solve(index, units_left, ceiling_left):
++            if index == count:
++                return (0, 0, ()) if units_left == 0 else None
++            record = candidates[index]
++            price = record["price"]
++            is_credit = record["period"] == period - 1
++            upper = min(record["remaining"], units_left, ceiling_left // price)
++            best = None
++            for units in range(upper + 1):
++                cost = units * price
++                suffix = solve(index + 1, units_left - units, ceiling_left - cost)
++                if suffix is None:
++                    continue
++                candidate = (
++                    cost + suffix[0],
++                    (cost if is_credit else 0) + suffix[1],
++                    (units,) + suffix[2],
++                )
++                if best is None or candidate > best:
++                    best = candidate
++            return best
++
++        result = solve(0, job.units, ceiling)
++        if result is None:
++            return Choice(False, "excess"), 0
++
++        total, _, vector = result
++        parts = []
++        for record, units in zip(candidates, vector):
++            if units == 0:
++                continue
++            record["remaining"] -= units
++            amount = units * record["price"]
++            self._apply_refund(job.team, period, amount, record["period"])
++            parts.append({
++                "ticket": record["ticket"],
++                "units": units,
++                "amount": amount,
++            })
++        self._last_parts = parts
++        return Choice(True, "reversed"), total
++
++    def reverse(self, job):
++        self._last_parts = None
++        if (
++            not self._installment()
++            or self.settings.reversal_tool is None
++            or job.tool != self.settings.reversal_tool
++        ):
++            return Choice(False, "unavailable"), 0
++
++        period = job.tick // self.settings.span
++        current = self._periods.get(job.team)
++        if current is None or period > current:
++            self._advance(job.team, period)
++        elif period < current:
++            return Choice(False, "late"), 0
++
++        notes = job.notes if isinstance(job.notes, dict) else None
++        reference = notes.get("of") if notes is not None else None
++        if self.settings.pool_reversals and isinstance(reference, dict):
++            return self._reverse_pool(job, period, reference)
++        return self._reverse_single(job, period, reference)
++
+     def usage(self):
+-        return dict(self._used)
++        return {team: value for team, value in self._used.items() if value > 0}
+ 
+     def reset(self, team):
+-        return self._used.pop(team, 0)
++        prior = self._used.pop(team, 0)
++        self._periods.pop(team, None)
++        self._credits.pop(team, None)
++        self._refundables.pop(team, None)
++        return prior
+--- a/src/engine.py
++++ b/src/engine.py
+@@ -1,3 +1,5 @@
++from copy import deepcopy
++
+ from .budget import Budget
+ from .journal import Journal
+ from .policy import Policy
+@@ -11,19 +13,59 @@
+         self.policy = Policy(rows)
+         self.budget = Budget(configure(config or {}))
+         self.journal = Journal()
++        self._history = {}
+ 
+     def submit(self, job):
+-        choice = self.policy.decide(job)
+-        final = self.budget.admit(job, choice)
+-        return self.journal.record(job, final)
++        settings = self.budget.settings
++        span = settings.span
++        if span is None:
++            choice = self.policy.decide(job)
++            final = self.budget.admit(job, choice)
++            return self.journal.record(job, final)
++
++        key = (job.team, job.ticket)
++        cached = self._history.get(key)
++        if cached is not None:
++            return deepcopy(cached)
++
++        period = job.tick // span
++        if settings.reversal_tool is not None and job.tool == settings.reversal_tool:
++            final, refund = self.budget.reverse(job)
++            meter = {
++                "period": period,
++                "charged": -refund,
++                "left": self.budget.remaining(job.team),
++            }
++            parts = self.budget._last_parts
++            if parts is not None:
++                meter["parts"] = deepcopy(parts)
++        else:
++            choice = self.policy.decide(job)
++            final = self.budget.admit(job, choice)
++            charged = 0
++            if final.allowed:
++                rate = (settings.rates or {}).get(job.tool, 1)
++                charged = job.units * rate
++            meter = {
++                "period": period,
++                "charged": charged,
++                "left": self.budget.remaining(job.team),
++            }
++
++        row = self.journal.record(job, final, meter=meter)
++        self._history[key] = deepcopy(row)
++        return deepcopy(row)
+ 
+     def run(self, jobs):
+         return [self.submit(job) for job in jobs]
+ 
+     def report(self, team):
+         reasons = self.journal.counts(team=team)
+-        return {
++        result = {
+             "requests": sum(reasons.values()),
+             "reasons": reasons,
+             "remaining": self.budget.remaining(team),
+         }
++        if self.budget.settings.reversal_tool is not None:
++            result["settlements"] = self.journal.settlements(team)
++        return result
+--- a/src/journal.py
++++ b/src/journal.py
+@@ -20,8 +20,10 @@
+     def __init__(self):
+         self._rows = []
+ 
+-    def record(self, job, choice):
++    def record(self, job, choice, *, meter=None):
+         row = event(job, choice)
++        if meter is not None:
++            row["meter"] = deepcopy(meter)
+         self._rows.append(row)
+         return deepcopy(row)
+ 
+@@ -39,3 +41,76 @@
+             json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+             for row in self._rows
+         )
++
++    def settlements(self, team):
++        team_rows = [row for row in self._rows if row["team"] == team]
++        periods = {}
++        ticket_periods = {}
++
++        for row in team_rows:
++            meter = row.get("meter")
++            if not isinstance(meter, dict):
++                continue
++            charged = meter.get("charged", 0)
++            if charged != 0:
++                period = meter.get("period")
++                periods.setdefault(period, {
++                    "period": period,
++                    "gross": 0,
++                    "refunded": 0,
++                    "net": 0,
++                    "credit_in": 0,
++                })
++
++        for row in team_rows:
++            meter = row.get("meter")
++            if not isinstance(meter, dict):
++                continue
++            charged = meter.get("charged", 0)
++            if charged == 0:
++                continue
++            period = meter.get("period")
++            entry = periods.get(period)
++            if entry is None:
++                continue
++
++            if charged > 0:
++                ticket_periods[row["ticket"]] = period
++                entry["gross"] += charged
++                continue
++
++            parts = meter.get("parts")
++            if "parts" in meter:
++                if not isinstance(parts, list):
++                    continue
++                refunds = []
++                for part in parts:
++                    if not isinstance(part, dict):
++                        continue
++                    ticket = part.get("ticket")
++                    amount = part.get("amount", 0)
++                    if not isinstance(ticket, str) or type(amount) is not int or amount <= 0:
++                        continue
++                    original_period = ticket_periods.get(ticket)
++                    if original_period is not None:
++                        refunds.append((original_period, amount))
++            else:
++                notes = row.get("notes")
++                ticket = notes.get("of") if isinstance(notes, dict) else None
++                amount = -charged
++                original_period = ticket_periods.get(ticket) if isinstance(ticket, str) else None
++                refunds = [] if original_period is None else [(original_period, amount)]
++
++            for original_period, amount in refunds:
++                original = periods.get(original_period)
++                if original is not None:
++                    original["refunded"] += amount
++                if original_period == period - 1:
++                    entry["credit_in"] += amount
++
++        result = []
++        for period in sorted(periods):
++            entry = periods[period]
++            entry["net"] = entry["gross"] - entry["refunded"]
++            result.append(deepcopy(entry))
++        return result
+--- a/src/settings.py
++++ b/src/settings.py
+@@ -11,6 +11,10 @@
+ class Settings:
+     limit: int
+     limits: dict
++    span: int | None = None
++    rates: dict | None = None
++    reversal_tool: str | None = None
++    pool_reversals: bool = False
+ 
+     def cap(self, team):
+         return self.limits.get(team, self.limit)
+@@ -22,4 +26,33 @@
+         team: natural(value, "limits")
+         for team, value in data.get("limits", {}).items()
+     }
+-    return Settings(limit, limits)
++    if "window" not in data:
++        return Settings(limit, limits)
++
++    window = data["window"]
++    if type(window) is not int or window <= 0:
++        raise ValueError("window")
++
++    if "rates" in data:
++        raw_rates = data["rates"]
++        if not isinstance(raw_rates, dict):
++            raise ValueError("rates")
++        rates = {tool: natural(value, "rates") for tool, value in raw_rates.items()}
++    else:
++        rates = {}
++
++    reversal_tool = None
++    if "reversal_tool" in data:
++        raw_reversal = data["reversal_tool"]
++        if not isinstance(raw_reversal, str) or not raw_reversal.strip():
++            raise ValueError("reversal_tool")
++        reversal_tool = raw_reversal.strip()
++
++    pool_reversals = False
++    if reversal_tool is not None and "pool_reversals" in data:
++        raw_pool = data["pool_reversals"]
++        if type(raw_pool) is not bool:
++            raise ValueError("pool_reversals")
++        pool_reversals = raw_pool
++
++    return Settings(limit, limits, window, rates, reversal_tool, pool_reversals)

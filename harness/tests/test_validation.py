@@ -1,0 +1,131 @@
+import json
+import shutil
+
+import pytest
+
+from harness.analyze_results import challenge_tier, read, run_tasks
+from harness.validate_tasks import ROOT, check_design, check_outcomes, check_task, select_tasks, task_digest, validate
+
+
+@pytest.fixture
+def example(tmp_path):
+    source = ROOT / "tasks/eng_e1_01_gateway_stream_receipt"
+    return shutil.copytree(source, tmp_path / source.name)
+
+
+def test_matrix_requires_distinct_slots(tmp_path):
+    for level in range(1, 6):
+        for domain in range(1, 6):
+            (tmp_path / f"eng_e{level}_{domain:02}_fixture").mkdir()
+    assert len(select_tasks(tmp_path, "engineering", None)) == 25
+    with pytest.raises(ValueError, match="expected 50"):
+        select_tasks(tmp_path, "all", None)
+    (tmp_path / "eng_e5_05_fixture").rename(tmp_path / "eng_e5_04_duplicate")
+    with pytest.raises(ValueError, match="missing"):
+        select_tasks(tmp_path, "engineering", None)
+
+
+def test_reject_changes_outside_scope(example):
+    (example / "solution/patch_files/PLAN.md").write_text("overwritten")
+    with pytest.raises(ValueError, match="patch mismatch"):
+        check_task(example)
+
+
+def test_reject_solution_leak(example):
+    shutil.copytree(example / "solution", example / "workspace/solution")
+    with pytest.raises(ValueError, match="unexpected workspace"):
+        check_task(example)
+
+
+@pytest.mark.parametrize("replacement", [
+    "raise ImportError('broken fixture')",
+    "import pytest; pytest.skip('missing dependency', allow_module_level=True)",
+    "import pytest\n@pytest.mark.core_logic\ndef test_broken(): raise TypeError",
+])
+def test_bad_hidden_suite_cannot_pass_gate_one(example, replacement):
+    (example / "eval/test_eval.py").write_text(replacement)
+    result = validate(example)
+    assert not result["ok"] and result["error"].startswith("starter:")
+
+
+def test_starter_cannot_pass_by_default(example):
+    shutil.copytree(example / "solution/patch_files", example / "workspace", dirs_exist_ok=True)
+    with (example / "workspace/src/billing.py").open("a") as source:
+        source.write("\n# unchanged behavior\n")
+    result = validate(example)
+    assert not result["ok"] and "must fail a hidden assertion" in result["error"]
+
+
+def test_broken_reference_solution_rejected(example):
+    (example / "solution/patch_files/src/billing.py").write_text("raise RuntimeError()")
+    result = validate(example)
+    assert not result["ok"] and result["error"].startswith("golden_1:")
+
+
+def test_results_require_exact_task_set_and_fingerprints(tmp_path):
+    folder = ROOT / "results/flash_max"
+    tasks = run_tasks(folder)
+    assert len(tasks) == 8
+    name = tasks[0].name
+    (tmp_path / "manifest.json").write_text(json.dumps({name: "changed"}))
+    (tmp_path / "per_task").mkdir()
+    with pytest.raises(ValueError, match="incomplete"):
+        run_tasks(tmp_path)
+    (tmp_path / "per_task" / name).mkdir()
+    with pytest.raises(ValueError, match="fingerprint"):
+        run_tasks(tmp_path)
+
+
+def test_combined_cases_catch_partial_implementations():
+    checks = read(ROOT / "reports/engineering_validation.json")
+    by_name = {r["task_id"]: r for r in checks["tasks"]}
+    for task in run_tasks(ROOT / "results/flash_max"):
+        variants = by_name[task.name]["mutations"]
+        targets = {v["target"] for v in variants
+                   if {challenge_tier(node) for node in v["failed"]} == {"combined"}}
+        assert len(targets) >= 2, task.name
+
+
+@pytest.mark.parametrize("error", ["wrong_target", "crash", "survived", "smoke"])
+def test_gate_three_requires_a_specific_semantic_failure(error):
+    items = {
+        "tests_public/test_smoke.py::test_start": dict(hidden=False, outcome="passed"),
+        "eval/test_eval.py::test_expected": dict(hidden=True, label="retrieval", outcome="passed"),
+        "eval/test_eval.py::test_other": dict(hidden=True, label="core_logic", outcome="passed"),
+    }
+    probe = dict(items=items, errors=[])
+    target = items["eval/test_eval.py::test_expected"]
+    if error == "wrong_target":
+        items["eval/test_eval.py::test_other"].update(outcome="failed", exception="AssertionError")
+    elif error == "crash":
+        target.update(outcome="failed", exception="TypeError")
+    elif error == "smoke":
+        target.update(outcome="failed", exception="AssertionError")
+        items["tests_public/test_smoke.py::test_start"]["outcome"] = "failed"
+    with pytest.raises(ValueError, match="not rejected|public smoke"):
+        check_outcomes(int(error != "survived"), probe, True, "1", "test_expected test_other",
+                       dict(id="example", test="test_expected"))
+
+
+def test_gate_three_real_mutants_and_noop(example):
+    before = task_digest(example)
+    result = validate(example)
+    assert result["ok"], result.get("error")
+    assert len(result["mutations"]) == 3
+    assert task_digest(example) == before
+    path = example/"solution/mutations.json"
+    variants = json.loads(path.read_text())
+    variants[0]["new"] = variants[0]["old"]
+    path.write_text(json.dumps(variants))
+    invalid = validate(example)
+    assert not invalid["ok"] and "unchanged syntax tree" in invalid["error"]
+
+
+def test_incomplete_dependency_map(example):
+    meta, _, _ = check_task(example)
+    links = example/"solution/dependencies.json"
+    rows = json.loads(links.read_text())
+    links.write_text(json.dumps([r for r in rows if r["source"] != "PLAN.md"]))
+    cases = ["eval/test_eval.py::" + r["test"] for r in rows]
+    with pytest.raises(ValueError, match="source coverage"):
+        check_design(example, meta, cases)

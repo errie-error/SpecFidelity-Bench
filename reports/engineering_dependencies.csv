@@ -1,0 +1,271 @@
+task_id,source,requirement,test
+eng_e1_01_gateway_stream_receipt,PLAN.md,P2 首个 done 后不可预读。,test_no_overread
+eng_e1_01_gateway_stream_receipt,docs/events.md,S1/S3 区分独立缓存帧、嵌套调试统计及未知帧。,test_debug_cache_is_not_a_receipt
+eng_e1_01_gateway_stream_receipt,docs/issue_73.md,I1 同号生成增量首次为准，包括零值。,test_zero_wins
+eng_e1_01_gateway_stream_receipt,docs/pricing.md,B1–B2 计算折扣单价，缓存抵扣封顶为输入量。,test_high_water_mark
+eng_e1_01_gateway_stream_receipt,docs/incident_91.md,H1 同号缓存快照依然取窗口内最大值。,test_cache_reconnect_window
+eng_e1_01_gateway_stream_receipt,docs/incident_91.md,H2 调试预取量不可用作缺失样本的替代值。,test_debug_cache_is_not_a_receipt
+eng_e1_02_tracker_metadata,PLAN.md,P1 一次遍历，保留重复 ID 与输入顺序,test_stream
+eng_e1_02_tracker_metadata,PLAN.md,P1 默认值按提交时快照冻结,test_frozen
+eng_e1_02_tracker_metadata,PLAN.md,P3 两个入口共享逐键覆盖语义,test_blank_override
+eng_e1_02_tracker_metadata,docs/prd.md,R1 labels、env、defaults 按键分层,test_layers
+eng_e1_02_tracker_metadata,docs/prd.md,R2 所有过滤条件同时成立,test_imported_keys
+eng_e1_02_tracker_metadata,docs/api.md,A1 任选及空列表，A2 Unicode casefold、内部空白不折叠,test_choices
+eng_e1_02_tracker_metadata,docs/api.md,A2 两侧裁剪后空串可命中,test_blank_override
+eng_e1_02_tracker_metadata,docs/issue17.md,I1 撤销与缺失均匹配 None,test_tombstone
+eng_e1_02_tracker_metadata,docs/issue17.md,I2 空白仍为已设置值,test_blank_override
+eng_e1_02_tracker_metadata,docs/import.md,M1 精确原列名和 search 的 self 列,test_imported_keys
+eng_e1_02_tracker_metadata,docs/import.md,M2 高优先级显式清空不能回退,test_blank_override
+eng_e1_03_search_windows,PLAN.md,P1：段间延续文内片号，保留文档 ID 和空标签。,test_windows_indented_break
+eng_e1_03_search_windows,docs/display.md,D1：单换行可跨，符合空行条件的两个 LF 则不能跨。,test_windows_indented_break
+eng_e1_03_search_windows,docs/import.md,C1：先将 CRLF 归一；C2：空格和 tab 可混合缩进。,test_windows_indented_break
+eng_e1_03_search_windows,docs/import.md,C2：NBSP 不属于可忽略的空行缩进。,test_nbsp_is_not_indentation
+eng_e1_03_search_windows,docs/analyzer.md,A2：完整停用词在计算窗口宽度前删除。,test_short_tail
+eng_e1_03_search_windows,docs/issue.md,I1：步长为宽度减一，有新词的短尾不回填。,test_short_tail
+eng_e1_04_dag_branch_deadline,PLAN.md,P1：依赖未齐也必须先裁决超时。,test_positive_deadline_live
+eng_e1_04_dag_branch_deadline,docs/api.md,A1：取消、跳过、父超时均已结束但不算业务失败。,test_failure_class
+eng_e1_04_dag_branch_deadline,docs/prd.md,B1：即便已观察到失败，三种分支也必须等待全部父节点结束。,test_still_retrying
+eng_e1_04_dag_branch_deadline,docs/issue-27.md,D1：显式零并非关闭，窗口耗尽的动作名为 timeout。,test_zero
+eng_e1_04_dag_branch_deadline,docs/rollout.md,Q1：父重试不停表，正窗口边界及跳过边界后都已到期。,test_positive_deadline_live
+eng_e1_05_guard_inheritance,PLAN.md,P1：先比较团队距离，再比较工具精度。,test_distance_first
+eng_e1_05_guard_inheritance,docs/groups.md,G1：逐段向上查找，不在不匹配的直属父队停止。,test_grandparent_before_global
+eng_e1_05_guard_inheritance,docs/dispatch.md,D1：跨多层的祖先仍比全局精确卡近。,test_grandparent_before_global
+eng_e1_05_guard_inheritance,docs/tools.md,T1：单星恰一段，双星可空也可跨段。,test_tail_sizes
+eng_e1_05_guard_inheritance,docs/tools.md,T2：先比字面段数，再比尾部模式。,test_literal_count
+eng_e1_05_guard_inheritance,docs/issue_17.md,I1：同精度拒绝优先，同效果按原表顺序。,test_tie
+eng_e2_01_gateway_fallback_override,PLAN.md,P1–P2 上线单四次总预算覆盖旧版本。,test_global_cap
+eng_e2_01_gateway_fallback_override,docs/adr_004.md,A1 将 500 从可恢复集合删除。,test_terminal_set
+eng_e2_01_gateway_fallback_override,docs/review.md,V2 每家只有一个共享原地机会，换家后重置。,test_retry_scope
+eng_e2_01_gateway_fallback_override,docs/rfc.md,R2 返回最后一次的状态、供应商和原始响应内容。,test_terminal_error_body
+eng_e2_01_gateway_fallback_override,docs/rollout_429.md,G1 撤销 429 直接切换，继承 504 策略。,test_final_override
+eng_e2_01_gateway_fallback_override,docs/rollout_429.md,G2 重试后终止只透传最新错误，允许非 JSON 内容。,test_terminal_error_body
+eng_e2_02_tracker_retention,PLAN.md,P2 零预算取消最新保障,test_zero
+eng_e2_02_tracker_retention,PLAN.md,P2 最新项抵一个普通名额,test_budget
+eng_e2_02_tracker_retention,PLAN.md,P3 交错登记仍按输入顺序输出,test_interleaved_quotas
+eng_e2_02_tracker_retention,docs/rfc.md,R1 负配额错误码,test_prune
+eng_e2_02_tracker_retention,docs/rfc.md,R2 最新并列取最小字符串 ID,test_latest_tie
+eng_e2_02_tracker_retention,docs/review.md,C1 各 run 的未锁定项分别选最新,test_interleaved_quotas
+eng_e2_02_tracker_retention,docs/review.md,C2 同分先按步降序再按 ID 升序,test_score_ties
+eng_e2_02_tracker_retention,docs/adr.md,D1 锁定项不抵扣预算,test_scopes
+eng_e2_02_tracker_retention,docs/adr.md,D2 低档仍可补齐空位,test_delayed_scores
+eng_e2_02_tracker_retention,docs/scoring.md,Q1 非有限值不可用，不区分无穷符号,test_backfill
+eng_e2_02_tracker_retention,docs/scoring.md,Q1–2 缺字段与 None 同档且低于负数,test_delayed_scores
+eng_e2_03_search_fusion,PLAN.md,P2：0.5 属于高档，此时词法权重为 0.6。,test_cutover
+eng_e2_03_search_fusion,docs/adr.md,D1–D2：继承低档 0.8 词法权重与有评级时 0.9/0.1 混合比。,test_rated_low_band_search
+eng_e2_03_search_fusion,docs/review.md,V1：对聚合值做一次饱和变换。,test_aggregate_first
+eng_e2_03_search_fusion,docs/review.md,V2：零是有效评级，None 才直接返回相关性。,test_rating_presence
+eng_e2_03_search_fusion,docs/rfc.md,F1–F2：以所有不同查询词作覆盖率分母，覆盖率权重为词法权重的补数。,test_rated_low_band_search
+eng_e2_03_search_fusion,docs/rollout.md,S1：低档及未评级输出同样取消五位舍入。,test_low_band_precision
+eng_e2_04_dag_cancel_revision,PLAN.md,P4：将事故热修扩展到下游中继，两态均可传递。,test_relay_without_rewrite
+eng_e2_04_dag_cancel_revision,docs/incident.md,I：已有 draining 或 cancelled 的起点转发且不能重复写入或上报。,test_relay_without_rewrite
+eng_e2_04_dag_cancel_revision,docs/adr.md,A：四种不可撤销的结算态截断所在路径，包括点名起点。,test_closed
+eng_e2_04_dag_cancel_revision,docs/review.md,M：屏障只保护下游，点名起点不受保护。,test_alternate
+eng_e2_04_dag_cancel_revision,docs/rfc.md,R：变更列表按 graph.order 去重，不能波及旁支。,test_diamond
+eng_e2_05_guard_bulletin,PLAN.md,P4：最终冻结区间左闭右开。,test_freeze_clock
+eng_e2_05_guard_bulletin,docs/rfc.md,R1：通过时试印返回 trial，超额返回 heavy。,test_alias_cost
+eng_e2_05_guard_bulletin,docs/review.md,C1：sheet 与 proof 等价，按每单位二计。,test_sheet_over_cap
+eng_e2_05_guard_bulletin,docs/adr.md,A2：preview 仅限 open，折算后上限二且可取等。,test_preview_exemption
+eng_e2_05_guard_bulletin,docs/bulletin.md,B3：只排除精确的 lab/demo，不排除下级。,test_demo_scope
+eng_e2_05_guard_bulletin,docs/rollout.md,Q3：proof 折算上限改为四，不再适用 A2 的六。,test_sheet_over_cap
+eng_e3_01_gateway_request_keys,PLAN.md,P2 冲突、重放和无效请求均不得写审计、调用上游或扣费。,test_conflict_before_debit
+eng_e3_01_gateway_request_keys,docs/schema.md,S1 显式空键优先于未知模型报错。,test_error_order
+eng_e3_01_gateway_request_keys,docs/replay.md,K1–K2 到期可用不同签名重新绑定，窗口从新成功时刻起算。,test_expired_key_rebinds
+eng_e3_02_tracker_manifest,PLAN.md,P1、P4 非法输入不得检查目标或父目录元数据,test_validate_before_io
+eng_e3_02_tracker_manifest,PLAN.md,P2–3 首次替换失败不得暴露目标或残留临时文件,test_first_failure
+eng_e3_02_tracker_manifest,docs/schema.md,S1 顶层先于 run 和 metrics 校验,test_priority
+eng_e3_02_tracker_manifest,docs/schema.md,S2 仅接受整数和有限浮点值，排除 bool,test_numbers
+eng_e3_02_tracker_manifest,docs/wire.md,W1 递归键排序、UTF-8、单 LF,test_bytes
+eng_e3_02_tracker_manifest,docs/wire.md,W2 完全相同字节禁止重写,test_repeat
+eng_e3_03_search_contract,PLAN.md,P1：零容量仍验到首错，后续元素不消费。,test_zero_validation
+eng_e3_03_search_contract,PLAN.md,P2：选出代表后再排序截断并保留原对象。,test_near_ties
+eng_e3_03_search_contract,docs/errors.md,E2–E3：内建数值类型须按身份判定，子类分数报错并定位。,test_score_type_identity
+eng_e3_03_search_contract,docs/order.md,O1–O2：同一六位分数桶按原始 ID 排序，禁止原分破平。,test_rounded_global_cutoff
+eng_e3_04_dag_worker_ledger,PLAN.md,P3：历史键冲突先于未知节点和事件错误判定。,test_priority
+eng_e3_04_dag_worker_ledger,docs/machine.md,T1：失败态仅可重试，终态无出边。,test_edge_matrix
+eng_e3_04_dag_worker_ledger,docs/wire.md,W1/W2：旧键回执也应隔离，订阅内容与当前投影不受影响。,test_replay_isolation
+eng_e3_05_guard_receipts,PLAN.md,P3：按最终事件的 Python 相等性去重并返回首次快照。,test_equal_retry_keeps_first_snapshot
+eng_e3_05_guard_receipts,docs/privacy.md,D1：穿过列表递归遮盖，保留近似键和键原文。,test_nested_notes
+eng_e3_05_guard_receipts,docs/wire.md,W1：listed 强制提供来源，limit 可无来源，其他原因禁止来源。,test_source_matrix
+eng_e3_05_guard_receipts,docs/wire.md,W2：紧凑排序、中文原文、无尾换行。,test_wire_copy
+eng_e4_01_gateway_config_migration,PLAN.md,P1 入口只接受缺版本、整数 1 或整数 2，其他版本的异常文案固定。,test_version_gate
+eng_e4_01_gateway_config_migration,docs/catalog.md,C1 名称去空白后同条 ID 和别名也须互斥。,test_same_record_alias_collision
+eng_e4_01_gateway_config_migration,docs/legacy.md,L1 旧额度的整数类型和取值下界也约束新版映射。,test_catalog_limit_domain
+eng_e4_01_gateway_config_migration,docs/catalog.md,C2 limits 的 burst 与 per_second 分别沿用 capacity 与 refill。,test_catalog_limit_domain
+eng_e4_01_gateway_config_migration,PLAN.md,P3 先按原入口校验快照，独立清单不能修复原配置错误。,test_migration_input_boundary
+eng_e4_01_gateway_config_migration,docs/legacy.md,L1 存量同键保留首位与末值，别名也遵循旧规则。,test_v1_key_collisions_before_merge
+eng_e4_01_gateway_config_migration,docs/redirects.md,R2 所有路径必须抵达同一原模型，不能覆盖存量别名。,test_terminal_conflicts_even_equal_routes
+eng_e4_01_gateway_config_migration,docs/redirects.md,R3 全链有序一致才可下线，包括间接转移的模型。,test_retired_chain_order
+eng_e4_01_gateway_config_migration,docs/redirects.md,R4 合并组继承最早槽位，重放同一清单稳定。,test_convergent_archive_replay
+eng_e4_01_gateway_config_migration,docs/catalog.md,C3 迁移导出保留显式限额、完整模型结构和排序后的别名列表。,test_convergent_archive_replay
+eng_e4_01_gateway_config_migration,PLAN.md,P4 默认和空选择表沿用原接口，非空表加入迁移。,test_transfer_basic_ranked_retirement
+eng_e4_01_gateway_config_migration,docs/handoffs.md,H1 候选源按 L1 规范化后互斥，所有选项均校验名称，选择追加而不覆盖。,test_transfer_joint_graph_and_rejection
+eng_e4_01_gateway_config_migration,docs/redirects.md,R2–R3 在联合选择后的整张图上检查路径、汇合和有序供应商链。,test_transfer_joint_graph_and_rejection
+eng_e4_01_gateway_config_migration,docs/handoffs.md,H2 经不同别名到达同一终点的候选源合计最多两个，固定指向仍然有效。,test_transfer_exhaustive_terminal_assignments
+eng_e4_01_gateway_config_migration,docs/handoffs.md,H3 按原下标总和最小化，而非逐源优先满足。,test_transfer_total_cost_beats_first_fit
+eng_e4_01_gateway_config_migration,docs/handoffs.md,H3 同代价时按规范化源名升序对应的终点 ID 序列裁决。,test_transfer_tie_uses_published_ids
+eng_e4_02_tracker_index,PLAN.md,P1 版本必须为受支持的严格整数,test_versions
+eng_e4_02_tracker_index,PLAN.md,P2–3 lookup 不得扫描历史,test_lookup_work
+eng_e4_02_tracker_index,docs/legacy.md,L1 读写嵌套字段深复制隔离,test_isolation
+eng_e4_02_tracker_index,docs/legacy.md,L2 active 按数值排序，删除后可以复活,test_resurrection
+eng_e4_02_tracker_index,docs/layout.md,V1 全局行下标与已清空的 run,test_upgrade
+eng_e4_02_tracker_index,docs/layout.md,V2 heads 损坏时仅从 rows 重建,test_corrupt_heads
+eng_e4_02_tracker_index,PLAN.md,P4 合并失败保持全部读写状态，修正可重试,test_atomic_branch_conflict
+eng_e4_02_tracker_index,docs/legacy.md,L3 清理旧文件写入的墓碑参与同步,test_prune_vs_remote
+eng_e4_02_tracker_index,docs/layout.md,V3 变更摘要保留末次触及的全局位置与行,test_change_feed
+eng_e4_02_tracker_index,docs/layout.md,V3 严格行数游标及末端读取,test_cursor_boundary
+eng_e4_02_tracker_index,docs/merge.md,M1 先解码再比较双方完整前缀,test_branch_ancestry
+eng_e4_02_tracker_index,docs/merge.md,M2 比较末行，墓碑优先，双删和同值保留本地,test_tombstone_winners
+eng_e4_02_tracker_index,docs/merge.md,M3 按远端全局顺序导入接纳键完整历史，重载重试不重复,test_merge_history_and_retry
+eng_e4_02_tracker_index,PLAN.md,P5 字段归并须显式开启，关闭时保留整行冲突,test_transfer_basic_disjoint_fields
+eng_e4_02_tracker_index,docs/fields.md,F1 基线有效且三方身份相同才允许归并，冲突整批回滚,test_transfer_atomic_identity_and_structure
+eng_e4_02_tracker_index,docs/fields.md,F2 并发新增对象可递归，缺失与 null 独立,test_transfer_new_objects_and_null
+eng_e4_02_tracker_index,docs/layout.md,V4 完整重放并在最终远端行后追加必要的归并记录，摘要和重试使用真实行位置,test_transfer_interleaved_audit_and_retry
+eng_e4_02_tracker_index,docs/layout.md,V4 归并结果等于本地则跳过，等于远端则无需额外归并行,test_transfer_leaf_edit_matrix
+eng_e4_03_search_delta,PLAN.md,P1：完整暂存后才能发布，读者不得见到半个批次。,test_iterator_failure_is_atomic
+eng_e4_03_search_delta,PLAN.md,P2：片段与逐词顺序及均长均须等价于全量建库。,test_shrink
+eng_e4_03_search_delta,docs/batch.md,B1、B3：中途迭代异常保留实例身份，整个批次回滚。,test_iterator_failure_is_atomic
+eng_e4_03_search_delta,docs/batch.md,B1–B2：删除再加移到末尾，有序序列变动不属空操作。,test_reinsert
+eng_e4_03_search_delta,docs/cache.md,C1：对最终未命中旧正文的文档逐份解析，元数据变化复用片段。,test_parse_budget
+eng_e4_03_search_delta,docs/cache.md,C2：有序词频序列不变时复用原字典，旧读者仍可读。,test_posting_views
+eng_e4_03_search_delta,PLAN.md,P2–P3：重开、导入和删组持续对齐全量建库，v1 不另存缓存。,test_v1_rotation_import_reopen_and_retire
+eng_e4_03_search_delta,docs/relocation.md,M1–M2：同 ID 优先；否则取最早的批前来源，允许已删除来源供多目标共享。,test_deleted_source_fans_out_in_old_order
+eng_e4_03_search_delta,docs/relocation.md,M2：交换正文免解析、重绑定目标 ID 并共享旧词元。,test_swap_rekeys_both_indexes
+eng_e4_03_search_delta,docs/relocation.md,M1：精确原文匹配，不跨代、不借用中间态或本批新副本。,test_only_committed_text_is_a_source
+eng_e4_03_search_delta,docs/cache.md,C1：重新解析后继续复用同键同值预览。,test_partial_edit_retains_equal_slots
+eng_e4_03_search_delta,docs/cache.md,C3：读取版本由首次消费决定，跨多次发布不变。,test_inflight_readers_pin_on_first_pull
+eng_e4_03_search_delta,docs/batch.md,B1：解析失败原样透传，不污染重试时使用的版本。,test_parse_failure_after_move_rolls_back
+eng_e4_03_search_delta,PLAN.md,P4：align 仅在开启的当前批生效，后续调用恢复默认匹配。,test_transfer_retry_preserves_source_and_reader
+eng_e4_03_search_delta,docs/relocation.md,M1–M2：开启对齐也须优先迁移批前精确命中的整篇正文。,test_transfer_retry_preserves_source_and_reader
+eng_e4_03_search_delta,docs/cache.md,C1：局部对齐不改变整篇未命中文档的计费解析次数。,test_transfer_basic_shift_after_insert
+eng_e4_03_search_delta,docs/alignment.md,A1：重插可用批前同 ID，不能跨 ID 局部匹配。,test_transfer_retry_preserves_source_and_reader
+eng_e4_03_search_delta,docs/alignment.md,A2：最大化有序匹配对数，即使要放弃同位复用。,test_transfer_sacrifice_equal_slot_for_longer_run
+eng_e4_03_search_delta,docs/alignment.md,A2：等长时先按总位移，再按新旧片号对序列裁决。,test_transfer_distance_then_target_order
+eng_e4_03_search_delta,docs/alignment.md,A3：同位保留旧片，跨位共享旧词元，未匹配保留本次解析实例。,test_transfer_exhaustive_alignment_identity
+eng_e4_04_dag_plugin_bridge,PLAN.md,P4：双协议对象优先使用 execute。,test_hybrid
+eng_e4_04_dag_plugin_bridge,docs/bridge.md,V1/V2：在当前注册表追踪多跳别名，区分入口与最终名称。,test_late_routes
+eng_e4_04_dag_plugin_bridge,docs/legacy.md,L1/L2：原生 collect 按需排序去重且隔离嵌套值。,test_collect_nested_isolation
+eng_e4_04_dag_plugin_bridge,PLAN.md,P4：失败切换后每次从当前注册表重新协商，按新协议重新复制输入。,test_retry_renegotiates_after_failover
+eng_e4_04_dag_plugin_bridge,docs/legacy.md,L3：偏应用后的绑定方法仍支持仅关键字 inputs，并保留插件身份。,test_bound_sdk_callback
+eng_e4_04_dag_plugin_bridge,docs/bridge.md,V1：字典与字符串混合转发，先报路径错误，再处理空交集。,test_route_errors_precede_rejection
+eng_e4_04_dag_plugin_bridge,docs/rollout.md,G1：入口和沿途白名单与实际能力求交，忽略未知版本，不污染后续调用。,test_intersection_per_route
+eng_e4_04_dag_plugin_bridge,docs/rollout.md,G1：终点声明可排除同名管理方法。,test_management_method_is_not_a_job
+eng_e4_04_dag_plugin_bridge,docs/rollout.md,G2：协商失败进入原有重试预算，按终点名记录错误。,test_denied_route_in_runner
+eng_e4_04_dag_plugin_bridge,PLAN.md,P4：分流后每次重试仍只执行一次，下一次重新读取实例和路由。,test_transfer_reprice_and_renegotiate_between_attempts
+eng_e4_04_dag_plugin_bridge,docs/bridge.md,V3：字典的有序目标可嵌套，列表边有独立成本，普通别名不加价。,test_transfer_nested_total_and_tie
+eng_e4_04_dag_plugin_bridge,docs/rollout.md,G1：按完整路径上的限制和终点声明确定可报价版本。,test_transfer_flat_quotes_oracle
+eng_e4_04_dag_plugin_bridge,docs/routing.md,B1：汇合不共享已访集合和限制，跨路径优先新版再比总成本。,test_transfer_revisit_shared_suffix
+eng_e4_04_dag_plugin_bridge,docs/routing.md,B2：无兼容路径时区分到达过终点与全是结构错误，按展开顺序诊断。,test_transfer_diagnostics_after_backtracking
+eng_e4_05_guard_card_import,PLAN.md,P4：失败时不安装已解析的部分规则。,test_atomic_reload
+eng_e4_05_guard_card_import,docs/archive.md,L1、L2：手写 N 变为 deny，覆盖同键但保留首槽。,test_handwritten_override_keeps_slot
+eng_e4_05_guard_card_import,docs/pack.md,V2：依次校验键集、标签、工具列表和严格布尔值。,test_validate
+eng_e4_05_guard_card_import,docs/pack.md,V3：按首次出现顺序去重，连续编号。,test_expand
+eng_e4_05_guard_card_import,PLAN.md,P4.1：纯移位只影响首命中，预演不安装。,test_recreated_slot_changes_preview_only
+eng_e4_05_guard_card_import,docs/archive.md,L3：导出不携带隐藏状态，可在任一批次边界恢复并继续合并。,test_resume_from_every_export_boundary
+eng_e4_05_guard_card_import,docs/pack.md,V4：快照独立构造，短包只撤销基线覆盖范围内缺失的编号。,test_snapshot_shrink_is_scoped
+eng_e4_05_guard_card_import,docs/merge.md,M1：先读完基线，再读发布快照，校验先于冲突。,test_snapshot_diagnostics_precede_conflict
+eng_e4_05_guard_card_import,docs/merge.md,M2：允许投放对象与许可的独立变更合并。,test_parallel_edits_merge_by_business_item
+eng_e4_05_guard_card_import,docs/merge.md,M2：同项异改、异值新增与删改竞争不可自动合并。,test_stale_batch_conflicts_are_atomic
+eng_e4_05_guard_card_import,docs/pack.md,V3、V4：长包去重编号，缩短只撤销精确键。,test_stress_numbered_tail_reintroduced_by_export
+eng_e4_05_guard_card_import,docs/merge.md,M2：多个键各自合并两项修改，删除后可重新发布。,test_stress_interleaved_edits_delete_and_readd
+eng_e4_05_guard_card_import,PLAN.md,P4.2：同步单纯换序影响预演与安装，不构成内容更新。,test_transfer_basic_sync_preview_and_install
+eng_e4_05_guard_card_import,docs/order.md,O1：按最终投放对象取键对，基线未改的一方让位于换序方。,test_transfer_opposite_ends_and_retarget
+eng_e4_05_guard_card_import,docs/archive.md,L3：删后幸存键与追加键构成全表优先级决胜基准。,test_transfer_global_slot_tie_after_pack_shrink
+eng_e4_05_guard_card_import,PLAN.md,P4.2：仅顶层同步单启用，先完成格式与内容校验再判序冲突。,test_transfer_priority_cycles_and_error_precedence
+eng_e4_05_guard_card_import,docs/order.md,O1、O2：兼顾双侧约束与单侧插卡，取字典序最小可行整表或拒绝。,test_transfer_all_small_priority_merges
+eng_e5_01_gateway_tenant_lanes,PLAN.md,P2 上游全失败也只扣一次且不退费。,test_failed_attempts_still_charged
+eng_e5_01_gateway_tenant_lanes,docs/lanes.md,C3 命中规范模型后稳定前移首选，不影响其他租户。,test_stable_promotion
+eng_e5_01_gateway_tenant_lanes,docs/buckets.md,Q1–Q2 按加权缺口向上取整，超容量不返回等待秒数。,test_weighted_wait
+eng_e5_01_gateway_tenant_lanes,docs/journal.md,J1 回退后 first 仍是计划首选，逐行保留原序列化格式。,test_fallback_journal_format
+eng_e5_01_gateway_tenant_lanes,docs/incident_118.md,T1 租户键不能去空白或折叠大小写。,test_exact_tenant_routing
+eng_e5_01_gateway_tenant_lanes,docs/incident_118.md,T2 省略倍率与显式倍率 1 命中后均需专桶。,test_exact_tenant_buckets
+eng_e5_01_gateway_tenant_lanes,PLAN.md,P4 在线请求和离线预占在同一网关争用真实额度。,test_pending_refill_ceiling
+eng_e5_01_gateway_tenant_lanes,docs/batches.md,B2 先校验整批，失败不保留批次，重复键优先处理。,test_batch_validation_before_quota
+eng_e5_01_gateway_tenant_lanes,docs/batches.md,B1/B3 保留独立的排队内容和终态回执，回放不产生副作用。,test_detached_terminal_replay
+eng_e5_01_gateway_tenant_lanes,docs/buckets.md,Q3 同桶合计，跨桶原子准入，等待取最大缺口时间，不可恢复优先。,test_atomic_mixed_bucket_wait
+eng_e5_01_gateway_tenant_lanes,docs/buckets.md,Q4 先按原预占上限回填再移除预占，新增空间不追溯回填。,test_settle_after_idle_interval
+eng_e5_01_gateway_tenant_lanes,docs/journal.md,J2 仅记录已发送项，逐行写入批次键、实际消费和尾部释放之后的余额。,test_partial_batch_settlement
+eng_e5_01_gateway_tenant_lanes,docs/incident_118.md,T1–T2 同批次号的精确租户使用不同专线，单位倍率仍隔离。,test_batch_namespace_and_lane_choice
+eng_e5_02_tracker_windows,PLAN.md,P1 默认关闭且只接收非负整数,test_config
+eng_e5_02_tracker_windows,PLAN.md,P1 零宽度保留旧版报表与追加语义,test_disabled
+eng_e5_02_tracker_windows,PLAN.md,P2、P4 最终快照采用每指标最大步原值,test_dashboard
+eng_e5_02_tracker_windows,docs/stream.md,S1 同一 run 共享窗口号,test_boundary
+eng_e5_02_tracker_windows,docs/stream.md,S2 按步与裁剪后名称替换并排序,test_revisions
+eng_e5_02_tracker_windows,docs/archive.md,B1 关闭幂等，按点数返回,test_validation
+eng_e5_02_tracker_windows,docs/archive.md,B2 按批分组，指标名升序，保留原始 last 与 mean,test_raw_summary
+eng_e5_02_tracker_windows,docs/dashboard.md,D1 正宽度仅展示已封窗摘要,test_round_after_mean
+eng_e5_02_tracker_windows,docs/dashboard.md,D2 前缀与 render、report 同步,test_dashboard
+eng_e5_02_tracker_windows,docs/precision.md,F1 先按批计算原值均值再舍入,test_round_after_mean
+eng_e5_02_tracker_windows,docs/precision.md,F2 展示舍入不影响快照原值,test_dashboard
+eng_e5_02_tracker_windows,PLAN.md,P5 lateness 必须是非负严格整数，关闭分窗不得启用回补,test_lateness_contract
+eng_e5_02_tracker_windows,docs/stream.md,S3 跨跳窗仍按窗口号计算含下界的回补范围,test_late_gap_order
+eng_e5_02_tracker_windows,docs/stream.md,S3 撤空尾部不改变当前窗口号,test_empty_tail_keeps_horizon
+eng_e5_02_tracker_windows,docs/corrections.md,C1–2 整批校验优先于范围检查，越界或校验错误无部分写入,test_correction_atomicity
+eng_e5_02_tracker_windows,docs/corrections.md,C3 按裁剪后的键顺序更正，整批净结果决定是否发布,test_coalesced_republication
+eng_e5_02_tracker_windows,docs/archive.md,B3 按窗口号输出各窗当前非空版本，区别于发布时间,test_late_gap_order
+eng_e5_02_tracker_windows,docs/archive.md,B4 撤空发布空列表，补回延续原窗口序号,test_retract_restore_snapshot
+eng_e5_02_tracker_windows,docs/dashboard.md,D3 updates 保留完整发布顺序并格式化各版事件，其他视图仅含生效版本,test_raw_republication_precision
+eng_e5_02_tracker_windows,docs/precision.md,F3 即使显示值不变也按原值重新发布和计算均值,test_raw_republication_precision
+eng_e5_02_tracker_windows,docs/precision.md,F3 快照回退到未撤回的最大步原值，移除全撤指标,test_retract_restore_snapshot
+eng_e5_02_tracker_windows,PLAN.md,P6 在已有更正单内迁移，封窗再发布与尾部规则不变,test_transfer_basic_to_gap
+eng_e5_02_tracker_windows,docs/corrections.md,C4 迁移目标先于源点校验，源值不能为 null，覆盖项也要通过范围检查,test_transfer_guards_and_precedence
+eng_e5_02_tracker_windows,docs/moves.md,M1 跨普通项和迁移项取最后目标，落选迁移的源点不参与核对和移除,test_transfer_shadowed_sources_and_refill
+eng_e5_02_tracker_windows,docs/moves.md,M2 源点必须唯一，目标只能是空位或同批胜出迁移的源点,test_transfer_partial_permutations
+eng_e5_02_tracker_windows,docs/moves.md,M2 统一核对批前原值，允许跨窗轮换，按整批净结果发布,test_transfer_cycle_snapshot
+eng_e5_03_search_sections,PLAN.md,P2：快照重开后按最终分排序再截断，过滤不缩小统计范围。,test_ranking_roundtrip
+eng_e5_03_search_sections,docs/options.md,O1–O2：严格布尔类型、宽度错误优先，启用才导出。,test_options
+eng_e5_03_search_sections,docs/manual.md,M1–M2：标题开启新节，空节跳过，正文独立切片、片号连续。,test_section_boundaries
+eng_e5_03_search_sections,docs/relevance.md,R1：频率合并但长度只计正文，异长片的 BM25 归一项不同。,test_unequal_body_length_scores
+eng_e5_03_search_sections,docs/relevance.md,R2：标题比例按 0.35 系数在融合之后加入。,test_multiple_title_matches
+eng_e5_03_search_sections,docs/title_fix.md,T1–T2：标题仅计不同命中词，正文独有词及未登录词只进入标题比例分母。,test_multiple_title_matches
+eng_e5_03_search_sections,PLAN.md,P2、P4：替换、重开、删组后同一精选规则生效，分组查询与批量前缀一致。,test_selection_differential_across_rebuilds
+eng_e5_03_search_sections,docs/options.md,O3：精选只在章节模式下合法，严格布尔，旧快照不隐式升级。,test_diverse_option_requires_sections
+eng_e5_03_search_sections,docs/manual.md,M3：同名节和空标题节必须按实际标题边界划分，不能从连续相同标签推断。,test_boundaries_survive_identical_flattened_passages
+eng_e5_03_search_sections,docs/relevance.md,R3：按可见命中词计算门槛，保留全局 BM25 统计。,test_group_gates_evidence_but_not_bm25
+eng_e5_03_search_sections,docs/relevance.md,R4：先选代表，再仅替换覆盖率，原单片分不变。,test_cross_piece_score_and_lead_tie
+eng_e5_03_search_sections,docs/relevance.md,R4：首个命中片决定提名位置，最优片决定展示。,test_nomination_order_is_first_evidence_not_lead
+eng_e5_03_search_sections,docs/selection.md,S1–S3：手册与摘要双重去重，先最大化数量，再交给原排序器截断。,test_global_pool_precedes_limit
+eng_e5_03_search_sections,docs/selection.md,S2：相同手册数的组合按全局总微分择优。,test_best_total_switches_shared_examples
+eng_e5_03_search_sections,docs/selection.md,S2：逐项舍入后求和，平分取编号列表字典序最小者。,test_tie_uses_encounter_order_and_integer_utility
+eng_e5_03_search_sections,docs/relevance.md,R4：跨片覆盖率在摘要去重选择前生效。,test_section_coverage_decides_duplicate_winner
+eng_e5_04_dag_checkpoint_undo,PLAN.md,P5：每拍至多结算一个动作，故障当拍不得补偿。,test_each_cut
+eng_e5_04_dag_checkpoint_undo,docs/checkpoint.md,J2：版本只接受整数 1 和 2，拒绝其他类型及缺失字段。,test_version_type
+eng_e5_04_dag_checkpoint_undo,docs/incident.md,I2：正向结算时递归排序值对象，连续与恢复的错误文本和日志一致。,test_canonical_undo_error
+eng_e5_04_dag_checkpoint_undo,docs/recovery.md,R1/R2：逆序补偿全图已执行成功的节点，排除缓存，出错仍继续。,test_reverse
+eng_e5_04_dag_checkpoint_undo,docs/options.md,O：仅接受布尔开关，默认关闭。,test_switch
+eng_e5_04_dag_checkpoint_undo,PLAN.md,P5：中间超时独占一拍，任意边界重启不改变补偿进度和正向报告。,test_mixed_recovery_every_boundary
+eng_e5_04_dag_checkpoint_undo,docs/options.md,O2：回执式额外预算严格校验，开关关闭则忽略。,test_undo_budget_at_startup
+eng_e5_04_dag_checkpoint_undo,docs/receipts.md,A1：以触发者与被补偿者组成稳定的业务键，重发不能产生新操作。,test_lost_ack_uses_one_business_key
+eng_e5_04_dag_checkpoint_undo,docs/receipts.md,A2：只有超时且尚有预算才能重发，不能按错误字符串决定。,test_same_message_distinct_terminal_errors
+eng_e5_04_dag_checkpoint_undo,docs/checkpoint.md,J1/J3：保留所有尝试，从末条 retry、attempt 和 error 恢复未确认操作。,test_resume_pending_from_wire
+eng_e5_04_dag_checkpoint_undo,docs/checkpoint.md,J3：恢复时拒绝不可能的候选顺序、尝试序号和重发计划。,test_history_cannot_skip_or_replay_work
+eng_e5_04_dag_checkpoint_undo,docs/recovery.md,R1/R2：两类补偿共用逆序队列；旧式超时直接终结，缓存不可入队。,test_mixed_recovery_every_boundary
+eng_e5_04_dag_checkpoint_undo,docs/incident.md,I2：重发也从规范化输出构造参数，父映射独立遵守 needs 顺序。,test_retry_rebuilds_isolated_arguments
+eng_e5_04_dag_checkpoint_undo,docs/options.md,O3：显式 fair 改变调度，不增加 settings 字段。,test_transfer_basic_independent_release
+eng_e5_04_dag_checkpoint_undo,docs/fairness.md,F1：依赖约束按完整图传递，候选后代终态失败也能释放阻塞。,test_transfer_block_through_cached_and_unmanaged
+eng_e5_04_dag_checkpoint_undo,docs/fairness.md,F1：在所有就绪者中先比尝试次数，再按正向结算逆序打破平手。,test_transfer_all_small_schedules
+eng_e5_04_dag_checkpoint_undo,docs/fairness.md,F2：恢复时按当拍全局优先级验证每一笔历史，不只核对各节点自己的序号。,test_transfer_replay_requires_exact_ready_winner
+eng_e5_04_dag_checkpoint_undo,docs/receipts.md,A1/A2：同节点的上次错误、递增序号与预算不受其他节点回执影响。,test_transfer_multiple_unconfirmed_receipts
+eng_e5_04_dag_checkpoint_undo,docs/checkpoint.md,J3：构造时拒绝不可能的交错记录，接受仍有多笔超时的合法前缀。,test_transfer_replay_requires_exact_ready_winner
+eng_e5_05_guard_window,PLAN.md,P5：拒绝也按团队票号缓存，命中不得重计或推进时钟。,test_retry
+eng_e5_05_guard_window,docs/config.md,C1：window 优先于 rates 校验，费率表独立复制。,test_config
+eng_e5_05_guard_window,docs/ledger.md,B1、B2：同一期允许逆序，按团队扣量且重置清期。,test_ledger
+eng_e5_05_guard_window,docs/late_case.md,L7：旧单即使策略允许也返回 late，保留 key、不扣量、不回拨。,test_late_allowed_does_not_charge
+eng_e5_05_guard_window,docs/receipt.md,J2：meter 包含请求期号、实际扣量和处理后的余额。,test_late_allowed_does_not_charge
+eng_e5_05_guard_window,docs/receipt.md,J1：落单时隔离 meter，查询不能改写历史。,test_journal
+eng_e5_05_guard_window,PLAN.md,P5.1：普通单与冲正共用查重空间；回放逐条返回但报表只统计落单。,test_replay_reversal_changes_following_admissions
+eng_e5_05_guard_window,docs/config.md,C2：费率后校验冲正工具，仅配置值去空白，旧模式忽略。,test_reversal_configuration_and_route
+eng_e5_05_guard_window,docs/reversal.md,R1：仅同团队正扣量原单可冲正，按精确票号查找。,test_only_paid_originals_are_refundable
+eng_e5_05_guard_window,docs/reversal.md,R1：政策变更后仍按原单价退剩余单位，超退整笔失败。,test_partial_reversal_after_policy_change
+eng_e5_05_guard_window,docs/ledger.md,B3：紧邻上期退款增加本期可用额度，不减少本期用量，下期清除。,test_budget_cross_period_credit_expires
+eng_e5_05_guard_window,docs/ledger.md,B3：重置清团队补额和可退原单，不抹去审计记录。,test_reset_drops_claims_but_not_receipts
+eng_e5_05_guard_window,docs/late_case.md,L7：迟到冲正不查原票，key 为空，按请求期和当前余额开回执。,test_invalid_reversal_advances_and_late_wins
+eng_e5_05_guard_window,docs/receipt.md,J3：负扣量追溯至原票期，跨期补额单列于冲正期。,test_journal_rebuilds_original_periods
+eng_e5_05_guard_window,docs/ledger.md,B3：补额支付的新单也可在下一期分退生成补额。,test_stress_reborrow_across_three_periods
+eng_e5_05_guard_window,docs/receipt.md,J3：重置不删当期历史，同一期号应继续累计。,test_stress_reset_same_period_and_late_retry
+eng_e5_05_guard_window,PLAN.md,P5.2：字典引用走一次合并退单，仅出一张回执。,test_transfer_basic_combined_receipt
+eng_e5_05_guard_window,docs/pool.md,A2：总退款相同时优先跨期补额，再按候选序确定各单余量。,test_transfer_credit_tie_and_remaining_claims
+eng_e5_05_guard_window,docs/receipt.md,J4：凭各分项归原期，只有上期原单退款成为补额，重投不再计入。,test_transfer_replay_split_audit_and_retries
+eng_e5_05_guard_window,docs/config.md,C3：仅已启用冲正的分期账本校验并读取布尔开关。,test_transfer_pool_boundaries_and_atomic_failure
+eng_e5_05_guard_window,docs/pool.md,A1：校验引用、精确去重及跳过无效原单；无候选与无可行分摊不同。,test_transfer_pool_boundaries_and_atomic_failure
+eng_e5_05_guard_window,docs/pool.md,A2：全局满足单位数及额度上限，依次最大化退款、补额、单位向量。,test_transfer_bounded_allocation_oracle
+eng_e5_05_guard_window,docs/pool.md,A1、A2：支持约定的规模边界及等额多解的稳定决胜。,test_transfer_large_pool_lexicographic_boundary

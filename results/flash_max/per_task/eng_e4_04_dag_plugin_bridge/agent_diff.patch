@@ -1,0 +1,237 @@
+--- a/src/executor.py
++++ b/src/executor.py
+@@ -1,5 +1,7 @@
+ """Dispatch a synchronous job to a local operator."""
+ from copy import deepcopy
++from functools import partial
++import inspect
+ 
+ 
+ def constant(payload, inputs):
+@@ -19,6 +21,178 @@
+ 
+ 
+ BUILTINS = {"const": constant, "sum": total, "collect": collect, "fail": reject}
++
++_PROTOCOLS = frozenset((1, 2))
++_MISSING = object()
++
++
++class _Candidate:
++    __slots__ = ("protocol", "cost", "handler", "implementation", "terminal")
++
++    def __init__(self, protocol, cost, handler, implementation, terminal):
++        self.protocol = protocol
++        self.cost = cost
++        self.handler = handler
++        self.implementation = implementation
++        self.terminal = terminal
++
++
++def _optional_attribute(obj, name):
++    try:
++        return getattr(obj, name)
++    except AttributeError:
++        return _MISSING
++
++
++def _declared_versions(handler):
++    """Return the handler's ``dag_versions`` declaration, if there is one."""
++    candidates = [handler]
++
++    inner = _optional_attribute(handler, "__func__")
++    if inner is not _MISSING:
++        candidates.append(inner)
++
++    owner = _optional_attribute(handler, "__self__")
++    if owner is not _MISSING and owner is not handler:
++        candidates.append(owner)
++
++    if isinstance(handler, partial):
++        wrapped = handler.func
++        candidates.append(wrapped)
++        wrapped_owner = _optional_attribute(wrapped, "__self__")
++        if wrapped_owner is not _MISSING and wrapped_owner is not wrapped:
++            candidates.append(wrapped_owner)
++
++    if callable(handler) and not isinstance(handler, type):
++        call = _optional_attribute(type(handler), "__call__")
++        if call is not _MISSING:
++            candidates.append(call)
++
++    for candidate in candidates:
++        versions = _optional_attribute(candidate, "dag_versions")
++        if versions is not _MISSING:
++            return versions
++    return _MISSING
++
++
++def _narrow(allowed, versions):
++    if versions is None:
++        return allowed
++    return allowed & {version for version in versions if version in _PROTOCOLS}
++
++
++def _negotiate(handler, allowed):
++    """Choose the preferred protocol for one terminal path.
++
++    Returns ``(protocol, implementation)`` or ``(None, None)`` when the path
++    cannot satisfy the intersection of version declarations and capabilities.
++    """
++    if not allowed:
++        return None, None
++
++    execute = _MISSING
++    if 2 in allowed:
++        execute = getattr(handler, "execute", _MISSING)
++
++    if 2 in allowed and execute is not _MISSING and callable(execute):
++        return 2, execute
++    if 1 in allowed and callable(handler):
++        return 1, handler
++    return None, None
++
++
++class _PathSearch:
++    """Depth-first expansion and per-path negotiation for one run attempt."""
++
++    def __init__(self, registry, allowed):
++        self.registry = registry
++        self.candidates = []
++        self.failures = []
++        self.first_terminal = None
++
++    def _fail_cycle(self):
++        self.failures.append(("cycle", None))
++
++    def _fail_missing(self, name):
++        self.failures.append(("missing", name))
++
++    def visit(self, name, allowed, cost, visited):
++        if name in visited:
++            self._fail_cycle()
++            return
++
++        try:
++            value = self.registry[name]
++        except KeyError:
++            self._fail_missing(name)
++            return
++
++        path = visited | {name}
++
++        if isinstance(value, str):
++            self.visit(value, allowed, cost, path)
++            return
++
++        if isinstance(value, dict) and "target" in value:
++            next_allowed = allowed
++            if "versions" in value:
++                next_allowed = _narrow(allowed, value["versions"])
++
++            target = value["target"]
++            if isinstance(target, str):
++                self.visit(target, next_allowed, cost, path)
++            else:
++                for edge in target:
++                    self.visit(
++                        edge["name"],
++                        next_allowed,
++                        cost + edge["cost"],
++                        path,
++                    )
++            return
++
++        self._terminal(name, value, allowed, cost)
++
++    def _terminal(self, name, handler, allowed, cost):
++        if self.first_terminal is None:
++            self.first_terminal = name
++
++        if not allowed:
++            return
++
++        declared = _declared_versions(handler)
++        if declared is not _MISSING:
++            allowed = _narrow(allowed, declared)
++
++        protocol, implementation = _negotiate(handler, allowed)
++        if protocol is None:
++            return
++
++        self.candidates.append(
++            _Candidate(protocol, cost, handler, implementation, name)
++        )
++
++
++def _invoke_legacy(handler, value, inputs):
++    """Call an old-style handler without probing it by invocation."""
++    try:
++        signature = inspect.signature(handler)
++    except (TypeError, ValueError):
++        return handler(value, inputs)
++
++    try:
++        signature.bind(value, inputs)
++    except TypeError:
++        return handler(value, inputs=inputs)
++    return handler(value, inputs)
++
++
++def _legacy_inputs(job, inputs, native_collect):
++    copied = deepcopy(inputs)
++    if native_collect and "needs" in job:
++        ordered = list(dict.fromkeys(job["needs"]))
++        return {name: copied[name] for name in ordered}
++    return copied
+ 
+ 
+ class Executor:
+@@ -28,8 +202,42 @@
+             self.registry.update(plugins)
+ 
+     def run(self, job, inputs):
+-        op = job.get("op", "const")
+-        if op not in self.registry:
+-            raise LookupError(op)
+-        handler = self.registry[op]
+-        return handler(deepcopy(job.get("value")), deepcopy(inputs))
++        entry = job.get("op", "const")
++
++        allowed = _PROTOCOLS
++        if "versions" in job:
++            allowed = _narrow(allowed, job["versions"])
++
++        search = _PathSearch(self.registry, allowed)
++        search.visit(entry, allowed, 0, frozenset())
++
++        if search.candidates:
++            chosen = min(
++                search.candidates,
++                key=lambda candidate: (-candidate.protocol, candidate.cost),
++            )
++        elif search.first_terminal is not None:
++            raise ValueError(f"no compatible protocol: {search.first_terminal}")
++        elif search.failures:
++            kind, name = search.failures[0]
++            if kind == "cycle":
++                raise ValueError("alias cycle")
++            raise LookupError(name)
++        else:
++            raise LookupError(entry)
++
++        value = deepcopy(job.get("value"))
++        native_collect = chosen.protocol == 1 and chosen.handler is collect
++        call_inputs = _legacy_inputs(job, inputs, native_collect)
++
++        if chosen.protocol == 2:
++            context = {
++                "node": job["id"],
++                "op": entry,
++                "resolved": chosen.terminal,
++                "value": value,
++                "inputs": call_inputs,
++            }
++            return chosen.implementation(context)
++
++        return _invoke_legacy(chosen.implementation, value, call_inputs)

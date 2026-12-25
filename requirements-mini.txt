@@ -1,0 +1,16 @@
+# Host only. Used with the upstream mini-swe-agent==3.1.0 wheel installed
+# separately with --no-deps. We do not use LiteLLM or the interactive CLI.
+python-dotenv==1.2.2
+PyYAML==6.0.3
+rich==15.0.0
+pydantic==2.13.4
+Jinja2==3.1.6
+platformdirs==4.11.0
+MarkupSafe==3.0.3
+Pygments==2.20.0
+pydantic_core==2.46.4
+typing-extensions==4.16.0
+typing-inspection==0.4.3
+annotated-types==0.7.0
+markdown-it-py==4.2.0
+mdurl==0.1.2

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "quantize_low_band",
+    "file": "src/scoring.py",
+    "old": "return 0.9 * relevance + 0.1 * quality",
+    "new": "result = 0.9 * relevance + 0.1 * quality\n    return round(result, 5) if coverage < 0.5 else result",
+    "test": "test_low_band_precision",
+    "reason": "低档有评级分支残留 ADR v3 的五位舍入。"
+  },
+  {
+    "id": "exclusive_cutover",
+    "file": "src/scoring.py",
+    "old": "coverage >= 0.5",
+    "new": "coverage > 0.5",
+    "test": "test_cutover",
+    "reason": "沿用早期严格大于的分档方式，边界被算入低档。"
+  },
+  {
+    "id": "missing_zero_rating",
+    "file": "src/scoring.py",
+    "old": "if quality is None:",
+    "new": "if not quality:",
+    "test": "test_rating_presence",
+    "reason": "把真实的零评级误当作缺失，跳过评级混合。"
+  }
+]

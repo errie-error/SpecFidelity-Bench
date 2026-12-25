@@ -1,0 +1,26 @@
+[
+  {
+    "id": "parent_only",
+    "file": "src/match.py",
+    "old": "range(1, len(scopes) + 1)",
+    "new": "range(max(1, len(scopes) - 1), len(scopes) + 1)",
+    "test": "test_grandparent_before_global",
+    "reason": "仅保留本队和直属父队，漏掉更远祖先。"
+  },
+  {
+    "id": "precision_before_distance",
+    "file": "src/match.py",
+    "old": "distance[rule.team], -len(prefix)",
+    "new": "-len(prefix), distance[rule.team]",
+    "test": "test_distance_first",
+    "reason": "先按字面段数挑卡，让远层精确卡越级。"
+  },
+  {
+    "id": "allow_wins_tie",
+    "file": "src/match.py",
+    "old": "mode, rule.effect == \"allow\")",
+    "new": "mode, rule.effect == \"deny\")",
+    "test": "test_tie",
+    "reason": "同层同精度时错误地让允许卡优先。"
+  }
+]

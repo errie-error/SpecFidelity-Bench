@@ -1,0 +1,38 @@
+{
+  "task_id": "eng_e4_01_gateway_config_migration",
+  "title": "将旧路由配置无损迁移到模型目录",
+  "track": "engineering",
+  "domain": "llm_gateway",
+  "fidelity_layer": "L4_integration",
+  "sub_dimension": "E4_migration",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/catalog.md",
+    "docs/handoffs.md",
+    "docs/legacy.md",
+    "docs/redirects.md"
+  ],
+  "expected_files_modified": [
+    "src/config.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/catalog.md",
+    "docs/handoffs.md",
+    "docs/legacy.md",
+    "docs/redirects.md",
+    "src/__init__.py",
+    "src/api.py",
+    "src/audit.py",
+    "src/billing.py",
+    "src/limits.py",
+    "src/router.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

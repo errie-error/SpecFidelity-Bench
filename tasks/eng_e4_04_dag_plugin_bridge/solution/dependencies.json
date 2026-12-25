@@ -1,0 +1,72 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P4：双协议对象优先使用 execute。",
+    "test": "test_hybrid"
+  },
+  {
+    "source": "docs/bridge.md",
+    "requirement": "V1/V2：在当前注册表追踪多跳别名，区分入口与最终名称。",
+    "test": "test_late_routes"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L1/L2：原生 collect 按需排序去重且隔离嵌套值。",
+    "test": "test_collect_nested_isolation"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4：失败切换后每次从当前注册表重新协商，按新协议重新复制输入。",
+    "test": "test_retry_renegotiates_after_failover"
+  },
+  {
+    "source": "docs/legacy.md",
+    "requirement": "L3：偏应用后的绑定方法仍支持仅关键字 inputs，并保留插件身份。",
+    "test": "test_bound_sdk_callback"
+  },
+  {
+    "source": "docs/bridge.md",
+    "requirement": "V1：字典与字符串混合转发，先报路径错误，再处理空交集。",
+    "test": "test_route_errors_precede_rejection"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "G1：入口和沿途白名单与实际能力求交，忽略未知版本，不污染后续调用。",
+    "test": "test_intersection_per_route"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "G1：终点声明可排除同名管理方法。",
+    "test": "test_management_method_is_not_a_job"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "G2：协商失败进入原有重试预算，按终点名记录错误。",
+    "test": "test_denied_route_in_runner"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4：分流后每次重试仍只执行一次，下一次重新读取实例和路由。",
+    "test": "test_transfer_reprice_and_renegotiate_between_attempts"
+  },
+  {
+    "source": "docs/bridge.md",
+    "requirement": "V3：字典的有序目标可嵌套，列表边有独立成本，普通别名不加价。",
+    "test": "test_transfer_nested_total_and_tie"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "G1：按完整路径上的限制和终点声明确定可报价版本。",
+    "test": "test_transfer_flat_quotes_oracle"
+  },
+  {
+    "source": "docs/routing.md",
+    "requirement": "B1：汇合不共享已访集合和限制，跨路径优先新版再比总成本。",
+    "test": "test_transfer_revisit_shared_suffix"
+  },
+  {
+    "source": "docs/routing.md",
+    "requirement": "B2：无兼容路径时区分到达过终点与全是结构错误，按展开顺序诊断。",
+    "test": "test_transfer_diagnostics_after_backtracking"
+  }
+]

@@ -1,0 +1,32 @@
+# 工程题索引
+
+点击题名查看任务。初始失败数指起始代码未通过的隐藏用例数。
+[规范与测试映射](../reports/engineering_dependencies.csv) · [题目清单](../reports/engineering_manifest.csv)
+
+| 层级 | 基座 | 题面 | 难度 | 公开 | 隐藏 | 初始失败 | 验收依据 |
+|---|---|---|---|---:|---:|---:|---|
+| E1 | `llm_gateway` | [修正断线重连后的流式账单](../tasks/eng_e1_01_gateway_stream_receipt/prompt.md) | easy | 3 | 8 | 7 | [条款](../tasks/eng_e1_01_gateway_stream_receipt/solution/traceability.md) · [变体](../tasks/eng_e1_01_gateway_stream_receipt/solution/mutations.json) |
+| E1 | `exp_tracker` | [实验目录：跨来源筛选复现批次](../tasks/eng_e1_02_tracker_metadata/prompt.md) | easy | 1 | 8 | 7 | [条款](../tasks/eng_e1_02_tracker_metadata/solution/traceability.md) · [变体](../tasks/eng_e1_02_tracker_metadata/solution/mutations.json) |
+| E1 | `hybrid_search` | [检索片段：段落隔离与停用词窗口](../tasks/eng_e1_03_search_windows/prompt.md) | easy | 2 | 8 | 7 | [条款](../tasks/eng_e1_03_search_windows/solution/traceability.md) · [变体](../tasks/eng_e1_03_search_windows/solution/mutations.json) |
+| E1 | `dag_runner` | [DAG 调度：条件分支与排队时限](../tasks/eng_e1_04_dag_branch_deadline/prompt.md) | easy | 4 | 7 | 5 | [条款](../tasks/eng_e1_04_dag_branch_deadline/solution/traceability.md) · [变体](../tasks/eng_e1_04_dag_branch_deadline/solution/mutations.json) |
+| E1 | `policy_guard` | [画室分组继承与工具通配](../tasks/eng_e1_05_guard_inheritance/prompt.md) | easy | 3 | 7 | 6 | [条款](../tasks/eng_e1_05_guard_inheritance/solution/traceability.md) · [变体](../tasks/eng_e1_05_guard_inheritance/solution/mutations.json) |
+| E2 | `llm_gateway` | [落地推理服务降级策略定版](../tasks/eng_e2_01_gateway_fallback_override/prompt.md) | medium | 3 | 7 | 6 | [条款](../tasks/eng_e2_01_gateway_fallback_override/solution/traceability.md) · [变体](../tasks/eng_e2_01_gateway_fallback_override/solution/mutations.json) |
+| E2 | `exp_tracker` | [Checkpoint 清理：合并多轮保留策略决议](../tasks/eng_e2_02_tracker_retention/prompt.md) | medium | 1 | 9 | 9 | [条款](../tasks/eng_e2_02_tracker_retention/solution/traceability.md) · [变体](../tasks/eng_e2_02_tracker_retention/solution/mutations.json) |
+| E2 | `hybrid_search` | [混合召回：按冻结版本切换融合权重](../tasks/eng_e2_03_search_fusion/prompt.md) | medium | 2 | 8 | 8 | [条款](../tasks/eng_e2_03_search_fusion/solution/traceability.md) · [变体](../tasks/eng_e2_03_search_fusion/solution/mutations.json) |
+| E2 | `dag_runner` | [DAG 控制面：升级取消传播协议](../tasks/eng_e2_04_dag_cancel_revision/prompt.md) | medium | 4 | 7 | 5 | [条款](../tasks/eng_e2_04_dag_cancel_revision/solution/traceability.md) · [变体](../tasks/eng_e2_04_dag_cancel_revision/solution/mutations.json) |
+| E2 | `policy_guard` | [按画室公告更新未列名操作](../tasks/eng_e2_05_guard_bulletin/prompt.md) | medium | 3 | 7 | 6 | [条款](../tasks/eng_e2_05_guard_bulletin/solution/traceability.md) · [变体](../tasks/eng_e2_05_guard_bulletin/solution/mutations.json) |
+| E3 | `llm_gateway` | [为网关提供幂等请求契约](../tasks/eng_e3_01_gateway_request_keys/prompt.md) | medium | 3 | 8 | 7 | [条款](../tasks/eng_e3_01_gateway_request_keys/solution/traceability.md) · [变体](../tasks/eng_e3_01_gateway_request_keys/solution/mutations.json) |
+| E3 | `exp_tracker` | [复现快照：原子发布与幂等写入](../tasks/eng_e3_02_tracker_manifest/prompt.md) | medium | 1 | 9 | 8 | [条款](../tasks/eng_e3_02_tracker_manifest/solution/traceability.md) · [变体](../tasks/eng_e3_02_tracker_manifest/solution/mutations.json) |
+| E3 | `hybrid_search` | [结果页：文档折叠与排序异常契约](../tasks/eng_e3_03_search_contract/prompt.md) | medium | 2 | 9 | 9 | [条款](../tasks/eng_e3_03_search_contract/solution/traceability.md) · [变体](../tasks/eng_e3_03_search_contract/solution/mutations.json) |
+| E3 | `dag_runner` | [DAG 事件账本：严格转移与幂等回放](../tasks/eng_e3_04_dag_worker_ledger/prompt.md) | medium | 4 | 8 | 4 | [条款](../tasks/eng_e3_04_dag_worker_ledger/solution/traceability.md) · [变体](../tasks/eng_e3_04_dag_worker_ledger/solution/mutations.json) |
+| E3 | `policy_guard` | [拒绝回执的脱敏与重投契约](../tasks/eng_e3_05_guard_receipts/prompt.md) | medium | 3 | 8 | 7 | [条款](../tasks/eng_e3_05_guard_receipts/solution/traceability.md) · [变体](../tasks/eng_e3_05_guard_receipts/solution/mutations.json) |
+| E4 | `llm_gateway` | [将旧路由配置无损迁移到模型目录](../tasks/eng_e4_01_gateway_config_migration/prompt.md) | hard | 3 | 25 | 24 | [条款](../tasks/eng_e4_01_gateway_config_migration/solution/traceability.md) · [变体](../tasks/eng_e4_01_gateway_config_migration/solution/mutations.json) |
+| E4 | `exp_tracker` | [Checkpoint 日志：双层索引迁移与三方回并](../tasks/eng_e4_02_tracker_index/prompt.md) | hard | 1 | 23 | 20 | [条款](../tasks/eng_e4_02_tracker_index/solution/traceability.md) · [变体](../tasks/eng_e4_02_tracker_index/solution/mutations.json) |
+| E4 | `hybrid_search` | [索引热更新：文档迁移、片段复用与跨版本读取](../tasks/eng_e4_03_search_delta/prompt.md) | hard | 2 | 24 | 20 | [条款](../tasks/eng_e4_03_search_delta/solution/traceability.md) · [变体](../tasks/eng_e4_03_search_delta/solution/mutations.json) |
+| E4 | `dag_runner` | [DAG 执行器：灰度分流与插件协商](../tasks/eng_e4_04_dag_plugin_bridge/prompt.md) | hard | 4 | 26 | 23 | [条款](../tasks/eng_e4_04_dag_plugin_bridge/solution/traceability.md) · [变体](../tasks/eng_e4_04_dag_plugin_bridge/solution/mutations.json) |
+| E4 | `policy_guard` | [双轨卡片表无损迁移](../tasks/eng_e4_05_guard_card_import/prompt.md) | hard | 3 | 23 | 21 | [条款](../tasks/eng_e4_05_guard_card_import/solution/traceability.md) · [变体](../tasks/eng_e4_05_guard_card_import/solution/mutations.json) |
+| E5 | `llm_gateway` | [跨模块交付租户专线与加权配额](../tasks/eng_e5_01_gateway_tenant_lanes/prompt.md) | hard | 3 | 19 | 19 | [条款](../tasks/eng_e5_01_gateway_tenant_lanes/solution/traceability.md) · [变体](../tasks/eng_e5_01_gateway_tenant_lanes/solution/mutations.json) |
+| E5 | `exp_tracker` | [实验指标流：跨窗纠位、再发布与复现](../tasks/eng_e5_02_tracker_windows/prompt.md) | hard | 1 | 23 | 21 | [条款](../tasks/eng_e5_02_tracker_windows/solution/traceability.md) · [变体](../tasks/eng_e5_02_tracker_windows/solution/mutations.json) |
+| E5 | `hybrid_search` | [技术手册检索：跨片章节召回与多样化精选](../tasks/eng_e5_03_search_sections/prompt.md) | hard | 2 | 20 | 19 | [条款](../tasks/eng_e5_03_search_sections/solution/traceability.md) · [变体](../tasks/eng_e5_03_search_sections/solution/mutations.json) |
+| E5 | `dag_runner` | [DAG 失败恢复：依赖约束下的补偿与重发](../tasks/eng_e5_04_dag_checkpoint_undo/prompt.md) | hard | 4 | 25 | 23 | [条款](../tasks/eng_e5_04_dag_checkpoint_undo/solution/traceability.md) · [变体](../tasks/eng_e5_04_dag_checkpoint_undo/solution/mutations.json) |
+| E5 | `policy_guard` | [画室分期额度与审计回放](../tasks/eng_e5_05_guard_window/prompt.md) | hard | 3 | 26 | 25 | [条款](../tasks/eng_e5_05_guard_window/solution/traceability.md) · [变体](../tasks/eng_e5_05_guard_window/solution/mutations.json) |

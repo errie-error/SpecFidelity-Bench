@@ -1,0 +1,87 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P4：失败时不安装已解析的部分规则。",
+    "test": "test_atomic_reload"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "L1、L2：手写 N 变为 deny，覆盖同键但保留首槽。",
+    "test": "test_handwritten_override_keeps_slot"
+  },
+  {
+    "source": "docs/pack.md",
+    "requirement": "V2：依次校验键集、标签、工具列表和严格布尔值。",
+    "test": "test_validate"
+  },
+  {
+    "source": "docs/pack.md",
+    "requirement": "V3：按首次出现顺序去重，连续编号。",
+    "test": "test_expand"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4.1：纯移位只影响首命中，预演不安装。",
+    "test": "test_recreated_slot_changes_preview_only"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "L3：导出不携带隐藏状态，可在任一批次边界恢复并继续合并。",
+    "test": "test_resume_from_every_export_boundary"
+  },
+  {
+    "source": "docs/pack.md",
+    "requirement": "V4：快照独立构造，短包只撤销基线覆盖范围内缺失的编号。",
+    "test": "test_snapshot_shrink_is_scoped"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M1：先读完基线，再读发布快照，校验先于冲突。",
+    "test": "test_snapshot_diagnostics_precede_conflict"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M2：允许投放对象与许可的独立变更合并。",
+    "test": "test_parallel_edits_merge_by_business_item"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M2：同项异改、异值新增与删改竞争不可自动合并。",
+    "test": "test_stale_batch_conflicts_are_atomic"
+  },
+  {
+    "source": "docs/pack.md",
+    "requirement": "V3、V4：长包去重编号，缩短只撤销精确键。",
+    "test": "test_stress_numbered_tail_reintroduced_by_export"
+  },
+  {
+    "source": "docs/merge.md",
+    "requirement": "M2：多个键各自合并两项修改，删除后可重新发布。",
+    "test": "test_stress_interleaved_edits_delete_and_readd"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4.2：同步单纯换序影响预演与安装，不构成内容更新。",
+    "test": "test_transfer_basic_sync_preview_and_install"
+  },
+  {
+    "source": "docs/order.md",
+    "requirement": "O1：按最终投放对象取键对，基线未改的一方让位于换序方。",
+    "test": "test_transfer_opposite_ends_and_retarget"
+  },
+  {
+    "source": "docs/archive.md",
+    "requirement": "L3：删后幸存键与追加键构成全表优先级决胜基准。",
+    "test": "test_transfer_global_slot_tie_after_pack_shrink"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P4.2：仅顶层同步单启用，先完成格式与内容校验再判序冲突。",
+    "test": "test_transfer_priority_cycles_and_error_precedence"
+  },
+  {
+    "source": "docs/order.md",
+    "requirement": "O1、O2：兼顾双侧约束与单侧插卡，取字典序最小可行整表或拒绝。",
+    "test": "test_transfer_all_small_priority_merges"
+  }
+]

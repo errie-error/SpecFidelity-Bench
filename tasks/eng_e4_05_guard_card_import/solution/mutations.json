@@ -1,0 +1,58 @@
+[
+  {
+    "id": "protect_numbered_keys",
+    "file": "src/table.py",
+    "old": "slots[rule.key] = rule",
+    "new": "if isinstance(text, str) and rule.key.rpartition(\":\")[2].isdecimal():\n                slots.setdefault(rule.key, rule)\n            else:\n                slots[rule.key] = rule",
+    "test": "test_handwritten_override_keeps_slot",
+    "reason": "将编号键误当作受保护的包槽位，忽略手写修订。"
+  },
+  {
+    "id": "sort_before_numbering",
+    "file": "src/table.py",
+    "old": "enumerate(tools, 1)",
+    "new": "enumerate(sorted(tools), 1)",
+    "test": "test_expand",
+    "reason": "工具去重后按名称排序，改变首次出现顺序和编号。"
+  },
+  {
+    "id": "accept_integer_permit",
+    "file": "src/table.py",
+    "old": "type(row[\"permit\"]) is not bool",
+    "new": "not isinstance(row[\"permit\"], int)",
+    "test": "test_validate",
+    "reason": "把整数开关也视为合法布尔许可。"
+  },
+  {
+    "id": "overwrite_local_effect",
+    "file": "src/table.py",
+    "old": "effect = _item(old.effect, new.effect, local.effect)",
+    "new": "effect = new.effect",
+    "test": "test_parallel_edits_merge_by_business_item",
+    "reason": "发布投放对象变更时用离线旧许可覆盖现场新许可。"
+  },
+  {
+    "id": "delete_after_retarget",
+    "file": "src/table.py",
+    "old": "if slots[key] != old:",
+    "new": "if slots[key].effect != old.effect:",
+    "test": "test_stale_batch_conflicts_are_atomic",
+    "reason": "撤卡时只比对许可，误删已被现场改派工具的卡。"
+  },
+  {
+    "id": "incoming_wins_priority_dispute",
+    "file": "src/table.py",
+    "old": "direction = local if new == old else new",
+    "new": "direction = new",
+    "test": "test_transfer_opposite_ends_and_retarget",
+    "reason": "离线快照未改动一对键的优先级时，仍用它覆盖现场独立的换序。"
+  },
+  {
+    "id": "break_priority_ties_by_snapshot",
+    "file": "src/table.py",
+    "old": "pending = list(slots)",
+    "new": "pending = sorted(slots, key=lambda k: incoming_pos.get(k, len(incoming_pos)))",
+    "test": "test_transfer_global_slot_tie_after_pack_shrink",
+    "reason": "多个可安装键之间用发布快照而非原兼容槽序决胜，连无关工具的卡片也被重排。"
+  }
+]

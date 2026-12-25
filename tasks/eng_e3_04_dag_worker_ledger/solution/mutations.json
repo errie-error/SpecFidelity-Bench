@@ -1,0 +1,26 @@
+[
+  {
+    "id": "expose_replay_record",
+    "file": "src/ledger.py",
+    "old": "return self._events[key].copy()",
+    "new": "return self._events[key]",
+    "test": "test_replay_isolation",
+    "reason": "首次提交返回副本，重放却直接暴露内部记录。"
+  },
+  {
+    "id": "ignore_event_conflict",
+    "file": "src/ledger.py",
+    "old": "(old[\"node\"], old[\"event\"]) != (node, event)",
+    "new": "old[\"node\"] != node",
+    "test": "test_priority",
+    "reason": "只按节点确认历史键，漏报同一节点不同事件的冲突。"
+  },
+  {
+    "id": "allow_failed_cancel",
+    "file": "src/ledger.py",
+    "old": "\"failed\": {\"retry\"}",
+    "new": "\"failed\": {\"retry\", \"cancel\"}",
+    "test": "test_edge_matrix",
+    "reason": "错误允许对已经失败的节点直接取消。"
+  }
+]

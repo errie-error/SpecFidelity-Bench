@@ -1,0 +1,26 @@
+[
+  {
+    "id": "skip_crlf_normalization",
+    "file": "src/parser.py",
+    "old": "document.text.replace(\"\\r\\n\", \"\\n\")",
+    "new": "document.text",
+    "test": "test_windows_indented_break",
+    "reason": "保留 CRLF 中的 CR，带缩进的 Windows 空行不再切段。"
+  },
+  {
+    "id": "unicode_blank_line",
+    "file": "src/parser.py",
+    "old": "r\"\\n[ \\t]*\\n\"",
+    "new": "r\"\\n\\s*\\n\"",
+    "test": "test_nbsp_is_not_indentation",
+    "reason": "把 Unicode 空白都当作缩进，误切含 NBSP 的正文。"
+  },
+  {
+    "id": "nonoverlapping_windows",
+    "file": "src/parser.py",
+    "old": "max(1, width - 1)",
+    "new": "width",
+    "test": "test_short_tail",
+    "reason": "错误沿用不重叠分片，短尾丢失上一窗末词。"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cancelled_only_at_origin",
+    "file": "src/cancel.py",
+    "old": "elif state not in (\"draining\", \"cancelled\"):",
+    "new": "elif state != \"draining\" and not (node == target and state == \"cancelled\"):",
+    "test": "test_relay_without_rewrite",
+    "reason": "只给显式起点豁免 cancelled 截断，漏掉已撤销的中继节点。"
+  },
+  {
+    "id": "require_all_parents",
+    "file": "src/cancel.py",
+    "old": "reached.isdisjoint(graph.parents[node])",
+    "new": "not graph.parents[node] or not reached.issuperset(graph.parents[node])",
+    "test": "test_alternate",
+    "reason": "仍使用 v2 的所有父路径均须送达策略。"
+  },
+  {
+    "id": "hard_kill_running",
+    "file": "src/cancel.py",
+    "old": "\"draining\" if state == \"running\" else \"cancelled\"",
+    "new": "\"cancelled\"",
+    "test": "test_grace",
+    "reason": "沿用旧协议直接终止正在执行的任务。"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "average_display_values",
+    "file": "src/report.py",
+    "old": "for item in stream.archive.summaries():",
+    "new": "from .archive import Archive\n        preview = Archive()\n        for batch in stored:\n            for point in batch:\n                point[\"value\"] = round(point[\"value\"], config.precision)\n            preview.commit(batch)\n        for item in preview.summaries():",
+    "test": "test_round_after_mean",
+    "reason": "用已舍入的事件计算摘要，展示均值偏移。"
+  },
+  {
+    "id": "revise_by_name",
+    "file": "src/recorder.py",
+    "old": "(p[\"step\"], p[\"name\"]) != (step, point[\"name\"])",
+    "new": "p[\"name\"] != point[\"name\"]",
+    "test": "test_revisions",
+    "reason": "同窗按指标名去重，误吞不同步的事件。"
+  },
+  {
+    "id": "legacy_windows_field",
+    "file": "src/report.py",
+    "old": "if config.window:",
+    "new": "if config.window >= 0:",
+    "test": "test_disabled",
+    "reason": "关闭分窗仍附加 windows，破坏旧版报表结构。"
+  },
+  {
+    "id": "exclude_oldest_open_bucket",
+    "file": "src/recorder.py",
+    "old": "self._current - self.settings.lateness <= bucket <= self._current",
+    "new": "self._current - self.settings.lateness < bucket <= self._current",
+    "test": "test_late_gap_order",
+    "reason": "将回补下界当作开区间，漏掉最早仍可补录的跳窗。"
+  },
+  {
+    "id": "reset_withdrawn_revision",
+    "file": "src/archive.py",
+    "old": "self._latest[number] = update",
+    "new": "if events:\n            self._latest[number] = update\n        else:\n            self._latest.pop(number, None)",
+    "test": "test_retract_restore_snapshot",
+    "reason": "撤空窗口时忘记已发布序号，后续补回错误地从版本 1 重新开始。"
+  },
+  {
+    "id": "compare_display_guard",
+    "file": "src/recorder.py",
+    "old": "before[src][\"value\"] != guard[\"value\"]",
+    "new": "round(before[src][\"value\"], self.settings.precision) != round(guard[\"value\"], self.settings.precision)",
+    "test": "test_transfer_guards_and_precedence",
+    "reason": "用展示精度核对源点，误放行显示相同但原值已变的纠位请求。"
+  },
+  {
+    "id": "reject_occupied_swap",
+    "file": "src/recorder.py",
+    "old": "dest in before and dest not in sources",
+    "new": "dest in before and dest != moves[dest]",
+    "test": "test_transfer_cycle_snapshot",
+    "reason": "逐项禁止覆盖非自身目标，忽略同批其他迁移会腾出目标，错误拒绝跨窗轮换。"
+  }
+]

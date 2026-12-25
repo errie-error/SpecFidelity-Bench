@@ -1,0 +1,26 @@
+[
+  {
+    "id": "drop_blank_columns",
+    "file": "src/catalog.py",
+    "old": "merged.update(row.get(source, {}))",
+    "new": "merged.update({k: v for k, v in row.get(source, {}).items()\n                           if v is None or v.strip() or k not in merged})",
+    "test": "test_blank_override",
+    "reason": "已有继承值时错误地把空白覆盖当作未填写。"
+  },
+  {
+    "id": "discard_revocations",
+    "file": "src/catalog.py",
+    "old": "merged.update(row.get(source, {}))",
+    "new": "merged.update({k: v for k, v in row.get(source, {}).items() if v is not None})",
+    "test": "test_tombstone",
+    "reason": "跳过撤销列，导致项目默认值重新生效。"
+  },
+  {
+    "id": "trim_column_names",
+    "file": "src/catalog.py",
+    "old": "merged.update(row.get(source, {}))",
+    "new": "merged.update({k.strip(): v for k, v in row.get(source, {}).items()})",
+    "test": "test_imported_keys",
+    "reason": "导入时误裁剪列名，合并了不同键。"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P5：拒绝也按团队票号缓存，命中不得重计或推进时钟。",
+    "test": "test_retry"
+  },
+  {
+    "source": "docs/config.md",
+    "requirement": "C1：window 优先于 rates 校验，费率表独立复制。",
+    "test": "test_config"
+  },
+  {
+    "source": "docs/ledger.md",
+    "requirement": "B1、B2：同一期允许逆序，按团队扣量且重置清期。",
+    "test": "test_ledger"
+  },
+  {
+    "source": "docs/late_case.md",
+    "requirement": "L7：旧单即使策略允许也返回 late，保留 key、不扣量、不回拨。",
+    "test": "test_late_allowed_does_not_charge"
+  },
+  {
+    "source": "docs/receipt.md",
+    "requirement": "J2：meter 包含请求期号、实际扣量和处理后的余额。",
+    "test": "test_late_allowed_does_not_charge"
+  },
+  {
+    "source": "docs/receipt.md",
+    "requirement": "J1：落单时隔离 meter，查询不能改写历史。",
+    "test": "test_journal"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P5.1：普通单与冲正共用查重空间；回放逐条返回但报表只统计落单。",
+    "test": "test_replay_reversal_changes_following_admissions"
+  },
+  {
+    "source": "docs/config.md",
+    "requirement": "C2：费率后校验冲正工具，仅配置值去空白，旧模式忽略。",
+    "test": "test_reversal_configuration_and_route"
+  },
+  {
+    "source": "docs/reversal.md",
+    "requirement": "R1：仅同团队正扣量原单可冲正，按精确票号查找。",
+    "test": "test_only_paid_originals_are_refundable"
+  },
+  {
+    "source": "docs/reversal.md",
+    "requirement": "R1：政策变更后仍按原单价退剩余单位，超退整笔失败。",
+    "test": "test_partial_reversal_after_policy_change"
+  },
+  {
+    "source": "docs/ledger.md",
+    "requirement": "B3：紧邻上期退款增加本期可用额度，不减少本期用量，下期清除。",
+    "test": "test_budget_cross_period_credit_expires"
+  },
+  {
+    "source": "docs/ledger.md",
+    "requirement": "B3：重置清团队补额和可退原单，不抹去审计记录。",
+    "test": "test_reset_drops_claims_but_not_receipts"
+  },
+  {
+    "source": "docs/late_case.md",
+    "requirement": "L7：迟到冲正不查原票，key 为空，按请求期和当前余额开回执。",
+    "test": "test_invalid_reversal_advances_and_late_wins"
+  },
+  {
+    "source": "docs/receipt.md",
+    "requirement": "J3：负扣量追溯至原票期，跨期补额单列于冲正期。",
+    "test": "test_journal_rebuilds_original_periods"
+  },
+  {
+    "source": "docs/ledger.md",
+    "requirement": "B3：补额支付的新单也可在下一期分退生成补额。",
+    "test": "test_stress_reborrow_across_three_periods"
+  },
+  {
+    "source": "docs/receipt.md",
+    "requirement": "J3：重置不删当期历史，同一期号应继续累计。",
+    "test": "test_stress_reset_same_period_and_late_retry"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P5.2：字典引用走一次合并退单，仅出一张回执。",
+    "test": "test_transfer_basic_combined_receipt"
+  },
+  {
+    "source": "docs/pool.md",
+    "requirement": "A2：总退款相同时优先跨期补额，再按候选序确定各单余量。",
+    "test": "test_transfer_credit_tie_and_remaining_claims"
+  },
+  {
+    "source": "docs/receipt.md",
+    "requirement": "J4：凭各分项归原期，只有上期原单退款成为补额，重投不再计入。",
+    "test": "test_transfer_replay_split_audit_and_retries"
+  },
+  {
+    "source": "docs/config.md",
+    "requirement": "C3：仅已启用冲正的分期账本校验并读取布尔开关。",
+    "test": "test_transfer_pool_boundaries_and_atomic_failure"
+  },
+  {
+    "source": "docs/pool.md",
+    "requirement": "A1：校验引用、精确去重及跳过无效原单；无候选与无可行分摊不同。",
+    "test": "test_transfer_pool_boundaries_and_atomic_failure"
+  },
+  {
+    "source": "docs/pool.md",
+    "requirement": "A2：全局满足单位数及额度上限，依次最大化退款、补额、单位向量。",
+    "test": "test_transfer_bounded_allocation_oracle"
+  },
+  {
+    "source": "docs/pool.md",
+    "requirement": "A1、A2：支持约定的规模边界及等额多解的稳定决胜。",
+    "test": "test_transfer_large_pool_lexicographic_boundary"
+  }
+]

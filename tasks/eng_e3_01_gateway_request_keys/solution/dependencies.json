@@ -1,0 +1,17 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 冲突、重放和无效请求均不得写审计、调用上游或扣费。",
+    "test": "test_conflict_before_debit"
+  },
+  {
+    "source": "docs/schema.md",
+    "requirement": "S1 显式空键优先于未知模型报错。",
+    "test": "test_error_order"
+  },
+  {
+    "source": "docs/replay.md",
+    "requirement": "K1–K2 到期可用不同签名重新绑定，窗口从新成功时刻起算。",
+    "test": "test_expired_key_rebinds"
+  }
+]

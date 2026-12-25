@@ -1,0 +1,26 @@
+[
+  {
+    "id": "impute_zero",
+    "file": "src/retention.py",
+    "old": "score = row.get(\"score\")",
+    "new": "score = row.get(\"score\") or 0.0",
+    "test": "test_delayed_scores",
+    "reason": "未入队或排队中被当成零分，挤掉有效负分。"
+  },
+  {
+    "id": "shared_quota",
+    "file": "src/retention.py",
+    "old": "groups.setdefault(row[\"run\"], [])",
+    "new": "groups.setdefault(None, [])",
+    "test": "test_interleaved_quotas",
+    "reason": "沿用早期全局配额，导致不同 run 互相挤占。"
+  },
+  {
+    "id": "latest_high_id",
+    "file": "src/retention.py",
+    "old": "min(group, key=lambda r: (-r[\"step\"], r[\"id\"]))",
+    "new": "max(group, key=lambda r: (r[\"step\"], r[\"id\"]))",
+    "test": "test_latest_tie",
+    "reason": "最大步并列时反向选择 ID。"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "task_id": "eng_e5_03_search_sections",
+  "title": "技术手册检索：跨片章节召回与多样化精选",
+  "track": "engineering",
+  "domain": "hybrid_search",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "E5_pipeline",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/manual.md",
+    "docs/options.md",
+    "docs/relevance.md",
+    "docs/selection.md",
+    "docs/title_fix.md"
+  ],
+  "expected_files_modified": [
+    "src/config.py",
+    "src/index.py",
+    "src/parser.py",
+    "src/scoring.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/manual.md",
+    "docs/options.md",
+    "docs/relevance.md",
+    "docs/selection.md",
+    "docs/title_fix.md",
+    "src/__init__.py",
+    "src/models.py",
+    "src/ranking.py",
+    "src/service.py",
+    "src/store.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

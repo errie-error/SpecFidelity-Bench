@@ -1,0 +1,45 @@
+{
+  "task_id": "eng_e5_02_tracker_windows",
+  "title": "实验指标流：跨窗纠位、再发布与复现",
+  "track": "engineering",
+  "domain": "exp_tracker",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "E5_pipeline",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/archive.md",
+    "docs/corrections.md",
+    "docs/dashboard.md",
+    "docs/moves.md",
+    "docs/precision.md",
+    "docs/stream.md"
+  ],
+  "expected_files_modified": [
+    "src/archive.py",
+    "src/config.py",
+    "src/recorder.py",
+    "src/report.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/archive.md",
+    "docs/corrections.md",
+    "docs/dashboard.md",
+    "docs/moves.md",
+    "docs/precision.md",
+    "docs/stream.md",
+    "src/__init__.py",
+    "src/catalog.py",
+    "src/index.py",
+    "src/retention.py",
+    "src/snapshot.py",
+    "src/tracker.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_A",
+  "reviewer": "member_B",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30
+}

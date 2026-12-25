@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P1、P4 非法输入不得检查目标或父目录元数据",
+    "test": "test_validate_before_io"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2–3 首次替换失败不得暴露目标或残留临时文件",
+    "test": "test_first_failure"
+  },
+  {
+    "source": "docs/schema.md",
+    "requirement": "S1 顶层先于 run 和 metrics 校验",
+    "test": "test_priority"
+  },
+  {
+    "source": "docs/schema.md",
+    "requirement": "S2 仅接受整数和有限浮点值，排除 bool",
+    "test": "test_numbers"
+  },
+  {
+    "source": "docs/wire.md",
+    "requirement": "W1 递归键排序、UTF-8、单 LF",
+    "test": "test_bytes"
+  },
+  {
+    "source": "docs/wire.md",
+    "requirement": "W2 完全相同字节禁止重写",
+    "test": "test_repeat"
+  }
+]

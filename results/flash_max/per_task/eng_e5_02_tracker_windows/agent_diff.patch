@@ -1,0 +1,473 @@
+--- a/src/archive.py
++++ b/src/archive.py
+@@ -4,15 +4,92 @@
+ class Archive:
+     """Store detached training batches for final reporting."""
+ 
+-    def __init__(self):
++    def __init__(self, window=0, lateness=0):
++        self._window = window
++        self._lateness = lateness
++        self._windowed = window > 0
++        self._backfill = self._windowed and lateness > 0
+         self._batches = []
++        self._windows = {}
++        self._window_order = []
++        self._revisions = {}
++        self._publications = []
+ 
+     def commit(self, events):
+         if events:
+             self._batches.append(deepcopy(events))
+ 
++    def _publish(self, window, events):
++        revision = self._revisions.get(window, 0) + 1
++        self._revisions[window] = revision
++        self._publications.append(
++            {
++                "window": window,
++                "revision": revision,
++                "events": deepcopy(events),
++            }
++        )
++
++    def _seal(self, window, events):
++        if not events:
++            return
++        self._windows[window] = deepcopy(events)
++        if window not in self._window_order:
++            self._window_order.append(window)
++        if self._backfill:
++            self._publish(window, self._windows[window])
++
++    def _replace_window(self, window, events):
++        old = self._windows.get(window, [])
++        if events == old:
++            return False
++        self._windows[window] = deepcopy(events)
++        if window not in self._window_order:
++            self._window_order.append(window)
++        if self._backfill:
++            self._publish(window, self._windows[window])
++        return True
++
++    def _window_events(self, window):
++        return deepcopy(self._windows.get(window, []))
++
+     def batches(self):
++        if self._windowed:
++            if self._backfill:
++                return [
++                    deepcopy(self._windows[window])
++                    for window in sorted(self._windows)
++                    if self._windows[window]
++                ]
++            return [
++                deepcopy(self._windows[window])
++                for window in self._window_order
++                if self._windows.get(window)
++            ]
+         return deepcopy(self._batches)
+ 
+     def count(self):
+-        return sum(map(len, self._batches))
++        return sum(len(batch) for batch in self.batches())
++
++    def summaries(self):
++        summaries = []
++        for batch in self.batches():
++            grouped = {}
++            for item in batch:
++                grouped.setdefault(item["name"], []).append(item["value"])
++            for name in sorted(grouped):
++                values = grouped[name]
++                summaries.append(
++                    {
++                        "name": name,
++                        "count": len(values),
++                        "last": values[-1],
++                        "mean": sum(values) / len(values),
++                    }
++                )
++        return summaries
++
++    def publications(self):
++        if not self._backfill:
++            return []
++        return deepcopy(self._publications)
+--- a/src/config.py
++++ b/src/config.py
+@@ -5,6 +5,8 @@
+ class Settings:
+     prefix: str = ""
+     precision: int = 4
++    window: int = 0
++    lateness: int = 0
+ 
+ 
+ def parse(options):
+@@ -14,4 +16,15 @@
+     digits = options.get("precision", 4)
+     if type(digits) is not int or not 0 <= digits <= 10:
+         raise ValueError("precision")
+-    return Settings(prefix.strip(), digits)
++
++    window = options.get("window", 0)
++    if type(window) is not int or window < 0:
++        raise ValueError("window")
++
++    lateness = options.get("lateness", 0)
++    if type(lateness) is not int or lateness < 0:
++        raise ValueError("lateness")
++    if window == 0 and lateness != 0:
++        raise ValueError("lateness")
++
++    return Settings(prefix.strip(), digits, window, lateness)
+--- a/src/recorder.py
++++ b/src/recorder.py
+@@ -4,15 +4,54 @@
+ from .archive import Archive
+ from .config import parse
+ 
+-
+-def event(name, step, value):
++_MAX_VALUE = 1_000_000_000
++_MISSING = object()
++
++
++def _validate_name(name):
+     if not isinstance(name, str) or not name.strip():
+         raise ValueError("name")
++    return name.strip()
++
++
++def _validate_step(step):
+     if type(step) is not int or step < 0:
+         raise ValueError("step")
+-    if type(value) not in (float, int) or not math.isfinite(value):
++    return step
++
++
++def _validate_value(value):
++    if type(value) not in (float, int):
+         raise ValueError("value")
+-    return {"name": name.strip(), "step": step, "value": value}
++    if isinstance(value, float) and not math.isfinite(value):
++        raise ValueError("value")
++    if abs(value) > _MAX_VALUE:
++        raise ValueError("value")
++    return value
++
++
++def event(name, step, value):
++    return {
++        "name": _validate_name(name),
++        "step": _validate_step(step),
++        "value": _validate_value(value),
++    }
++
++
++def _point_key(point):
++    return (point["step"], point["name"])
++
++
++def _put_point(events, point):
++    point = deepcopy(point)
++    key = _point_key(point)
++    for index, existing in enumerate(events):
++        if _point_key(existing) == key:
++            events[index] = point
++            break
++    else:
++        events.append(point)
++    events.sort(key=_point_key)
+ 
+ 
+ class Recorder:
+@@ -20,24 +59,65 @@
+ 
+     def __init__(self, options=None):
+         self.settings = parse(options or {})
+-        self.archive = Archive()
++        self.archive = Archive(
++            window=self.settings.window,
++            lateness=self.settings.lateness,
++        )
+         self._pending = []
++        self._highest = None
+         self.closed = False
+ 
+     def log(self, name, step, value):
+         if self.closed:
+             raise RuntimeError("closed")
+         point = event(name, step, value)
+-        self._pending.append(point)
++
++        window = self.settings.window
++        if window == 0:
++            self._pending.append(point)
++            return True
++
++        current = step // window
++        if self._highest is None:
++            self._highest = current
++            self._pending = [point]
++            return True
++
++        highest = self._highest
++        if current < highest:
++            if current < highest - self.settings.lateness:
++                return False
++            events = self.archive._window_events(current)
++            _put_point(events, point)
++            self.archive._replace_window(current, events)
++            return True
++
++        if current == highest:
++            _put_point(self._pending, point)
++            return True
++
++        self._seal_current()
++        self._highest = current
++        self._pending = [point]
+         return True
+ 
+     def pending(self):
+         return deepcopy(self._pending)
+ 
++    def _seal_current(self):
++        if self.settings.window == 0:
++            return
++        if self._highest is not None and self._pending:
++            self.archive._seal(self._highest, self._pending)
++            self._pending = []
++
+     def close(self):
+         if not self.closed:
+-            self.archive.commit(self._pending)
+-            self._pending.clear()
++            if self.settings.window > 0:
++                self._seal_current()
++            else:
++                self.archive.commit(self._pending)
++            self._pending = []
+             self.closed = True
+         return self.archive.count()
+ 
+@@ -48,3 +128,147 @@
+                 if item["name"] == name:
+                     points.append((item["step"], item["value"]))
+         return sorted(points, key=lambda point: point[0])
++
++    def _lookup_effective(self, step, name, highest):
++        window = step // self.settings.window
++        if window == highest:
++            events = self._pending
++        else:
++            events = self.archive._window_events(window)
++        for item in events:
++            if item["step"] == step and item["name"] == name:
++                return item["value"]
++        return _MISSING
++
++    def correct(self, changes):
++        if self.closed:
++            raise RuntimeError("closed")
++        if self.settings.lateness <= 0:
++            raise RuntimeError("corrections disabled")
++
++        normalized = []
++        for item in changes:
++            if "from" in item:
++                target_name = _validate_name(item["name"])
++                target_step = _validate_step(item["step"])
++                source = item["from"]
++                source_name = _validate_name(source["name"])
++                source_step = _validate_step(source["step"])
++                source_value = _validate_value(source["value"])
++                normalized.append(
++                    {
++                        "kind": "move",
++                        "name": target_name,
++                        "step": target_step,
++                        "key": (target_step, target_name),
++                        "from_name": source_name,
++                        "from_step": source_step,
++                        "from_key": (source_step, source_name),
++                        "from_value": source_value,
++                    }
++                )
++            else:
++                name = _validate_name(item["name"])
++                step = _validate_step(item["step"])
++                value = item["value"]
++                if value is not None:
++                    value = _validate_value(value)
++                normalized.append(
++                    {
++                        "kind": "normal",
++                        "name": name,
++                        "step": step,
++                        "key": (step, name),
++                        "value": value,
++                    }
++                )
++
++        if not normalized:
++            return True
++
++        highest = self._highest
++        if highest is None:
++            return False
++
++        window = self.settings.window
++        lowest = highest - self.settings.lateness
++
++        def in_range(step):
++            return lowest <= step // window <= highest
++
++        for item in normalized:
++            if not in_range(item["step"]):
++                return False
++            if item["kind"] == "move" and not in_range(item["from_step"]):
++                return False
++
++        winners = {}
++        for item in normalized:
++            winners[item["key"]] = item
++        winning = list(winners.values())
++        winning_moves = [item for item in winning if item["kind"] == "move"]
++
++        source_keys = set()
++        for move in winning_moves:
++            if move["from_key"] in source_keys:
++                return False
++            source_keys.add(move["from_key"])
++
++        for move in winning_moves:
++            actual = self._lookup_effective(move["from_step"], move["from_name"], highest)
++            if actual is _MISSING or not (actual == move["from_value"]):
++                return False
++
++        for move in winning_moves:
++            existing = self._lookup_effective(move["step"], move["name"], highest)
++            if existing is not _MISSING and move["key"] not in source_keys:
++                return False
++
++        affected = set()
++        for item in winning:
++            affected.add(item["step"] // window)
++        for move in winning_moves:
++            affected.add(move["from_step"] // window)
++
++        states = {}
++        for affected_window in affected:
++            if affected_window == highest:
++                events = self._pending
++            else:
++                events = self.archive._window_events(affected_window)
++            states[affected_window] = {
++                (entry["step"], entry["name"]): entry["value"] for entry in events
++            }
++
++        moved_by_target = {}
++        for move in winning_moves:
++            source_window = move["from_step"] // window
++            moved_by_target[move["key"]] = states[source_window][move["from_key"]]
++
++        for move in winning_moves:
++            source_window = move["from_step"] // window
++            states[source_window].pop(move["from_key"], None)
++
++        for item in winning:
++            target_window = item["step"] // window
++            if item["kind"] == "move":
++                states[target_window][item["key"]] = moved_by_target[item["key"]]
++            elif item["value"] is None:
++                states[target_window].pop(item["key"], None)
++            else:
++                states[target_window][item["key"]] = item["value"]
++
++        finals = {}
++        for affected_window, mapping in states.items():
++            finals[affected_window] = [
++                {"name": name, "step": step, "value": value}
++                for (step, name), value in sorted(mapping.items())
++            ]
++
++        for affected_window in sorted(window_id for window_id in affected if window_id < highest):
++            self.archive._replace_window(affected_window, finals[affected_window])
++
++        if highest in affected:
++            self._pending = finals[highest]
++
++        return True
+--- a/src/report.py
++++ b/src/report.py
+@@ -1,22 +1,54 @@
+ import json
++
++
++def _format_point(config, point):
++    return {
++        "name": config.prefix + point["name"],
++        "step": point["step"],
++        "value": round(point["value"], config.precision),
++    }
++
++
++def _format_summary(config, summary):
++    return {
++        "name": config.prefix + summary["name"],
++        "count": summary["count"],
++        "last": round(summary["last"], config.precision),
++        "mean": round(summary["mean"], config.precision),
++    }
+ 
+ 
+ def export(stream):
+     config = stream.settings
++    result = {
++        "closed": stream.closed,
++        "archived": [
++            [_format_point(config, point) for point in batch]
++            for batch in stream.archive.batches()
++        ],
++        "pending": [_format_point(config, point) for point in stream.pending()],
++    }
+ 
+-    def format_point(point):
+-        return {
+-            "name": config.prefix + point["name"],
+-            "step": point["step"],
+-            "value": round(point["value"], config.precision),
+-        }
++    if config.window > 0:
++        result["windows"] = [
++            _format_summary(config, summary)
++            for summary in stream.archive.summaries()
++        ]
+ 
+-    stored = stream.archive.batches()
+-    return {
+-        "closed": stream.closed,
+-        "archived": [[format_point(p) for p in batch] for batch in stored],
+-        "pending": [format_point(p) for p in stream.pending()],
+-    }
++    if config.lateness > 0:
++        result["updates"] = [
++            {
++                "window": publication["window"],
++                "revision": publication["revision"],
++                "events": [
++                    _format_point(config, point)
++                    for point in publication["events"]
++                ],
++            }
++            for publication in stream.archive.publications()
++        ]
++
++    return result
+ 
+ 
+ def render(stream):

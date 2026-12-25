@@ -1,0 +1,26 @@
+[
+  {
+    "id": "compare_expired_signature",
+    "file": "src/api.py",
+    "old": "if entry and now < entry[0]:",
+    "new": "if entry and (signature != entry[1] or now < entry[0]):",
+    "test": "test_expired_key_rebinds",
+    "reason": "比较签名早于失效判断，让过期键仍然拒绝不同请求。"
+  },
+  {
+    "id": "null_key_absent",
+    "file": "src/api.py",
+    "old": "if \"key\" in request and (",
+    "new": "if key is not None and (",
+    "test": "test_error_order",
+    "reason": "用取值代替字段存在性判断，显式空键被当作无键请求。"
+  },
+  {
+    "id": "shallow_replay",
+    "file": "src/api.py",
+    "old": "return deepcopy(entry[2])",
+    "new": "return entry[2].copy()",
+    "test": "test_alias_snapshot",
+    "reason": "回放只复制外层，调用方修改 usage 会污染后续回放。"
+  }
+]

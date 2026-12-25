@@ -1,0 +1,32 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P4：最终冻结区间左闭右开。",
+    "test": "test_freeze_clock"
+  },
+  {
+    "source": "docs/rfc.md",
+    "requirement": "R1：通过时试印返回 trial，超额返回 heavy。",
+    "test": "test_alias_cost"
+  },
+  {
+    "source": "docs/review.md",
+    "requirement": "C1：sheet 与 proof 等价，按每单位二计。",
+    "test": "test_sheet_over_cap"
+  },
+  {
+    "source": "docs/adr.md",
+    "requirement": "A2：preview 仅限 open，折算后上限二且可取等。",
+    "test": "test_preview_exemption"
+  },
+  {
+    "source": "docs/bulletin.md",
+    "requirement": "B3：只排除精确的 lab/demo，不排除下级。",
+    "test": "test_demo_scope"
+  },
+  {
+    "source": "docs/rollout.md",
+    "requirement": "Q3：proof 折算上限改为四，不再适用 A2 的六。",
+    "test": "test_sheet_over_cap"
+  }
+]
