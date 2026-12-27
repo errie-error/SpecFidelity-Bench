@@ -207,11 +207,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--env", type=Path, default=ROOT.parent/".env")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--track", choices=("engineering", "research", "all"), default="engineering")
     parser.add_argument("--task", action="append")
     parser.add_argument("--jobs", type=int, default=4, choices=range(1,9))
     args = parser.parse_args()
     auth = credentials(args.env)
-    tasks = select_tasks(ROOT/"tasks", "engineering", None)
+    tasks = select_tasks(ROOT/"tasks", args.track, None)
     if args.task:
         tasks = [t for t in tasks if t.name in args.task]
         if len(tasks) != len(args.task):
