@@ -27,3 +27,42 @@
 | 三道门槛复测及等价实现检查 | 待填 |
 | 历史成绩影响、重跑范围与结果 | 待填 |
 | 复核意见、签字日期、状态及未决项 | 待填 |
+
+## 研究赛道基线前独立对抗性交叉复核 · 2026-12-26
+
+复核覆盖 25 题，修订其中 13 题。下表题号对应 tasks/res_ 下的目录前缀。保留初始审计记录，更新后的指纹和条款映射见[研究清单](../reports/research_manifest.csv)与[依赖表](../reports/research_dependencies.csv)。
+
+| 编号 | 题号 | 根因与修复、回归证据 |
+|---|---|---|
+| B1 | r5_05 | 重规划可换侧。P3/R3 按首次采样未来纵坐标之和锁定方向，融合前统一符号，重置时解锁。test_route_commitment 从 [-2,0] 以 (To,Tp,Ta,seed)=(6,13,1,42) 回放 24 步，最小距离从 0.372552 提升至 1.028994，新增 switch_side 变体。 |
+| B2 | r4_04 | P1 未明确异常与槽位。规定 n 为正整数，否则抛 ValueError，落实类型检查。P1/R1 公开按物理槽排列的 capacity 长浮点 priorities，扩充 test_invalid 和 test_stress_ring。 |
+| B3 | r5_02 | 元组触发多轴索引。test_stress_rotations 将 ends 转为一维整数数组再取端点。 |
+| B4 | r5_04 | test_fit 假定 history 有 shape 和双轴索引。P1 允许可转为 (rounds+1,2) 浮点数组的序列，断言前统一转换。 |
+| B5 | r1_03 | 不改写输入未涵盖别名。P1 明确返回数组不得与任何输入共享内存，对齐 test_inputs。 |
+| B6 | r1_01 | 常数组出现无穷乘零。I1 与参考解仅对非零优势计算概率比，保留 KL，test_constant 覆盖对数概率差 800。 |
+| B7 | r3_01 | 勘误版同样溢出。E2 与参考解跳过零优势的概率比，保留 k1，test_finite 验证同例损失为零。 |
+| M1 | r1_04 | 引文版本不明确。元数据、正文和追溯表锁定 DreamerV3 2301.04104v1 的 symlog 空间 255 点公式。 |
+| M2 | r1_05 | 浮点转换可能丢弃虚部。先检查复数类型并抛 ValueError，test_invalid 增加列表和同形复数数组，更新 alias 变体匹配式。 |
+| M3 | r2_01 | 组宽 2 无法区分前两名与全组求和。test_group_sum 新增宽 3 反例，拒绝 whole_group 变体。 |
+| M4 | r3_02 | 空缓存读取未定义。P3 和 H2OCache.read 统一抛 KeyError，test_order 覆盖空读。 |
+| M5 | r4_01 | 输出等价掩盖显式解压。P2/P3 规定压缩存储与 absorbed_context 接口，test_latent 查形状和字节数，test_decode_context 验证投影、加权潜变量及返回值使用，拒绝 explicit_decode 变体。 |
+| M6 | r5_01 | 草稿回调复用缓冲区会覆盖早期分布。P3 明确逐次快照，参考解复制概率，test_reused_buffer 验证拒绝与缓存回滚。 |
+
+[全量复验](../reports/all_validation.json)通过 50/50 题，全部起始代码按预期失败，全部参考解独立运行两次均通过。工程 25/25 题，每轮公开 65、隐藏 352，拒绝 117/117 个变体。研究 25/25 题，每轮公开 25、隐藏 331，拒绝 127/127 个变体。已用 harness.catalog 重建清单，工程题与 results/flash_max/ 无改动。
+
+## 研究赛道独立对抗性复审 · 第二轮 · 2026-12-26
+
+| 编号 | 题号 | 根因、修复与回归证据 |
+|---|---|---|
+| B7（阻断） | r3_01 | 三个 0.1 的均值舍入残差使零优势判断失效。将极差为零的组显式归零，同步调整 center 变体。test_finite 在溢出和无效运算均抛错的条件下验证优势精确为零、对数概率差 800 时损失为零。 |
+| M5（阻断） | r4_01 | RoPE 将位置键提升为 float64。入缓存前恢复 k_pe 原始 dtype，c_kv 保持原类型。test_latent 新增 float32 两项缓存的类型、字节数和数值检查。 |
+| M2（次要） | r1_05 | object 数组中的复数绕过复数类型检查。保留原检查，将浮点转换的 TypeError、ValueError、OverflowError 统一转为 ValueError 并保留异常链。test_invalid 覆盖含复数的 object 数组。 |
+
+[全量复验](../reports/all_validation.json)通过 50/50 题，拒绝 244/244 个变体。三项回归均扩充已有用例，隐藏用例仍为 683 个。已重新生成目录和报告。
+
+## 研究赛道独立对抗性复审 · 第三轮收尾 · 2026-12-26
+
+- M5（阻断，r4_01）低精度矩阵乘法导致两条路径误差超限。P2/P3 区分缓存与计算精度。缓存保留压缩向量和旋转位置键各自的输入类型，注意力计算使用 float64。test_latent 对 float16、float32、float64 分别检查两路径的缓存类型、字节数、数值与输出最大绝对误差（上限 1e-6）。本轮 float16 用例实测误差 4.44e-16。
+- M2（次要，r1_05）object 数组中 NumPy 复数标量转换时可能丢失虚部。转换前逐元素检查 Python 和 NumPy 复数。test_invalid 对两类标量均使用合法形状 (2, 1)，排除形状错误造成的误通过。
+
+[全量复验](../reports/all_validation.json)通过 50/50 题，已重新生成目录及报告。工程题和 results/flash_max/ 无改动。

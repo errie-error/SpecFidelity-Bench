@@ -54,6 +54,8 @@ def test_decay():
 @pytest.mark.core_logic
 def test_order():
     assert hasattr(cache, "H2OCache")
+    with pytest.raises(KeyError):
+        run(0).read()
     k, v = run(9).read()
     close(k.ravel(), [0, 7, 8])
     close(v.ravel(), [0, -7, -8])

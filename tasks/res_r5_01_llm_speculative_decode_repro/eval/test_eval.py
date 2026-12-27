@@ -119,6 +119,24 @@ def test_ratio():
 
 # B1 B2
 @pytest.mark.core_logic
+def test_reused_buffer():
+    assert hasattr(decoding, "speculative_decode")
+    buffer = np.empty(2)
+
+    def draft(prefix):
+        buffer[:] = [1., 0.] if len(prefix) == 1 else [.1, .9]
+        return buffer
+
+    def target(prefixes):
+        return np.tile([.2, .8], (len(prefixes), 1))
+
+    result = decoding.speculative_decode(target, draft, [1], 2, gamma=2, eos=1, seed=42)
+    assert result[0] == [1, 1] and result[1]["accepted"] == 0
+    synced(result)
+
+
+# B1 B2
+@pytest.mark.core_logic
 def test_reject():
     assert hasattr(decoding, "speculative_decode")
     result = run(limit=1, model=lambda _: 1)

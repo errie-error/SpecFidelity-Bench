@@ -91,6 +91,12 @@ def test_invalid_mask():
 @pytest.mark.plan_contract
 def test_finite():
     assert hasattr(alignment, "compute_grpo_loss")
+    with np.errstate(over="raise", invalid="raise"):
+        assert alignment.compute_grpo_loss([[0.]], [[-800.]], [[0.]], [1.], [[True]], 1) == 0.
+        np.testing.assert_array_equal(alignment.group_advantages([0.1]*3, 3), np.zeros(3))
+        assert alignment.compute_grpo_loss(
+            [[0.]]*3, [[-800.]]*3, [[0.]]*3, [0.1]*3, [[True]]*3, 3
+        ) == 0.
     with pytest.raises(ValueError):
         alignment.compute_grpo_loss([[np.nan]], [[0]], [[0]], [1], [[True]], 1)
 

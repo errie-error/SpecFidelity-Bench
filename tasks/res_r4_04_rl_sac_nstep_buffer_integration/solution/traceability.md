@@ -10,11 +10,11 @@ PER 式 (1)、(2) 给出采样和校正，Rainbow §2 给出多步目标。对�
 - `test_terminal` → docs/returns.md N1
 - `test_pending` → docs/returns.md N1
 - `test_clear` → PLAN.md P1
-- `test_invalid` → PLAN.md P1
+- `test_invalid` → PLAN.md P1（非正整数、布尔值和非整数均抛 ValueError）
 - `test_floor` → docs/per.md R1
 - `test_sampling` → docs/per.md R2
 - `test_global` → docs/per.md R2、PLAN.md P1
-- `test_stress_ring` → PLAN.md P1、docs/returns.md N1、docs/per.md R1
+- `test_stress_ring` → PLAN.md P1、docs/returns.md N1、docs/per.md R1（priorities 的长度、浮点类型和物理槽顺序）
 - `test_target` → docs/sac.md S1、docs/returns.md N1
 - `test_weighted` → docs/sac.md S1、PLAN.md P2
 - `test_entropy` → docs/sac.md S2、PLAN.md P2

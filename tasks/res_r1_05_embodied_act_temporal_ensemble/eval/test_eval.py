@@ -75,7 +75,10 @@ def test_snapshot():
 @pytest.mark.core_logic
 def test_invalid():
     model = ActionChunkEnsembler(2, 1)
-    for bad in ([1, 2], [[1]], [[1, 2], [3, 4]], [[1], [np.nan]], [[np.inf], [1]]):
+    for bad in ([[1+2j]], np.array([[1+2j], [3]]),
+                np.array([[1 + 2j], [0]], dtype=object),
+                np.array([[np.complex128(1 + 2j)], [0]], dtype=object),
+                [1, 2], [[1]], [[1, 2], [3, 4]], [[1], [np.nan]], [[np.inf], [1]]):
         with pytest.raises(ValueError):
             model.step(bad)
     np.testing.assert_allclose(model.step([[5], [1]]), [5])

@@ -137,7 +137,7 @@ def test_stress_rotations():
     rng = np.random.default_rng(42)
     goals = [se3.transform(rng.normal(size=4),[0,0,0]) for _ in range(8)]
     x, ends = tracker().track(I,goals)
-    close(x[ends], goals, atol=1e-9)
+    close(x[np.asarray(ends, dtype=int)], goals, atol=1e-9)
     for a,b in zip(x,x[1:]):
         R = a[:3,:3].T @ b[:3,:3]
         assert np.trace(R) >= 1+2*np.cos(.1)-1e-10

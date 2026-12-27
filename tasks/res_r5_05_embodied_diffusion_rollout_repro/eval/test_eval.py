@@ -107,9 +107,12 @@ def test_blend():
         return diffusion.sample_chunk(*controller.route_model(np.array(history),6),rng.standard_normal((6,2)))
     p = np.array([-2.,0.])
     old = sample([p,p])
+    side = 1 if old[1:, 1].sum() >= 0 else -1
+    old[1:, 1] = side * abs(old[1:, 1])
     close(c.step(p),old[1]-p)
     close(c.step(p),old[2]-p)
     new = sample([p,p])
+    new[1:, 1] = side * abs(new[1:, 1])
     close(c.step(p),.25*old[3]+.75*new[1]-p,atol=1e-12)
     close(c.step(p),.25*old[4]+.75*new[2]-p,atol=1e-12)
 
@@ -122,6 +125,9 @@ def test_partial():
     p = np.array([-2.,.2])
     m,w = controller.route_model(p[None],3)
     a,b = [diffusion.sample_chunk(m,w,rng.standard_normal((3,2))) for _ in range(2)]
+    side = 1 if a[:, 1].sum() >= 0 else -1
+    for block in (a, b):
+        block[:, 1] = side * abs(block[:, 1])
     c.step(p)
     c.step(p)
     close(c.step(p),.25*a[2]+.75*b[0]-p)
@@ -139,6 +145,16 @@ def test_reset():
     np.testing.assert_array_equal(s,t)
     np.testing.assert_array_equal(a,b)
     close(p,[-2,0])
+
+
+# P3 R3 R4
+@pytest.mark.core_logic
+def test_route_commitment():
+    c = api()(To=6, Tp=13, Ta=1, seed=42)
+    states, _ = replay(c, [-2., 0.])
+    check_path(states)
+    y = states[np.abs(states[:, 0]) < 1.5, 1]
+    assert np.all(y > 0) or np.all(y < 0)
 
 
 # P3 R2 R3 R4

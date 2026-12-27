@@ -29,10 +29,12 @@ def compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask,
         return 0.0
     pi, old, ref = (np.asarray(x, dtype=float)[rows, cols]
                     for x in (logp, old_logp, ref_logp))
-    ratio = np.exp(pi - old)
-    clipped = np.clip(ratio, 1 - clip_eps, 1 + clip_eps)
     adv = advantages[rows]
-    objective = np.minimum(ratio * adv, clipped * adv)
+    objective = np.zeros_like(adv)
+    nz = adv != 0
+    ratio = np.exp(pi[nz] - old[nz])
+    clipped = np.clip(ratio, 1 - clip_eps, 1 + clip_eps)
+    objective[nz] = np.minimum(ratio * adv[nz], clipped * adv[nz])
     delta = ref - pi
     kl = np.expm1(np.clip(delta, -20, 20)) - delta
     totals = np.bincount(rows, weights=beta * kl - objective)

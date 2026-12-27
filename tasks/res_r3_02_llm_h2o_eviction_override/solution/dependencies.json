@@ -41,7 +41,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
     "test": "test_order"
   },
   {
@@ -56,12 +56,12 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
     "test": "test_aligned"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
     "test": "test_copies"
   },
   {
@@ -81,7 +81,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
     "test": "test_shape"
   },
   {

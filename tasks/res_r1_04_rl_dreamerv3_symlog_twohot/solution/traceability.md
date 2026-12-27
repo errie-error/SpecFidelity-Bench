@@ -1,6 +1,6 @@
 # 隐藏验收与条款对应
 
-Hafner et al., DreamerV3 (2023/2025) https://arxiv.org/abs/2301.04104
+Hafner et al., DreamerV3 v1 (2023, symlog 空间 255 个等距支撑点) https://arxiv.org/abs/2301.04104v1
 
 https://github.com/danijar/dreamerv3
 

@@ -65,4 +65,6 @@ class H2OCache:
             self.scores = np.delete(self.scores, victim)
 
     def read(self):
+        if not self.entries:
+            raise KeyError("empty cache")
         return tuple(np.stack(items) for items in zip(*self.entries))

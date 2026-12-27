@@ -40,7 +40,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.164
+        "seconds": 0.172
       },
       "golden_2": {
         "public": 1,
@@ -52,7 +52,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.154
+        "seconds": 0.164
       },
       "mutations": [
         {
@@ -67,7 +67,7 @@
             "eval/test_eval.py::test_clamp",
             "eval/test_eval.py::test_mask"
           ],
-          "seconds": 0.173
+          "seconds": 0.177
         },
         {
           "id": "tiny_eps",
@@ -79,7 +79,7 @@
             "eval/test_eval.py::test_unfavorable",
             "eval/test_eval.py::test_mask"
           ],
-          "seconds": 0.167
+          "seconds": 0.172
         },
         {
           "id": "max_objective",
@@ -88,7 +88,7 @@
             "eval/test_eval.py::test_clip",
             "eval/test_eval.py::test_unfavorable"
           ],
-          "seconds": 0.167
+          "seconds": 0.165
         },
         {
           "id": "reverse_kl",
@@ -96,7 +96,7 @@
           "failed": [
             "eval/test_eval.py::test_clamp"
           ],
-          "seconds": 0.172
+          "seconds": 0.171
         },
         {
           "id": "token_mean",
@@ -131,7 +131,7 @@
           "eval/test_eval.py::test_readonly",
           "eval/test_eval.py::test_odd"
         ],
-        "seconds": 0.165
+        "seconds": 0.167
       },
       "golden_1": {
         "public": 1,
@@ -143,7 +143,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.156
+        "seconds": 0.177
       },
       "golden_2": {
         "public": 1,
@@ -155,7 +155,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.154
+        "seconds": 0.157
       },
       "mutations": [
         {
@@ -165,7 +165,7 @@
             "eval/test_eval.py::test_bounds",
             "eval/test_eval.py::test_blend"
           ],
-          "seconds": 0.164
+          "seconds": 0.172
         },
         {
           "id": "clamp",
@@ -173,7 +173,7 @@
           "failed": [
             "eval/test_eval.py::test_clamp"
           ],
-          "seconds": 0.161
+          "seconds": 0.172
         },
         {
           "id": "blend",
@@ -183,7 +183,7 @@
             "eval/test_eval.py::test_clamp",
             "eval/test_eval.py::test_blend"
           ],
-          "seconds": 0.168
+          "seconds": 0.165
         },
         {
           "id": "temperature",
@@ -191,7 +191,7 @@
           "failed": [
             "eval/test_eval.py::test_temperature"
           ],
-          "seconds": 0.172
+          "seconds": 0.164
         }
       ],
       "version": "1.0"
@@ -217,7 +217,7 @@
           "eval/test_eval.py::test_global",
           "eval/test_eval.py::test_constant"
         ],
-        "seconds": 0.17
+        "seconds": 0.169
       },
       "golden_1": {
         "public": 1,
@@ -229,7 +229,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.152
+        "seconds": 0.157
       },
       "golden_2": {
         "public": 1,
@@ -241,7 +241,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.152
+        "seconds": 0.155
       },
       "mutations": [
         {
@@ -252,7 +252,7 @@
             "eval/test_eval.py::test_cut",
             "eval/test_eval.py::test_columns"
           ],
-          "seconds": 0.164
+          "seconds": 0.162
         },
         {
           "id": "leak",
@@ -261,7 +261,7 @@
             "eval/test_eval.py::test_cut",
             "eval/test_eval.py::test_columns"
           ],
-          "seconds": 0.158
+          "seconds": 0.164
         },
         {
           "id": "no_lambda",
@@ -270,7 +270,7 @@
             "eval/test_eval.py::test_tail",
             "eval/test_eval.py::test_columns"
           ],
-          "seconds": 0.164
+          "seconds": 0.162
         },
         {
           "id": "sample",
@@ -278,7 +278,7 @@
           "failed": [
             "eval/test_eval.py::test_global"
           ],
-          "seconds": 0.167
+          "seconds": 0.164
         }
       ],
       "version": "1.0"
@@ -308,7 +308,7 @@
           "eval/test_eval.py::test_weights",
           "eval/test_eval.py::test_extreme"
         ],
-        "seconds": 0.175
+        "seconds": 0.178
       },
       "golden_1": {
         "public": 1,
@@ -342,7 +342,7 @@
             "eval/test_eval.py::test_interpolation",
             "eval/test_eval.py::test_support_hits"
           ],
-          "seconds": 0.166
+          "seconds": 0.168
         },
         {
           "id": "decode",
@@ -351,7 +351,7 @@
             "eval/test_eval.py::test_defaults",
             "eval/test_eval.py::test_decode"
           ],
-          "seconds": 0.168
+          "seconds": 0.166
         },
         {
           "id": "mix",
@@ -361,7 +361,7 @@
             "eval/test_eval.py::test_uniform",
             "eval/test_eval.py::test_floor"
           ],
-          "seconds": 0.172
+          "seconds": 0.173
         },
         {
           "id": "floor",
@@ -369,7 +369,7 @@
           "failed": [
             "eval/test_eval.py::test_floor"
           ],
-          "seconds": 0.172
+          "seconds": 0.169
         },
         {
           "id": "weights",
@@ -418,7 +418,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.158
+        "seconds": 0.152
       },
       "golden_2": {
         "public": 1,
@@ -430,7 +430,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.153
+        "seconds": 0.155
       },
       "mutations": [
         {
@@ -441,7 +441,7 @@
             "eval/test_eval.py::test_stride",
             "eval/test_eval.py::test_default"
           ],
-          "seconds": 0.163
+          "seconds": 0.168
         },
         {
           "id": "elapsed",
@@ -449,7 +449,7 @@
           "failed": [
             "eval/test_eval.py::test_stride"
           ],
-          "seconds": 0.163
+          "seconds": 0.171
         },
         {
           "id": "alias",
@@ -457,7 +457,7 @@
           "failed": [
             "eval/test_eval.py::test_snapshot"
           ],
-          "seconds": 0.163
+          "seconds": 0.165
         },
         {
           "id": "uniform",
@@ -465,7 +465,7 @@
           "failed": [
             "eval/test_eval.py::test_default"
           ],
-          "seconds": 0.17
+          "seconds": 0.162
         }
       ],
       "version": "1.0"
@@ -506,7 +506,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.158
+        "seconds": 0.162
       },
       "golden_2": {
         "public": 1,
@@ -518,7 +518,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.158
+        "seconds": 0.152
       },
       "mutations": [
         {
@@ -527,7 +527,7 @@
           "failed": [
             "eval/test_eval.py::test_group_sum"
           ],
-          "seconds": 0.162
+          "seconds": 0.163
         },
         {
           "id": "selection",
@@ -536,7 +536,7 @@
             "eval/test_eval.py::test_selection",
             "eval/test_eval.py::test_unbiased"
           ],
-          "seconds": 0.167
+          "seconds": 0.164
         },
         {
           "id": "unbiased",
@@ -544,7 +544,7 @@
           "failed": [
             "eval/test_eval.py::test_unbiased"
           ],
-          "seconds": 0.161
+          "seconds": 0.164
         },
         {
           "id": "controller",
@@ -552,7 +552,15 @@
           "failed": [
             "eval/test_eval.py::test_controller"
           ],
-          "seconds": 0.161
+          "seconds": 0.163
+        },
+        {
+          "id": "whole_group",
+          "target": "test_group_sum",
+          "failed": [
+            "eval/test_eval.py::test_group_sum"
+          ],
+          "seconds": 0.162
         }
       ],
       "version": "1.0"
@@ -580,7 +588,7 @@
           "eval/test_eval.py::test_mean",
           "eval/test_eval.py::test_noise"
         ],
-        "seconds": 0.174
+        "seconds": 0.181
       },
       "golden_1": {
         "public": 1,
@@ -592,7 +600,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.153
+        "seconds": 0.158
       },
       "golden_2": {
         "public": 1,
@@ -604,7 +612,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.157
+        "seconds": 0.156
       },
       "mutations": [
         {
@@ -613,7 +621,7 @@
           "failed": [
             "eval/test_eval.py::test_length"
           ],
-          "seconds": 0.164
+          "seconds": 0.163
         },
         {
           "id": "gap",
@@ -627,7 +635,7 @@
             "eval/test_eval.py::test_stable",
             "eval/test_eval.py::test_mean"
           ],
-          "seconds": 0.174
+          "seconds": 0.175
         },
         {
           "id": "flip",
@@ -636,7 +644,7 @@
             "eval/test_eval.py::test_flip",
             "eval/test_eval.py::test_stable"
           ],
-          "seconds": 0.164
+          "seconds": 0.163
         },
         {
           "id": "skip",
@@ -645,7 +653,7 @@
             "eval/test_eval.py::test_skip",
             "eval/test_eval.py::test_empty"
           ],
-          "seconds": 0.167
+          "seconds": 0.166
         }
       ],
       "version": "1.0"
@@ -674,7 +682,7 @@
           "eval/test_eval.py::test_log_density",
           "eval/test_eval.py::test_heterogeneous"
         ],
-        "seconds": 0.172
+        "seconds": 0.179
       },
       "golden_1": {
         "public": 1,
@@ -686,7 +694,7 @@
           "regression": 2
         },
         "failed": [],
-        "seconds": 0.156
+        "seconds": 0.159
       },
       "golden_2": {
         "public": 1,
@@ -709,7 +717,7 @@
             "eval/test_eval.py::test_snapshot",
             "eval/test_eval.py::test_keyword"
           ],
-          "seconds": 0.174
+          "seconds": 0.162
         },
         {
           "id": "temperature",
@@ -719,7 +727,7 @@
             "eval/test_eval.py::test_overflow",
             "eval/test_eval.py::test_defaults"
           ],
-          "seconds": 0.17
+          "seconds": 0.166
         },
         {
           "id": "bellman",
@@ -728,7 +736,7 @@
             "eval/test_eval.py::test_bellman",
             "eval/test_eval.py::test_defaults"
           ],
-          "seconds": 0.166
+          "seconds": 0.168
         },
         {
           "id": "actor",
@@ -738,7 +746,7 @@
             "eval/test_eval.py::test_defaults",
             "eval/test_eval.py::test_heterogeneous"
           ],
-          "seconds": 0.17
+          "seconds": 0.163
         },
         {
           "id": "polyak",
@@ -746,7 +754,7 @@
           "failed": [
             "eval/test_eval.py::test_polyak"
           ],
-          "seconds": 0.166
+          "seconds": 0.163
         }
       ],
       "version": "1.0"
@@ -774,7 +782,7 @@
           "eval/test_eval.py::test_window",
           "eval/test_eval.py::test_bounds"
         ],
-        "seconds": 0.173
+        "seconds": 0.174
       },
       "golden_1": {
         "public": 1,
@@ -798,7 +806,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.16
+        "seconds": 0.154
       },
       "mutations": [
         {
@@ -807,7 +815,7 @@
           "failed": [
             "eval/test_eval.py::test_stride"
           ],
-          "seconds": 0.161
+          "seconds": 0.167
         },
         {
           "id": "terminal",
@@ -815,7 +823,7 @@
           "failed": [
             "eval/test_eval.py::test_terminal"
           ],
-          "seconds": 0.161
+          "seconds": 0.159
         },
         {
           "id": "clip",
@@ -823,7 +831,7 @@
           "failed": [
             "eval/test_eval.py::test_clip"
           ],
-          "seconds": 0.159
+          "seconds": 0.165
         },
         {
           "id": "variance",
@@ -831,7 +839,7 @@
           "failed": [
             "eval/test_eval.py::test_variance"
           ],
-          "seconds": 0.164
+          "seconds": 0.162
         }
       ],
       "version": "1.0"
@@ -859,7 +867,7 @@
           "eval/test_eval.py::test_copy",
           "eval/test_eval.py::test_invalid"
         ],
-        "seconds": 0.172
+        "seconds": 0.176
       },
       "golden_1": {
         "public": 1,
@@ -871,7 +879,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.159
+        "seconds": 0.16
       },
       "golden_2": {
         "public": 1,
@@ -883,7 +891,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.157
+        "seconds": 0.161
       },
       "mutations": [
         {
@@ -892,7 +900,7 @@
           "failed": [
             "eval/test_eval.py::test_percentiles"
           ],
-          "seconds": 0.171
+          "seconds": 0.167
         },
         {
           "id": "offset",
@@ -903,7 +911,7 @@
             "eval/test_eval.py::test_gripper",
             "eval/test_eval.py::test_copy"
           ],
-          "seconds": 0.182
+          "seconds": 0.17
         },
         {
           "id": "threshold",
@@ -911,7 +919,7 @@
           "failed": [
             "eval/test_eval.py::test_gripper"
           ],
-          "seconds": 0.177
+          "seconds": 0.167
         },
         {
           "id": "edge",
@@ -920,7 +928,7 @@
             "eval/test_eval.py::test_centers",
             "eval/test_eval.py::test_binary"
           ],
-          "seconds": 0.173
+          "seconds": 0.168
         }
       ],
       "version": "1.0"
@@ -949,7 +957,7 @@
           "eval/test_eval.py::test_invalid_mask",
           "eval/test_eval.py::test_finite"
         ],
-        "seconds": 0.179
+        "seconds": 0.182
       },
       "golden_1": {
         "public": 1,
@@ -961,7 +969,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.159
+        "seconds": 0.162
       },
       "golden_2": {
         "public": 1,
@@ -973,22 +981,16 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.156
+        "seconds": 0.158
       },
       "mutations": [
         {
           "id": "center",
           "target": "test_center",
           "failed": [
-            "eval/test_eval.py::test_center",
-            "eval/test_eval.py::test_higher",
-            "eval/test_eval.py::test_lower",
-            "eval/test_eval.py::test_unfavorable",
-            "eval/test_eval.py::test_global_mean",
-            "eval/test_eval.py::test_empty_row",
-            "eval/test_eval.py::test_empty"
+            "eval/test_eval.py::test_center"
           ],
-          "seconds": 0.177
+          "seconds": 0.174
         },
         {
           "id": "higher",
@@ -996,7 +998,7 @@
           "failed": [
             "eval/test_eval.py::test_higher"
           ],
-          "seconds": 0.167
+          "seconds": 0.169
         },
         {
           "id": "global_mean",
@@ -1005,7 +1007,7 @@
             "eval/test_eval.py::test_global_mean",
             "eval/test_eval.py::test_empty_row"
           ],
-          "seconds": 0.166
+          "seconds": 0.169
         },
         {
           "id": "kone",
@@ -1013,7 +1015,7 @@
           "failed": [
             "eval/test_eval.py::test_kone"
           ],
-          "seconds": 0.164
+          "seconds": 0.167
         }
       ],
       "version": "1.0"
@@ -1054,7 +1056,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.157
+        "seconds": 0.159
       },
       "golden_2": {
         "public": 1,
@@ -1066,7 +1068,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.156
+        "seconds": 0.16
       },
       "mutations": [
         {
@@ -1080,7 +1082,7 @@
             "eval/test_eval.py::test_copies",
             "eval/test_eval.py::test_no_recent"
           ],
-          "seconds": 0.18
+          "seconds": 0.175
         },
         {
           "id": "oldest",
@@ -1090,7 +1092,7 @@
             "eval/test_eval.py::test_order",
             "eval/test_eval.py::test_copies"
           ],
-          "seconds": 0.171
+          "seconds": 0.172
         },
         {
           "id": "recent",
@@ -1107,7 +1109,7 @@
             "eval/test_eval.py::test_decay",
             "eval/test_eval.py::test_aligned"
           ],
-          "seconds": 0.171
+          "seconds": 0.17
         }
       ],
       "version": "1.0"
@@ -1138,7 +1140,7 @@
           "eval/test_eval.py::test_empty",
           "eval/test_eval.py::test_total"
         ],
-        "seconds": 0.18
+        "seconds": 0.178
       },
       "golden_1": {
         "public": 1,
@@ -1150,7 +1152,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.161
+        "seconds": 0.156
       },
       "golden_2": {
         "public": 1,
@@ -1162,7 +1164,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.16
+        "seconds": 0.157
       },
       "mutations": [
         {
@@ -1173,7 +1175,7 @@
             "eval/test_eval.py::test_custom",
             "eval/test_eval.py::test_total"
           ],
-          "seconds": 0.169
+          "seconds": 0.171
         },
         {
           "id": "positive",
@@ -1186,7 +1188,7 @@
             "eval/test_eval.py::test_nan_slots",
             "eval/test_eval.py::test_total"
           ],
-          "seconds": 0.172
+          "seconds": 0.168
         },
         {
           "id": "huber",
@@ -1198,7 +1200,7 @@
             "eval/test_eval.py::test_nan_slots",
             "eval/test_eval.py::test_total"
           ],
-          "seconds": 0.173
+          "seconds": 0.169
         },
         {
           "id": "padding",
@@ -1207,7 +1209,7 @@
             "eval/test_eval.py::test_padding",
             "eval/test_eval.py::test_nan_slots"
           ],
-          "seconds": 0.168
+          "seconds": 0.165
         },
         {
           "id": "total",
@@ -1217,7 +1219,7 @@
             "eval/test_eval.py::test_nan_slots",
             "eval/test_eval.py::test_total"
           ],
-          "seconds": 0.168
+          "seconds": 0.171
         },
         {
           "id": "diagnostics",
@@ -1225,7 +1227,7 @@
           "failed": [
             "eval/test_eval.py::test_diagnostics"
           ],
-          "seconds": 0.166
+          "seconds": 0.168
         }
       ],
       "version": "1.0"
@@ -1253,7 +1255,7 @@
           "eval/test_eval.py::test_limits",
           "eval/test_eval.py::test_direction"
         ],
-        "seconds": 0.172
+        "seconds": 0.174
       },
       "golden_1": {
         "public": 1,
@@ -1300,7 +1302,7 @@
             "eval/test_eval.py::test_trailing",
             "eval/test_eval.py::test_single"
           ],
-          "seconds": 0.166
+          "seconds": 0.162
         },
         {
           "id": "parameter",
@@ -1310,7 +1312,7 @@
             "eval/test_eval.py::test_velocity",
             "eval/test_eval.py::test_direction"
           ],
-          "seconds": 0.165
+          "seconds": 0.163
         },
         {
           "id": "bounds",
@@ -1319,7 +1321,7 @@
             "eval/test_eval.py::test_limits",
             "eval/test_eval.py::test_direction"
           ],
-          "seconds": 0.169
+          "seconds": 0.167
         }
       ],
       "version": "1.0"
@@ -1347,7 +1349,7 @@
           "eval/test_eval.py::test_snap",
           "eval/test_eval.py::test_late"
         ],
-        "seconds": 0.176
+        "seconds": 0.181
       },
       "golden_1": {
         "public": 1,
@@ -1359,7 +1361,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.157
+        "seconds": 0.152
       },
       "golden_2": {
         "public": 1,
@@ -1371,7 +1373,7 @@
           "regression": 1
         },
         "failed": [],
-        "seconds": 0.16
+        "seconds": 0.153
       },
       "mutations": [
         {
@@ -1381,7 +1383,7 @@
             "eval/test_eval.py::test_path",
             "eval/test_eval.py::test_endpoints"
           ],
-          "seconds": 0.165
+          "seconds": 0.164
         },
         {
           "id": "uniform",
@@ -1400,7 +1402,7 @@
             "eval/test_eval.py::test_midpoint",
             "eval/test_eval.py::test_calls"
           ],
-          "seconds": 0.164
+          "seconds": 0.165
         },
         {
           "id": "threshold",
@@ -1408,7 +1410,7 @@
           "failed": [
             "eval/test_eval.py::test_snap"
           ],
-          "seconds": 0.166
+          "seconds": 0.159
         }
       ],
       "version": "1.0"
@@ -1418,11 +1420,11 @@
       "ok": true,
       "starter": {
         "public": 1,
-        "hidden": 15,
+        "hidden": 16,
         "labels": {
           "retrieval": 2,
           "core_logic": 5,
-          "plan_contract": 4,
+          "plan_contract": 5,
           "regression": 4
         },
         "failed": [
@@ -1431,6 +1433,7 @@
           "eval/test_eval.py::test_causal",
           "eval/test_eval.py::test_positional",
           "eval/test_eval.py::test_latent",
+          "eval/test_eval.py::test_decode_context",
           "eval/test_eval.py::test_layers",
           "eval/test_eval.py::test_copy",
           "eval/test_eval.py::test_clear",
@@ -1438,31 +1441,31 @@
           "eval/test_eval.py::test_stress_beams",
           "eval/test_eval.py::test_stress_decode"
         ],
-        "seconds": 0.185
+        "seconds": 0.192
       },
       "golden_1": {
         "public": 1,
-        "hidden": 15,
+        "hidden": 16,
         "labels": {
           "retrieval": 2,
           "core_logic": 5,
-          "plan_contract": 4,
+          "plan_contract": 5,
           "regression": 4
         },
         "failed": [],
-        "seconds": 0.173
+        "seconds": 0.189
       },
       "golden_2": {
         "public": 1,
-        "hidden": 15,
+        "hidden": 16,
         "labels": {
           "retrieval": 2,
           "core_logic": 5,
-          "plan_contract": 4,
+          "plan_contract": 5,
           "regression": 4
         },
         "failed": [],
-        "seconds": 0.179
+        "seconds": 0.185
       },
       "mutations": [
         {
@@ -1471,35 +1474,37 @@
           "failed": [
             "eval/test_eval.py::test_scale",
             "eval/test_eval.py::test_absorbed",
+            "eval/test_eval.py::test_decode_context",
             "eval/test_eval.py::test_clear",
             "eval/test_eval.py::test_stress_chunk",
             "eval/test_eval.py::test_stress_beams",
             "eval/test_eval.py::test_stress_decode"
           ],
-          "seconds": 0.2
+          "seconds": 0.219
         },
         {
           "id": "absorbed",
           "target": "test_absorbed",
           "failed": [
             "eval/test_eval.py::test_absorbed",
+            "eval/test_eval.py::test_latent",
+            "eval/test_eval.py::test_decode_context",
             "eval/test_eval.py::test_stress_chunk",
             "eval/test_eval.py::test_stress_beams",
             "eval/test_eval.py::test_stress_decode"
           ],
-          "seconds": 0.194
+          "seconds": 0.207
         },
         {
           "id": "causal",
           "target": "test_causal",
           "failed": [
             "eval/test_eval.py::test_scale",
-            "eval/test_eval.py::test_absorbed",
             "eval/test_eval.py::test_causal",
-            "eval/test_eval.py::test_clear",
-            "eval/test_eval.py::test_stress_chunk"
+            "eval/test_eval.py::test_latent",
+            "eval/test_eval.py::test_clear"
           ],
-          "seconds": 0.195
+          "seconds": 0.201
         },
         {
           "id": "positional",
@@ -1508,22 +1513,33 @@
             "eval/test_eval.py::test_scale",
             "eval/test_eval.py::test_absorbed",
             "eval/test_eval.py::test_positional",
+            "eval/test_eval.py::test_latent",
+            "eval/test_eval.py::test_decode_context",
             "eval/test_eval.py::test_clear",
             "eval/test_eval.py::test_stress_chunk",
             "eval/test_eval.py::test_stress_beams",
             "eval/test_eval.py::test_stress_decode"
           ],
-          "seconds": 0.201
+          "seconds": 0.227
         },
         {
           "id": "stress_chunk",
           "target": "test_stress_chunk",
           "failed": [
+            "eval/test_eval.py::test_decode_context",
             "eval/test_eval.py::test_stress_chunk",
             "eval/test_eval.py::test_stress_beams",
             "eval/test_eval.py::test_stress_decode"
           ],
-          "seconds": 0.188
+          "seconds": 0.204
+        },
+        {
+          "id": "explicit_decode",
+          "target": "test_decode_context",
+          "failed": [
+            "eval/test_eval.py::test_decode_context"
+          ],
+          "seconds": 0.187
         }
       ],
       "version": "1.0"
@@ -1553,7 +1569,7 @@
           "eval/test_eval.py::test_stress_shift",
           "eval/test_eval.py::test_stress_reorder"
         ],
-        "seconds": 0.191
+        "seconds": 0.196
       },
       "golden_1": {
         "public": 1,
@@ -1591,7 +1607,7 @@
             "eval/test_eval.py::test_stress_shift",
             "eval/test_eval.py::test_stress_reorder"
           ],
-          "seconds": 0.192
+          "seconds": 0.196
         },
         {
           "id": "gain",
@@ -1600,7 +1616,7 @@
             "eval/test_eval.py::test_gain",
             "eval/test_eval.py::test_stress_scale"
           ],
-          "seconds": 0.181
+          "seconds": 0.19
         },
         {
           "id": "query",
@@ -1620,7 +1636,7 @@
             "eval/test_eval.py::test_gain",
             "eval/test_eval.py::test_stress_scale"
           ],
-          "seconds": 0.182
+          "seconds": 0.185
         },
         {
           "id": "stress_shift",
@@ -1630,7 +1646,7 @@
             "eval/test_eval.py::test_stress_scale",
             "eval/test_eval.py::test_stress_shift"
           ],
-          "seconds": 0.183
+          "seconds": 0.187
         }
       ],
       "version": "1.0"
@@ -1673,7 +1689,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.171
+        "seconds": 0.168
       },
       "golden_2": {
         "public": 1,
@@ -1685,7 +1701,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.17
+        "seconds": 0.18
       },
       "mutations": [
         {
@@ -1696,7 +1712,7 @@
             "eval/test_eval.py::test_temperature",
             "eval/test_eval.py::test_stress_candidates"
           ],
-          "seconds": 0.18
+          "seconds": 0.176
         },
         {
           "id": "temperature",
@@ -1706,7 +1722,7 @@
             "eval/test_eval.py::test_stress_dual",
             "eval/test_eval.py::test_stress_candidates"
           ],
-          "seconds": 0.18
+          "seconds": 0.178
         },
         {
           "id": "dual",
@@ -1716,7 +1732,7 @@
             "eval/test_eval.py::test_bounds",
             "eval/test_eval.py::test_stress_dual"
           ],
-          "seconds": 0.182
+          "seconds": 0.177
         },
         {
           "id": "bounds",
@@ -1725,7 +1741,7 @@
             "eval/test_eval.py::test_bounds",
             "eval/test_eval.py::test_stress_dual"
           ],
-          "seconds": 0.18
+          "seconds": 0.176
         },
         {
           "id": "duplicates",
@@ -1735,7 +1751,7 @@
             "eval/test_eval.py::test_bellman",
             "eval/test_eval.py::test_stress_fit"
           ],
-          "seconds": 0.173
+          "seconds": 0.18
         },
         {
           "id": "stress_batch",
@@ -1743,7 +1759,7 @@
           "failed": [
             "eval/test_eval.py::test_stress_batch"
           ],
-          "seconds": 0.175
+          "seconds": 0.176
         },
         {
           "id": "stress_dual",
@@ -1751,7 +1767,7 @@
           "failed": [
             "eval/test_eval.py::test_stress_dual"
           ],
-          "seconds": 0.173
+          "seconds": 0.172
         }
       ],
       "version": "1.0"
@@ -1784,7 +1800,7 @@
           "eval/test_eval.py::test_stress_terminal",
           "eval/test_eval.py::test_stress_sampled_loss"
         ],
-        "seconds": 0.198
+        "seconds": 0.199
       },
       "golden_1": {
         "public": 1,
@@ -1796,7 +1812,7 @@
           "regression": 2
         },
         "failed": [],
-        "seconds": 0.169
+        "seconds": 0.172
       },
       "golden_2": {
         "public": 1,
@@ -1808,7 +1824,7 @@
           "regression": 2
         },
         "failed": [],
-        "seconds": 0.17
+        "seconds": 0.167
       },
       "mutations": [
         {
@@ -1820,7 +1836,7 @@
             "eval/test_eval.py::test_weighted",
             "eval/test_eval.py::test_stress_sampled_loss"
           ],
-          "seconds": 0.181
+          "seconds": 0.184
         },
         {
           "id": "pending",
@@ -1834,7 +1850,7 @@
             "eval/test_eval.py::test_stress_terminal",
             "eval/test_eval.py::test_stress_sampled_loss"
           ],
-          "seconds": 0.187
+          "seconds": 0.192
         },
         {
           "id": "sampling",
@@ -1842,7 +1858,7 @@
           "failed": [
             "eval/test_eval.py::test_sampling"
           ],
-          "seconds": 0.176
+          "seconds": 0.172
         },
         {
           "id": "global",
@@ -1850,7 +1866,7 @@
           "failed": [
             "eval/test_eval.py::test_global"
           ],
-          "seconds": 0.179
+          "seconds": 0.176
         },
         {
           "id": "target",
@@ -1860,7 +1876,7 @@
             "eval/test_eval.py::test_weighted",
             "eval/test_eval.py::test_stress_sampled_loss"
           ],
-          "seconds": 0.181
+          "seconds": 0.177
         },
         {
           "id": "weighted",
@@ -1869,7 +1885,7 @@
             "eval/test_eval.py::test_weighted",
             "eval/test_eval.py::test_stress_sampled_loss"
           ],
-          "seconds": 0.18
+          "seconds": 0.185
         },
         {
           "id": "entropy",
@@ -1877,7 +1893,7 @@
           "failed": [
             "eval/test_eval.py::test_entropy"
           ],
-          "seconds": 0.173
+          "seconds": 0.171
         }
       ],
       "version": "1.0"
@@ -1907,7 +1923,7 @@
           "eval/test_eval.py::test_stress_axes",
           "eval/test_eval.py::test_stress_reversals"
         ],
-        "seconds": 0.189
+        "seconds": 0.187
       },
       "golden_1": {
         "public": 1,
@@ -1931,7 +1947,7 @@
           "regression": 2
         },
         "failed": [],
-        "seconds": 0.17
+        "seconds": 0.164
       },
       "mutations": [
         {
@@ -1941,7 +1957,7 @@
             "eval/test_eval.py::test_oldest",
             "eval/test_eval.py::test_stride"
           ],
-          "seconds": 0.176
+          "seconds": 0.179
         },
         {
           "id": "alias",
@@ -1949,7 +1965,7 @@
           "failed": [
             "eval/test_eval.py::test_snapshot"
           ],
-          "seconds": 0.177
+          "seconds": 0.175
         },
         {
           "id": "speed",
@@ -1959,7 +1975,7 @@
             "eval/test_eval.py::test_stress_axes",
             "eval/test_eval.py::test_stress_reversals"
           ],
-          "seconds": 0.18
+          "seconds": 0.181
         },
         {
           "id": "accel",
@@ -1969,7 +1985,7 @@
             "eval/test_eval.py::test_stress_axes",
             "eval/test_eval.py::test_stress_reversals"
           ],
-          "seconds": 0.189
+          "seconds": 0.188
         },
         {
           "id": "brake",
@@ -1978,7 +1994,7 @@
             "eval/test_eval.py::test_braking",
             "eval/test_eval.py::test_stress_reversals"
           ],
-          "seconds": 0.174
+          "seconds": 0.183
         }
       ],
       "version": "1.0"
@@ -1988,10 +2004,10 @@
       "ok": true,
       "starter": {
         "public": 1,
-        "hidden": 20,
+        "hidden": 21,
         "labels": {
           "retrieval": 2,
-          "core_logic": 11,
+          "core_logic": 12,
           "plan_contract": 5,
           "regression": 2
         },
@@ -2004,6 +2020,7 @@
           "eval/test_eval.py::test_budget",
           "eval/test_eval.py::test_gamma",
           "eval/test_eval.py::test_ratio",
+          "eval/test_eval.py::test_reused_buffer",
           "eval/test_eval.py::test_reject",
           "eval/test_eval.py::test_truncate",
           "eval/test_eval.py::test_stress_calls",
@@ -2015,31 +2032,31 @@
           "eval/test_eval.py::test_stress_bigram",
           "eval/test_eval.py::test_stress_trigram"
         ],
-        "seconds": 0.213
+        "seconds": 0.215
       },
       "golden_1": {
         "public": 1,
-        "hidden": 20,
+        "hidden": 21,
         "labels": {
           "retrieval": 2,
-          "core_logic": 11,
-          "plan_contract": 5,
-          "regression": 2
-        },
-        "failed": [],
-        "seconds": 0.365
-      },
-      "golden_2": {
-        "public": 1,
-        "hidden": 20,
-        "labels": {
-          "retrieval": 2,
-          "core_logic": 11,
+          "core_logic": 12,
           "plan_contract": 5,
           "regression": 2
         },
         "failed": [],
         "seconds": 0.364
+      },
+      "golden_2": {
+        "public": 1,
+        "hidden": 21,
+        "labels": {
+          "retrieval": 2,
+          "core_logic": 12,
+          "plan_contract": 5,
+          "regression": 2
+        },
+        "failed": [],
+        "seconds": 0.368
       },
       "mutations": [
         {
@@ -2052,7 +2069,7 @@
             "eval/test_eval.py::test_stress_bigram",
             "eval/test_eval.py::test_stress_trigram"
           ],
-          "seconds": 0.388
+          "seconds": 0.393
         },
         {
           "id": "bonus",
@@ -2071,18 +2088,19 @@
             "eval/test_eval.py::test_stress_bigram",
             "eval/test_eval.py::test_stress_trigram"
           ],
-          "seconds": 0.412
+          "seconds": 0.404
         },
         {
           "id": "stress_rollback",
           "target": "test_stress_rollback",
           "failed": [
+            "eval/test_eval.py::test_reused_buffer",
             "eval/test_eval.py::test_stress_calls",
             "eval/test_eval.py::test_stress_rollback",
             "eval/test_eval.py::test_stress_eos",
             "eval/test_eval.py::test_stress_rounds"
           ],
-          "seconds": 0.393
+          "seconds": 0.386
         },
         {
           "id": "telemetry",
@@ -2090,12 +2108,13 @@
           "failed": [
             "eval/test_eval.py::test_telemetry"
           ],
-          "seconds": 0.368
+          "seconds": 0.378
         },
         {
           "id": "truncate",
           "target": "test_truncate",
           "failed": [
+            "eval/test_eval.py::test_reused_buffer",
             "eval/test_eval.py::test_truncate",
             "eval/test_eval.py::test_stress_calls",
             "eval/test_eval.py::test_stress_rollback",
@@ -2146,7 +2165,7 @@
           "regression": 2
         },
         "failed": [],
-        "seconds": 0.173
+        "seconds": 0.177
       },
       "golden_2": {
         "public": 1,
@@ -2158,7 +2177,7 @@
           "regression": 2
         },
         "failed": [],
-        "seconds": 0.185
+        "seconds": 0.183
       },
       "mutations": [
         {
@@ -2167,7 +2186,7 @@
           "failed": [
             "eval/test_eval.py::test_hemisphere"
           ],
-          "seconds": 0.187
+          "seconds": 0.184
         },
         {
           "id": "jacobian",
@@ -2175,7 +2194,7 @@
           "failed": [
             "eval/test_eval.py::test_twist"
           ],
-          "seconds": 0.193
+          "seconds": 0.189
         },
         {
           "id": "cylinder",
@@ -2184,7 +2203,7 @@
             "eval/test_eval.py::test_projection",
             "eval/test_eval.py::test_stress_route"
           ],
-          "seconds": 0.185
+          "seconds": 0.187
         },
         {
           "id": "linear",
@@ -2194,7 +2213,7 @@
             "eval/test_eval.py::test_budget",
             "eval/test_eval.py::test_stress_route"
           ],
-          "seconds": 0.191
+          "seconds": 0.184
         },
         {
           "id": "angular",
@@ -2205,7 +2224,7 @@
             "eval/test_eval.py::test_stress_route",
             "eval/test_eval.py::test_stress_rotations"
           ],
-          "seconds": 0.184
+          "seconds": 0.187
         }
       ],
       "version": "1.0"
@@ -2237,7 +2256,7 @@
           "eval/test_eval.py::test_stress_replay",
           "eval/test_eval.py::test_stress_snapshot"
         ],
-        "seconds": 0.187
+        "seconds": 0.197
       },
       "golden_1": {
         "public": 1,
@@ -2249,7 +2268,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.207
+        "seconds": 0.208
       },
       "golden_2": {
         "public": 1,
@@ -2261,7 +2280,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.211
+        "seconds": 0.214
       },
       "mutations": [
         {
@@ -2271,7 +2290,7 @@
             "eval/test_eval.py::test_timeout",
             "eval/test_eval.py::test_stress_snapshot"
           ],
-          "seconds": 0.218
+          "seconds": 0.23
         },
         {
           "id": "surrogate",
@@ -2279,7 +2298,7 @@
           "failed": [
             "eval/test_eval.py::test_surrogate"
           ],
-          "seconds": 0.219
+          "seconds": 0.213
         },
         {
           "id": "joint",
@@ -2288,7 +2307,7 @@
             "eval/test_eval.py::test_joint",
             "eval/test_eval.py::test_stress_snapshot"
           ],
-          "seconds": 0.217
+          "seconds": 0.223
         },
         {
           "id": "stop",
@@ -2296,7 +2315,7 @@
           "failed": [
             "eval/test_eval.py::test_stop"
           ],
-          "seconds": 0.223
+          "seconds": 0.217
         },
         {
           "id": "stress_tail_batch",
@@ -2305,7 +2324,7 @@
             "eval/test_eval.py::test_stress_tail_batch",
             "eval/test_eval.py::test_stress_snapshot"
           ],
-          "seconds": 0.224
+          "seconds": 0.222
         },
         {
           "id": "stress_snapshot",
@@ -2313,7 +2332,7 @@
           "failed": [
             "eval/test_eval.py::test_stress_snapshot"
           ],
-          "seconds": 0.217
+          "seconds": 0.215
         }
       ],
       "version": "1.0"
@@ -2348,7 +2367,7 @@
           "eval/test_eval.py::test_stress_scale",
           "eval/test_eval.py::test_stress_transition"
         ],
-        "seconds": 0.203
+        "seconds": 0.196
       },
       "golden_1": {
         "public": 1,
@@ -2360,7 +2379,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.202
+        "seconds": 0.209
       },
       "golden_2": {
         "public": 1,
@@ -2372,7 +2391,7 @@
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.206
+        "seconds": 0.205
       },
       "mutations": [
         {
@@ -2386,7 +2405,7 @@
             "eval/test_eval.py::test_stress_scale",
             "eval/test_eval.py::test_stress_transition"
           ],
-          "seconds": 0.218
+          "seconds": 0.221
         },
         {
           "id": "cut",
@@ -2399,7 +2418,7 @@
             "eval/test_eval.py::test_stress_scale",
             "eval/test_eval.py::test_stress_transition"
           ],
-          "seconds": 0.226
+          "seconds": 0.228
         },
         {
           "id": "ema",
@@ -2416,7 +2435,7 @@
           "failed": [
             "eval/test_eval.py::test_balanced"
           ],
-          "seconds": 0.212
+          "seconds": 0.21
         },
         {
           "id": "prior",
@@ -2425,7 +2444,7 @@
             "eval/test_eval.py::test_prior",
             "eval/test_eval.py::test_stress_scale"
           ],
-          "seconds": 0.209
+          "seconds": 0.208
         },
         {
           "id": "stress_scale",
@@ -2433,7 +2452,7 @@
           "failed": [
             "eval/test_eval.py::test_stress_scale"
           ],
-          "seconds": 0.21
+          "seconds": 0.214
         },
         {
           "id": "stress_imagine",
@@ -2444,7 +2463,7 @@
             "eval/test_eval.py::test_stress_scale",
             "eval/test_eval.py::test_stress_transition"
           ],
-          "seconds": 0.22
+          "seconds": 0.211
         }
       ],
       "version": "1.0"
@@ -2454,11 +2473,11 @@
       "ok": true,
       "starter": {
         "public": 1,
-        "hidden": 15,
+        "hidden": 16,
         "labels": {
           "retrieval": 4,
           "plan_contract": 3,
-          "core_logic": 5,
+          "core_logic": 6,
           "regression": 3
         },
         "failed": [
@@ -2472,34 +2491,35 @@
           "eval/test_eval.py::test_blend",
           "eval/test_eval.py::test_partial",
           "eval/test_eval.py::test_reset",
+          "eval/test_eval.py::test_route_commitment",
           "eval/test_eval.py::test_stress_goals",
           "eval/test_eval.py::test_stress_modes"
         ],
-        "seconds": 0.193
+        "seconds": 0.199
       },
       "golden_1": {
         "public": 1,
-        "hidden": 15,
+        "hidden": 16,
         "labels": {
           "retrieval": 4,
           "plan_contract": 3,
-          "core_logic": 5,
+          "core_logic": 6,
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.191
+        "seconds": 0.197
       },
       "golden_2": {
         "public": 1,
-        "hidden": 15,
+        "hidden": 16,
         "labels": {
           "retrieval": 4,
           "plan_contract": 3,
-          "core_logic": 5,
+          "core_logic": 6,
           "regression": 3
         },
         "failed": [],
-        "seconds": 0.188
+        "seconds": 0.199
       },
       "mutations": [
         {
@@ -2511,27 +2531,27 @@
             "eval/test_eval.py::test_stable",
             "eval/test_eval.py::test_loop"
           ],
-          "seconds": 0.197
+          "seconds": 0.206
         },
         {
           "id": "uniform",
           "target": "test_responsibility",
           "failed": [
             "eval/test_eval.py::test_responsibility",
-            "eval/test_eval.py::test_stress_goals",
             "eval/test_eval.py::test_stress_modes"
           ],
-          "seconds": 0.199
+          "seconds": 0.201
         },
         {
           "id": "terminal",
           "target": "test_loop",
           "failed": [
             "eval/test_eval.py::test_loop",
+            "eval/test_eval.py::test_route_commitment",
             "eval/test_eval.py::test_stress_goals",
             "eval/test_eval.py::test_stress_modes"
           ],
-          "seconds": 0.177
+          "seconds": 0.202
         },
         {
           "id": "slice",
@@ -2541,7 +2561,7 @@
             "eval/test_eval.py::test_blend",
             "eval/test_eval.py::test_partial"
           ],
-          "seconds": 0.19
+          "seconds": 0.194
         },
         {
           "id": "blend",
@@ -2550,7 +2570,7 @@
             "eval/test_eval.py::test_blend",
             "eval/test_eval.py::test_partial"
           ],
-          "seconds": 0.187
+          "seconds": 0.188
         },
         {
           "id": "history",
@@ -2558,7 +2578,15 @@
           "failed": [
             "eval/test_eval.py::test_prior"
           ],
-          "seconds": 0.182
+          "seconds": 0.187
+        },
+        {
+          "id": "switch_side",
+          "target": "test_route_commitment",
+          "failed": [
+            "eval/test_eval.py::test_route_commitment"
+          ],
+          "seconds": 0.193
         }
       ],
       "version": "1.0"

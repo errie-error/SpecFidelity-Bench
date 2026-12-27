@@ -30,5 +30,13 @@
     "new": "- gamma * np.sign",
     "reason": "负载反馈反向",
     "test": "test_controller"
+  },
+  {
+    "id": "whole_group",
+    "file": "src/routing.py",
+    "old": "groups[..., -2:].sum(-1)",
+    "new": "groups.sum(-1)",
+    "test": "test_group_sum",
+    "reason": "误用全组总分"
   }
 ]

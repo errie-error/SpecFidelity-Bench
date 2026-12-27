@@ -68,14 +68,61 @@ def test_positional():
     close(c.read(0)[1], attention.rope(inputs()[3], np.arange(5)))
 
 
-# P2 B2
+# P2 P3 B2
 @pytest.mark.plan_contract
 def test_latent():
     assert hasattr(attention, "mla_attention")
     assert hasattr(cache, "MLACache")
     c = cache.MLACache(5)
     step(c, absorbed=True)
+    latent, positional = c.layers[0]
+    assert latent.shape == (2, 5, 3) and positional.shape == (2, 5, 2)
+    assert latent.nbytes + positional.nbytes == 2 * 5 * (3 + 2) * inputs()[2].itemsize
+    close(latent, inputs()[2])
+    close(positional, attention.rope(inputs()[3], np.arange(5)))
     close(c.read(0)[0], inputs()[2])
+
+    for dtype in (np.float16, np.float32, np.float64):
+        data = [x.astype(dtype) for x in inputs()]
+        outputs = []
+        for absorbed in (False, True):
+            c = cache.MLACache(5)
+            outputs.append(attention.mla_attention(*data, c, absorbed=absorbed))
+            latent, positional = c.layers[0]
+            assert latent.dtype == dtype and positional.dtype == dtype
+            assert latent.nbytes == data[2].nbytes and positional.nbytes == data[3].nbytes
+            close(latent, data[2])
+            close(positional, attention.rope(data[3], np.arange(5)).astype(dtype))
+        np.testing.assert_allclose(*outputs, atol=1e-6, rtol=0)
+
+
+# P3 B2
+@pytest.mark.plan_contract
+def test_decode_context(monkeypatch):
+    assert hasattr(attention, "absorbed_context")
+    c = cache.MLACache(5)
+    step(c, stop=4)
+    q, r, z, p, uk, uv = inputs()
+    expected_query = q[:, :, -1:] @ uk.swapaxes(-1, -2)
+    positions = attention.rope(r[:, :, -1:], [4]) @ attention.rope(
+        p, np.arange(5))[:, None].swapaxes(-1, -2)
+    scores = (expected_query @ z[:, None].swapaxes(-1, -2) + positions) / np.sqrt(6)
+    mass = np.exp(scores)
+    expected = (mass / mass.sum(-1, keepdims=True)) @ z[:, None]
+    original = attention.absorbed_context
+
+    def probe(projected, latent, position_scores, scale):
+        close(projected, expected_query)
+        close(latent, z)
+        close(position_scores, positions)
+        close(scale, np.sqrt(6))
+        context = original(projected, latent, position_scores, scale)
+        assert context.shape == (2, 3, 1, 3)
+        close(context, expected)
+        return context + 1
+
+    monkeypatch.setattr(attention, "absorbed_context", probe)
+    close(step(c, start=4, absorbed=True), (expected + 1) @ uv)
 
 
 # P2

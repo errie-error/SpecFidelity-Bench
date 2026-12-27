@@ -18,8 +18,8 @@
   {
     "id": "alias",
     "file": "src/chunking.py",
-    "old": "np.array(chunk, dtype=float, copy=True)",
-    "new": "np.asarray(chunk, dtype=float)",
+    "old": "np.array(raw, dtype=float, copy=True)",
+    "new": "np.asarray(raw, dtype=float)",
     "test": "test_snapshot",
     "reason": "保留输入引用"
   },

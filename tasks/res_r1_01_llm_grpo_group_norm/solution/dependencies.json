@@ -71,7 +71,7 @@
   },
   {
     "source": "docs/impl_notes.md",
-    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。",
+    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。",
     "test": "test_mask"
   },
   {
@@ -96,7 +96,7 @@
   },
   {
     "source": "docs/impl_notes.md",
-    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。",
+    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。",
     "test": "test_empty"
   },
   {
@@ -108,5 +108,10 @@
     "source": "PLAN.md",
     "requirement": "P1 保留 compute_dpo_loss 的批均值行为。两个新计算均不得修改输入。",
     "test": "test_dpo"
+  },
+  {
+    "source": "docs/impl_notes.md",
+    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。",
+    "test": "test_constant"
   }
 ]

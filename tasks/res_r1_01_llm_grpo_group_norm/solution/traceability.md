@@ -8,7 +8,7 @@ https://github.com/huggingface/trl
 
 - `test_groups` → docs/paper_body.md B1、docs/appendix_a.md A1、docs/table_hyperparams.md T1
 - `test_epsilon` → docs/table_hyperparams.md T1、docs/appendix_a.md A1
-- `test_constant` → docs/appendix_a.md A1
+- `test_constant` → docs/appendix_a.md A1、docs/impl_notes.md I1（常数组对数概率差 800）
 - `test_shape` → PLAN.md P2
 - `test_clip` → docs/paper_body.md B2、docs/table_hyperparams.md T1
 - `test_unfavorable` → docs/paper_body.md B2

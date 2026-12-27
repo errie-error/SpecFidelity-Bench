@@ -76,7 +76,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
+    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 为形状 (rounds + 1, 2) 的浮点 NumPy 数组或可转换为该数组的序列，每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
     "test": "test_prior"
   },
   {
@@ -91,7 +91,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
+    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 为形状 (rounds + 1, 2) 的浮点 NumPy 数组或可转换为该数组的序列，每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
     "test": "test_fit"
   },
   {
@@ -126,7 +126,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
+    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 为形状 (rounds + 1, 2) 的浮点 NumPy 数组或可转换为该数组的序列，每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
     "test": "test_stress_seed"
   },
   {

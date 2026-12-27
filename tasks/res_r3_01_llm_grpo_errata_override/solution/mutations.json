@@ -2,8 +2,8 @@
   {
     "id": "center",
     "file": "src/alignment.py",
-    "old": "groups.mean(1, keepdims=True))",
-    "new": "groups.mean(1, keepdims=True)) / (groups.std(1, keepdims=True) + 1e-8)",
+    "old": "centered = groups - groups.mean(1, keepdims=True)",
+    "new": "centered = (groups - groups.mean(1, keepdims=True)) / (groups.std(1, keepdims=True) + 1e-8)",
     "reason": "恢复标准化",
     "test": "test_center"
   },

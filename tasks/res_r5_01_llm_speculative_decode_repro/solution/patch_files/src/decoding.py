@@ -66,7 +66,7 @@ def speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42)
         prefixes = [tuple(tokens)]
         proposals = []
         for _ in range(min(gamma, end - len(tokens))):
-            q = np.asarray(draft(prefixes[-1]), float)
+            q = np.array(draft(prefixes[-1]), dtype=float, copy=True)
             x = draw(q)
             proposals.append((x, q))
             append(draft_cache, [x])

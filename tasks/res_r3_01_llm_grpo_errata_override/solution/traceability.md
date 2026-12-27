@@ -16,5 +16,5 @@ https://github.com/sail-sg/understand-r1-zero、https://github.com/BytedTsinghua
 - `test_empty` → PLAN.md P2
 - `test_invalid_groups` → PLAN.md P3
 - `test_invalid_mask` → PLAN.md P3
-- `test_finite` → PLAN.md P3
+- `test_finite` → PLAN.md P3、docs/errata.md E2（常数组对数概率差 800）
 - `test_dpo` → PLAN.md P1

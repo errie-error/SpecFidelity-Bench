@@ -41,7 +41,16 @@ class ActionChunkEnsembler:
         if (chunk is not None) != (t % self.q == 0):
             raise ValueError("unexpected query schedule")
         if chunk is not None:
-            data = np.array(chunk, dtype=float, copy=True)
+            raw = np.asarray(chunk)
+            if np.iscomplexobj(raw) or (
+                raw.dtype == object
+                and any(isinstance(v, (complex, np.complexfloating)) for v in raw.flat)
+            ):
+                raise ValueError("invalid action chunk")
+            try:
+                data = np.array(raw, dtype=float, copy=True)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError("invalid action chunk") from exc
             if data.shape != (self.K, self.action_dim) or not np.isfinite(data).all():
                 raise ValueError("invalid action chunk")
             self.history.append((t, data))

@@ -6,7 +6,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
     "test": "test_timeout"
   },
   {
@@ -21,17 +21,17 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
     "test": "test_clear"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
     "test": "test_invalid"
   },
   {
     "source": "docs/per.md",
-    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。",
+    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",
     "test": "test_floor"
   },
   {
@@ -46,12 +46,12 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
     "test": "test_global"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
     "test": "test_stress_ring"
   },
   {
@@ -61,7 +61,7 @@
   },
   {
     "source": "docs/per.md",
-    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。",
+    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",
     "test": "test_stress_ring"
   },
   {
@@ -116,7 +116,7 @@
   },
   {
     "source": "docs/per.md",
-    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。",
+    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",
     "test": "test_stress_sampled_loss"
   },
   {

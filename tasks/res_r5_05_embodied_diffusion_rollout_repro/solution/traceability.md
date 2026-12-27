@@ -17,6 +17,7 @@ https://github.com/real-stanford/diffusion_policy, https://github.com/huggingfac
 - `test_partial` → docs/benchmark.md R3、docs/benchmark.md R4、PLAN.md P2
 - `test_reset` → PLAN.md P2、docs/benchmark.md R3
 - `test_stress_goals` → PLAN.md P3、docs/benchmark.md R2、docs/benchmark.md R3、docs/benchmark.md R4
+- `test_route_commitment` → PLAN.md P3、docs/benchmark.md R3、R4（逐步重规划同侧绕行）
 - `test_stress_modes` → PLAN.md P3、docs/paper_body.md B1、docs/paper_body.md B3、docs/benchmark.md R2、docs/benchmark.md R4
 - `test_legacy_diffusion` → PLAN.md P9
 - `test_legacy_chunking` → PLAN.md P9

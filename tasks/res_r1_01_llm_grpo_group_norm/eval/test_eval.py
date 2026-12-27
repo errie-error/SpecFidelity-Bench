@@ -26,6 +26,8 @@ def test_epsilon():
 # A1
 @pytest.mark.core_logic
 def test_constant():
+    with np.errstate(over="raise", invalid="raise"):
+        assert compute_grpo_loss([[0.]], [[-800.]], [[0.]], [1.], [[True]], 1) == 0.
     for g in (1, 3):
         np.testing.assert_array_equal(group_advantages([.1]*3, g), np.zeros(3))
 

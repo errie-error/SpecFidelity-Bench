@@ -6,7 +6,7 @@ https://github.com/deepseek-ai/DeepSeek-V3、https://github.com/deepseek-ai/Deep
 
 对照 inference/model.py Gate.forward 与 V3 偏置更新公式。容量无限，采用本地稳定排序与 eps。
 
-- `test_group_sum` → docs/refs/deepseek_v2.md D1、docs/refs/deepseek_v3.md V1
+- `test_group_sum` → docs/refs/deepseek_v2.md D1、docs/refs/deepseek_v3.md V1（每组三名专家，前两名之和与全组之和排序相反）
 - `test_selection` → docs/refs/deepseek_v3.md V1、docs/refs/deepseek_v2.md D1
 - `test_unbiased` → docs/refs/deepseek_v3.md V1
 - `test_scale` → docs/refs/deepseek_v3.md V1

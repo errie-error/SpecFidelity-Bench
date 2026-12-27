@@ -18,8 +18,8 @@
   {
     "id": "causal",
     "file": "src/attention.py",
-    "old": "np.where(causal_mask(*scores.shape[-2:]), scores, -np.inf)",
-    "new": "scores",
+    "old": "weights = softmax(np.where(causal_mask(*scores.shape[-2:]), scores, -np.inf))\n    return weights @ (shared @ w_uv)",
+    "new": "weights = softmax(scores)\n    return weights @ (shared @ w_uv)",
     "reason": "未屏蔽未来",
     "test": "test_causal"
   },
@@ -38,5 +38,13 @@
     "new": "positions = 0 +",
     "reason": "分块位置归零",
     "test": "test_stress_chunk"
+  },
+  {
+    "id": "explicit_decode",
+    "file": "src/attention.py",
+    "old": "if absorbed:",
+    "new": "if absorbed and q_nope.shape[-2] > 1:",
+    "test": "test_decode_context",
+    "reason": "单步解码退回完整历史解压"
   }
 ]

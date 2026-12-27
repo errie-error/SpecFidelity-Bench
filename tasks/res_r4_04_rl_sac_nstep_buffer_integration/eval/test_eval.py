@@ -56,8 +56,9 @@ def test_clear():
 # P1
 @pytest.mark.plan_contract
 def test_invalid():
-    with pytest.raises(ValueError):
-        make(n=0)
+    for n in (0, -1, True, 1.5):
+        with pytest.raises(ValueError):
+            make(n=n)
 
 
 # R1
@@ -90,6 +91,8 @@ def test_global():
 @pytest.mark.core_logic
 def test_stress_ring():
     buf = make()
+    priorities = buf.priorities
+    assert priorities.shape == (4,) and priorities.dtype.kind == "f"
     buf.update_priorities([0], [5])
     for i in range(3):
         buf.append(b.Transition(None, 0, 10+i, None, True, False))

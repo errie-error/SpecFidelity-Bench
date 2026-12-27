@@ -19,6 +19,7 @@ def pick(s, b=0, k=2, groups=2, keep=1, **kw):
 def test_group_sum():
     assert hasattr(routing, "route_auxfree_grouped")
     close(pick([.9, .1, .7, .6])[0], [[2, 3]])
+    close(pick([.9, .8, .01, .7, .65, .6])[0], [[0, 1]])
 
 
 # V1 D1

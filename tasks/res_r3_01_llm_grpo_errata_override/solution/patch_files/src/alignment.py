@@ -15,7 +15,9 @@ def group_advantages(rewards, group_size):
             or group_size <= 0 or r.size % group_size):
         raise ValueError("invalid reward groups")
     groups = r.reshape(-1, group_size)
-    return (groups - groups.mean(1, keepdims=True)).ravel()
+    centered = groups - groups.mean(1, keepdims=True)
+    centered[np.ptp(groups, axis=1) == 0] = 0.
+    return centered.ravel()
 
 
 def compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask,
@@ -31,7 +33,9 @@ def compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask,
         return 0.
     p, old, ref = [x[mask] for x in arrays]
     a = adv[np.nonzero(mask)[0]]
-    ratio = np.exp(p - old)
+    objective = np.zeros_like(a)
+    nz = a != 0
+    ratio = np.exp(p[nz] - old[nz])
     clipped = np.clip(ratio, 1 - eps_low, 1 + eps_high)
-    objective = np.minimum(ratio * a, clipped * a)
+    objective[nz] = np.minimum(ratio * a[nz], clipped * a[nz])
     return float(np.mean(beta * (p - ref) - objective))

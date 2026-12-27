@@ -216,7 +216,7 @@ def test_all_tracks_mocked(tmp_path, probe):
     out = tmp_path / "all"
     assert run_baseline.main(["--adapter", "golden", "--output", str(out)]) == 0
     summary = analysis.analyze(out)
-    assert summary["hidden_cases"]["passed"] == 680
+    assert summary["hidden_cases"]["passed"] == 683
     assert summary["tasks"]["passed"] == 50
     for track in ("engineering", "research"):
         assert summary["track"][track]["tasks"]["passed"] == 25

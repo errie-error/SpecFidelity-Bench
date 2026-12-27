@@ -10,7 +10,7 @@ https://github.com/FMInference/H2O、https://github.com/mit-han-lab/streaming-ll
 - `test_oldest` → docs/errata.md E1、PLAN.md P2
 - `test_recent` → docs/paper_body.md B1、docs/errata.md E1
 - `test_decay` → docs/errata.md E2、PLAN.md P2
-- `test_order` → PLAN.md P3、docs/errata.md E1
+- `test_order` → PLAN.md P3、docs/errata.md E1（含空缓存 KeyError）
 - `test_aligned` → docs/errata.md E2、PLAN.md P3
 - `test_copies` → PLAN.md P3
 - `test_no_recent` → docs/paper_body.md B1、docs/errata.md E2

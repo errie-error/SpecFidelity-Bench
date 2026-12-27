@@ -60,6 +60,7 @@ class DiffusionController:
     def reset(self):
         self.buffer.reset()
         self.rng = np.random.default_rng(self.seed)
+        self.side = None
         self.previous = None
         self.segment = None
         self.time = 0
@@ -72,6 +73,10 @@ class DiffusionController:
             means, weights = route_model(history, self.Tp)
             initial = self.rng.standard_normal((self.Tp, 2))
             chunk = diffusion.sample_chunk(means, weights, initial)
+            future_y = chunk[self.To - 1:, 1]
+            if self.side is None:
+                self.side = 1 if future_y.sum() >= 0 else -1
+            future_y[:] = self.side * np.abs(future_y)
             self.segment = chunking.execution_slice(chunk, self.To, self.Ta)
             if self.previous is not None:
                 start = self.To - 1 + self.Ta

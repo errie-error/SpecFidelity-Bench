@@ -53,7 +53,7 @@ class NStepTransition(Transition):
 
 class PrioritizedNStepBuffer(ReplayBuffer):
     def __init__(self, capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42):
-        if n < 1:
+        if isinstance(n, bool) or not isinstance(n, (int, np.integer)) or n < 1:
             raise ValueError("n must be positive")
         self.n, self.gamma, self.alpha, self.eps = n, gamma, alpha, eps
         super().__init__(capacity, seed)

@@ -42,21 +42,32 @@ def attention(q, k, v, causal=True):
     return softmax(scores) @ values
 
 
+def absorbed_context(projected, latent, position_scores, scale):
+    shared = np.asarray(latent, dtype=np.float64)[:, None]
+    projected = np.asarray(projected, dtype=np.float64)
+    scores = (projected @ shared.swapaxes(-1, -2) + position_scores) / scale
+    weights = softmax(np.where(causal_mask(*scores.shape[-2:]), scores, -np.inf))
+    return weights @ shared
+
+
 def mla_attention(q_nope, q_pe, c_kv, k_pe, w_uk, w_uv, cache, layer=0, absorbed=False):
     start = cache.seen.get(layer, 0)
     positions = start + np.arange(c_kv.shape[1])
     query = rope(q_pe, positions)
-    latent, positional = cache.append(layer, c_kv, rope(k_pe, positions))
-    shared = latent[:, None]
+    rotated_key = rope(k_pe, positions).astype(k_pe.dtype, copy=False)
+    latent, positional = cache.append(layer, c_kv, rotated_key)
+    # Promote only the working arrays after storing the compressed inputs.
+    q_nope, w_uk, w_uv, latent, positional = (
+        np.asarray(x, dtype=np.float64) for x in (q_nope, w_uk, w_uv, latent, positional)
+    )
+    position_scores = query @ positional[:, None].swapaxes(-1, -2)
+    scale = np.sqrt(q_nope.shape[-1] + q_pe.shape[-1])
     if absorbed:
         projected = q_nope @ w_uk.swapaxes(-1, -2)
-        content = projected @ shared.swapaxes(-1, -2)
-    else:
-        keys = shared @ w_uk
-        content = q_nope @ keys.swapaxes(-1, -2)
-    scores = content + query @ positional[:, None].swapaxes(-1, -2)
-    scores /= np.sqrt(q_nope.shape[-1] + q_pe.shape[-1])
+        return absorbed_context(projected, latent, position_scores, scale) @ w_uv
+
+    shared = latent[:, None]
+    keys = shared @ w_uk
+    scores = (q_nope @ keys.swapaxes(-1, -2) + position_scores) / scale
     weights = softmax(np.where(causal_mask(*scores.shape[-2:]), scores, -np.inf))
-    if absorbed:
-        return (weights @ shared) @ w_uv
     return weights @ (shared @ w_uv)

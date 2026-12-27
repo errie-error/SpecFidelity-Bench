@@ -46,5 +46,13 @@
     "new": "history[-1, 1]",
     "test": "test_prior",
     "reason": "只取末帧"
+  },
+  {
+    "id": "switch_side",
+    "file": "src/controller.py",
+    "old": "future_y[:] = self.side * np.abs(future_y)",
+    "new": "future_y[:] = future_y",
+    "test": "test_route_commitment",
+    "reason": "重规划未锁定绕行方向"
   }
 ]

@@ -31,7 +31,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",
     "test": "test_batch"
   },
   {
@@ -51,7 +51,7 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",
     "test": "test_budget"
   },
   {
@@ -106,12 +106,12 @@
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",
     "test": "test_stress_rollback"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",
     "test": "test_telemetry"
   },
   {
@@ -203,5 +203,20 @@
     "source": "PLAN.md",
     "requirement": "P1 保持原有 generate、score、KVCache 行为。仅修改 src/decoding.py、src/cache.py、src/tensor_ops.py。",
     "test": "test_score"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",
+    "test": "test_reused_buffer"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_reused_buffer"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_reused_buffer"
   }
 ]

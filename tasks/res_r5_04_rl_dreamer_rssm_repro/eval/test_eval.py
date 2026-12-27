@@ -108,6 +108,7 @@ def test_prior():
 @pytest.mark.core_logic
 def test_fit():
     h, r, v, _, _ = fit()
+    h = np.asarray(h, dtype=float)
     assert h.shape == (41, 2) and np.all(h[-1] < h[0])
     close(h[-1, 0], .6)
     close(h[0, 1], np.log(41))

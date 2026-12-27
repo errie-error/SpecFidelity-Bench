@@ -1,4 +1,4 @@
 # 集成 MLA 压缩缓存与吸收式解码
 P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。
-P2 MLACache(capacity) 沿用 KVCache 的 append(layer,c_kv,k_pe)、read、positions、clear 和 reorder(beams)，支持重复父束、独立层和副本读取。每层只存压缩向量与已旋转位置键。
-P3 mla_attention(q_nope, q_pe, c_kv, k_pe, w_uk, w_uv, cache, layer=0, absorbed=False) 追加当前块后返回 [B,H,T,V]。输入分别为 [B,H,T,D]、[B,H,T,R]、[B,T,C]、[B,T,R]、[H,C,D]、[H,C,V]。R 为偶数。测试序列不超过容量。两路径误差不超过 1e-6。
+P2 MLACache(capacity) 沿用 KVCache 的 append(layer,c_kv,k_pe)、read、positions、clear 和 reorder(beams)，支持重复父束、独立层和副本读取。每层只存压缩向量与已旋转位置键。与 KVCache 一样，layers[layer] 为 (c_kv, k_pe)，形状分别为 [B,S,C]、[B,S,R]，S 为保留长度，压缩向量与旋转后的位置键分别保持各自输入的 dtype，不保存其他历史张量。
+P3 mla_attention(q_nope, q_pe, c_kv, k_pe, w_uk, w_uv, cache, layer=0, absorbed=False) 追加当前块后返回 [B,H,T,V]。输入分别为 [B,H,T,D]、[B,H,T,R]、[B,T,C]、[B,T,R]、[H,C,D]、[H,C,V]。R 为偶数。测试序列不超过容量。对 float16、float32、float64 输入，注意力投影、矩阵乘法和 softmax 使用足够精度（如 float64 累加），两路径输出的最大绝对误差不超过 1e-6。absorbed=True 时必须调用 attention.absorbed_context(projected, latent, position_scores, scale)，参数依次为 Q_nope W_UK^T [B,H,T,C]、缓存 [B,S,C]、旋转后位置点积 [B,H,T,S]、除数 sqrt(D+R)。该函数按 B2 返回因果注意力加权的 latent [B,H,T,C]，调用方仅对该返回值右乘 W_UV，禁止展开历史 K/V。
