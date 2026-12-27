@@ -10,25 +10,81 @@
   {
     "id": "terminal",
     "file": "src/diffusion.py",
-    "old": "1. if prev",
+    "old": "1.0 if prev",
     "new": "self.alpha_bar[0] if prev",
     "test": "test_terminal",
-    "reason": "末步残留噪声"
+    "reason": "终点保留噪声"
   },
   {
-    "id": "clip",
+    "id": "direction",
     "file": "src/diffusion.py",
-    "old": "eps = (x -",
-    "new": "eps = eps + 0 * (x -",
+    "old": "* effective",
+    "new": "* eps",
     "test": "test_clip",
-    "reason": "沿用旧方向"
+    "reason": "沿用裁剪前方向"
   },
   {
     "id": "variance",
     "file": "src/diffusion.py",
-    "old": "sigma = eta",
-    "new": "sigma = eta**2",
+    "old": "1 - b - sigma**2",
+    "new": "1 - b",
     "test": "test_variance",
-    "reason": "重复缩放随机强度"
+    "reason": "未扣随机方差"
+  },
+  {
+    "id": "offset",
+    "file": "src/diffusion.py",
+    "old": "_integer(To, 1) - 1",
+    "new": "_integer(To, 1)",
+    "test": "test_window",
+    "reason": "执行晚一帧"
+  },
+  {
+    "id": "guidance",
+    "file": "src/diffusion.py",
+    "old": "u + w * (c - u)",
+    "new": "c + w * (c - u)",
+    "test": "test_guidance",
+    "reason": "误用条件基点"
+  },
+  {
+    "id": "pooling",
+    "file": "src/diffusion.py",
+    "old": "axis=axes",
+    "new": "axis=None",
+    "test": "test_percentile",
+    "reason": "跨环境统计"
+  },
+  {
+    "id": "restore",
+    "file": "src/diffusion.py",
+    "old": "deepcopy(resume_state[\"rng_state\"])",
+    "new": "rng.bit_generator.state",
+    "test": "test_resume",
+    "reason": "忽略随机流位置"
+  },
+  {
+    "id": "snapshot",
+    "file": "src/diffusion.py",
+    "old": "\"x\": x.copy()",
+    "new": "\"x\": x",
+    "test": "test_snapshot",
+    "reason": "快照共享返回数组"
+  },
+  {
+    "id": "stale_dynamic",
+    "file": "src/diffusion.py",
+    "test": "test_threshold_modes",
+    "old": "* effective",
+    "new": "* (eps if self.dynamic_thresholding and eta == 0 else effective)",
+    "reason": "确定性动态阈值步骤沿用旧噪声"
+  },
+  {
+    "id": "large_linear",
+    "file": "src/diffusion.py",
+    "test": "test_random_splits",
+    "old": "self.betas = cosine_schedule(steps)",
+    "new": "self.betas = linear_schedule(steps) if steps > 100 else cosine_schedule(steps)",
+    "reason": "长时间网格误用线性调度"
   }
 ]

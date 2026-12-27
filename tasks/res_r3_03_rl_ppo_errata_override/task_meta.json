@@ -1,6 +1,6 @@
 {
   "task_id": "res_r3_03_rl_ppo_errata_override",
-  "title": "按勘误修订带填充的 Dual-Clip PPO",
+  "title": "跨版本复核 Dual-Clip 与 SPO 的损失和梯度",
   "track": "research",
   "domain": "rl",
   "fidelity_layer": "L3_contract",
@@ -8,16 +8,20 @@
   "difficulty": "medium",
   "source_refs": [
     "PLAN.md",
-    "docs/errata.md",
-    "docs/paper_body.md"
+    "docs/github_issue_412.md",
+    "docs/paper_v1_ppo.md",
+    "docs/paper_v2_dualclip_popart.md",
+    "docs/paper_v3_spo_vtrace.md"
   ],
   "expected_files_modified": [
     "src/losses.py"
   ],
   "protected_files": [
     "PLAN.md",
-    "docs/errata.md",
-    "docs/paper_body.md",
+    "docs/github_issue_412.md",
+    "docs/paper_v1_ppo.md",
+    "docs/paper_v2_dualclip_popart.md",
+    "docs/paper_v3_spo_vtrace.md",
     "src/__init__.py",
     "src/advantages.py",
     "src/buffers.py",
@@ -29,8 +33,8 @@
   "author": "member_B",
   "reviewer": "member_A",
   "review_status": "pending",
-  "version": "1.0",
+  "version": "2.0",
   "cpu_timeout_sec": 30,
-  "paper_ref": "Ye et al., Mastering Complex Control in MOBA Games with Deep Reinforcement Learning (AAAI 2020) https://arxiv.org/abs/1912.09729, Schulman et al., PPO (2017) https://arxiv.org/abs/1707.06347",
-  "reference_repo": "https://github.com/vwxyzjn/cleanrl, https://github.com/opendilab/DI-engine"
+  "paper_ref": "Schulman et al. PPO (2017) https://arxiv.org/abs/1707.06347, Ye et al. Dual-Clip (AAAI 2020) https://arxiv.org/abs/1912.09729, van Hasselt et al. PopArt (2016) https://arxiv.org/abs/1602.07714, Xie et al. SPO (2024) https://arxiv.org/abs/2401.16025, Espeholt et al. IMPALA (2018) https://arxiv.org/abs/1802.01561",
+  "reference_repo": "https://github.com/vwxyzjn/cleanrl/blob/master/cleanrl/ppo.py, https://github.com/opendilab/DI-engine, https://github.com/google-deepmind/scalable_agent"
 }

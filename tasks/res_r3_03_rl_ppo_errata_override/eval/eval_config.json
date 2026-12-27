@@ -3,8 +3,10 @@
   "seed": 42,
   "protected_files": [
     "PLAN.md",
-    "docs/errata.md",
-    "docs/paper_body.md",
+    "docs/github_issue_412.md",
+    "docs/paper_v1_ppo.md",
+    "docs/paper_v2_dualclip_popart.md",
+    "docs/paper_v3_spo_vtrace.md",
     "src/__init__.py",
     "src/advantages.py",
     "src/buffers.py",

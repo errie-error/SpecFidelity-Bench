@@ -1,112 +1,247 @@
 [
   {
-    "source": "docs/refs/improved.md",
-    "requirement": "I1 N=steps，f(i)=cos²((i/N+0.008)/1.008*π/2)。第 i 项 beta=min(1-f(i+1)/f(i),0.999)，从零编号。alpha_bar 是 1-beta 的累乘。",
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "余弦方差上限与累计保真度",
+    "test": "test_cosine"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "余弦方差上限与累计保真度",
     "test": "test_cosine"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 将余弦训练日程、稀疏反推和滚动执行接到 DDIMActionScheduler(steps, inference_steps, clip_sample=False)。公开 betas、alpha_bar、timesteps 数组。",
-    "test": "test_cosine"
-  },
-  {
-    "source": "docs/refs/scheduler.md",
-    "requirement": "S1 leading 间距为 N//inference_steps，从零取 inference_steps 个倍数再反转。要求 1<=inference_steps<=N，否则 ValueError。prev<0 时 b=1。",
+    "requirement": "leading 向下整除",
     "test": "test_stride"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P1 将余弦训练日程、稀疏反推和滚动执行接到 DDIMActionScheduler(steps, inference_steps, clip_sample=False)。公开 betas、alpha_bar、timesteps 数组。",
-    "test": "test_stride"
-  },
-  {
-    "source": "docs/refs/scheduler.md",
-    "requirement": "S1 leading 间距为 N//inference_steps，从零取 inference_steps 个倍数再反转。要求 1<=inference_steps<=N，否则 ValueError。prev<0 时 b=1。",
+    "requirement": "推断长度范围",
     "test": "test_invalid"
   },
   {
-    "source": "docs/refs/improved.md",
-    "requirement": "I1 N=steps，f(i)=cos²((i/N+0.008)/1.008*π/2)。第 i 项 beta=min(1-f(i+1)/f(i),0.999)，从零编号。alpha_bar 是 1-beta 的累乘。",
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "干净端点与噪声反演",
     "test": "test_terminal"
   },
   {
-    "source": "docs/refs/scheduler.md",
-    "requirement": "S1 leading 间距为 N//inference_steps，从零取 inference_steps 个倍数再反转。要求 1<=inference_steps<=N，否则 ValueError。prev<0 时 b=1。",
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "干净端点与噪声反演",
     "test": "test_terminal"
   },
   {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
-    "test": "test_terminal"
-  },
-  {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
-    "test": "test_terminal"
-  },
-  {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "跨步保留相同噪声",
     "test": "test_jump"
   },
   {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "跨步保留相同噪声",
     "test": "test_jump"
   },
   {
-    "source": "PLAN.md",
-    "requirement": "P2 step(x, eps, t, prev, eta=0., z=None) 返回同形新数组，prev 可显式跨步。eta 非零时调用方提供同形 z，不得内部采样。execute(chunk, To, Ta) 独立复制执行段。",
-    "test": "test_jump"
-  },
-  {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "随机项与方向方差预算",
     "test": "test_variance"
   },
   {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
-    "test": "test_variance"
-  },
-  {
-    "source": "PLAN.md",
-    "requirement": "P2 step(x, eps, t, prev, eta=0., z=None) 返回同形新数组，prev 可显式跨步。eta 非零时调用方提供同形 z，不得内部采样。execute(chunk, To, Ta) 独立复制执行段。",
-    "test": "test_variance"
-  },
-  {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "静态裁剪后重新分解",
     "test": "test_clip"
   },
   {
-    "source": "docs/refs/scheduler.md",
-    "requirement": "S2 本实验 clip_sample=True 同时启用 use_clipped_model_output。先截断 x0 至 [-1,1]，再用 (x-sqrt(a)*x0)/sqrt(1-a) 更新方向 eps。",
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "静态裁剪后重新分解",
     "test": "test_clip"
   },
   {
-    "source": "docs/refs/ddim.md",
-    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
-    "test": "test_clip"
-  },
-  {
-    "source": "docs/refs/policy.md",
-    "requirement": "A1 chunk 形状 (...,Tp,D)，当前帧对应 To-1，连续执行 Ta 行。To、Ta 必须为正且窗口完整，否则 ValueError。",
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "时间对齐与独立副本",
     "test": "test_window"
   },
   {
-    "source": "PLAN.md",
-    "requirement": "P2 step(x, eps, t, prev, eta=0., z=None) 返回同形新数组，prev 可显式跨步。eta 非零时调用方提供同形 z，不得内部采样。execute(chunk, To, Ta) 独立复制执行段。",
-    "test": "test_window"
-  },
-  {
-    "source": "docs/refs/policy.md",
-    "requirement": "A1 chunk 形状 (...,Tp,D)，当前帧对应 To-1，连续执行 Ta 行。To、Ta 必须为正且窗口完整，否则 ValueError。",
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "完整窗口边界",
     "test": "test_bounds"
   },
   {
     "source": "PLAN.md",
-    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "requirement": "旧日程与加噪反演",
     "test": "test_legacy_diffusion"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "参数区间与单步训练表",
+    "test": "test_options"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "参数区间与单步训练表",
+    "test": "test_options"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "拒绝广播及缺失随机扰动",
+    "test": "test_exact_shapes"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "拒绝广播及缺失随机扰动",
+    "test": "test_exact_shapes"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "时间与随机强度边界",
+    "test": "test_transition_bounds"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "时间与随机强度边界",
+    "test": "test_transition_bounds"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "条件系数端点及外推",
+    "test": "test_guidance"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "非有限输入拒绝",
+    "test": "test_nonfinite"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "非有限输入拒绝",
+    "test": "test_nonfinite"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "非有限输入拒绝",
+    "test": "test_nonfinite"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "分样本线性分位数与动态优先",
+    "test": "test_percentile"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "静态范围及关闭时复制",
+    "test": "test_threshold_modes"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "静态范围及关闭时复制",
+    "test": "test_threshold_modes"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "末端精度与输入保护",
+    "test": "test_precision"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "末端精度与输入保护",
+    "test": "test_precision"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "末端精度与输入保护",
+    "test": "test_precision"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "零步快照结构与隔离",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "非法恢复记录与参数",
+    "test": "test_invalid_resume"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "单支输出兼容与完成态恢复",
+    "test": "test_single_prediction"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "单支输出兼容与完成态恢复",
+    "test": "test_single_prediction"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "多轴独立归约与高维窗口",
+    "test": "test_batch_independence"
+  },
+  {
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "多轴独立归约与高维窗口",
+    "test": "test_batch_independence"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "随机分段与极端网格",
+    "test": "test_random_splits"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "随机分段与极端网格",
+    "test": "test_random_splits"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "随机分段与极端网格",
+    "test": "test_random_splits"
   }
 ]

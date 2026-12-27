@@ -1,58 +1,82 @@
 [
   {
-    "id": "lambda_mix",
-    "file": "src/advantages.py",
-    "old": "values[t+1]",
-    "new": "values[t]",
-    "test": "test_lambda_mix",
-    "reason": "价值错一位"
-  },
-  {
-    "id": "cut",
-    "file": "src/advantages.py",
-    "old": "gamma * continuation[t]",
-    "new": "gamma",
-    "test": "test_cut",
-    "reason": "忽略延续概率"
-  },
-  {
-    "id": "ema",
-    "file": "src/advantages.py",
-    "old": "decay * previous + (1 - decay) * stats",
-    "new": "stats",
-    "test": "test_ema",
-    "reason": "忽略历史"
-  },
-  {
-    "id": "balanced",
     "file": "src/world_model.py",
-    "old": "np.maximum(free_nats, kl).mean()",
-    "new": "np.maximum(free_nats, kl.mean())",
-    "test": "test_balanced",
-    "reason": "均值后截断"
+    "id": "swap",
+    "test": "test_kl_fd",
+    "old": "live * rep_weight",
+    "new": "live * dyn_weight",
+    "reason": "后验错误使用动力学权重"
   },
   {
-    "id": "prior",
-    "file": "src/trainer.py",
-    "old": "unimix_probs(posterior, 0.)",
-    "new": "unimix_probs(posterior)",
-    "test": "test_prior",
-    "reason": "拟合混合后验"
+    "file": "src/world_model.py",
+    "id": "floor",
+    "test": "test_deadzone",
+    "old": "kl > free_nats",
+    "new": "kl > 0",
+    "reason": "低于阈值时泄漏梯度"
   },
   {
-    "id": "stress_scale",
-    "file": "src/trainer.py",
-    "old": "rate / scale",
-    "new": "rate",
-    "test": "test_stress_scale",
-    "reason": "遗漏回报尺度"
+    "file": "src/world_model.py",
+    "id": "sum",
+    "test": "test_head_fd",
+    "old": " / np.size(targets)",
+    "new": "",
+    "reason": "遗漏批均值"
   },
   {
-    "id": "stress_imagine",
+    "file": "src/advantages.py",
+    "id": "discount",
+    "test": "test_lambda",
+    "old": "gamma * continues[t]",
+    "new": "continues[t]",
+    "reason": "遗漏折扣"
+  },
+  {
+    "file": "src/advantages.py",
+    "id": "reverse",
+    "test": "test_decay",
+    "old": "decay * stats + (1 - decay) * current",
+    "new": "decay * current + (1 - decay) * stats",
+    "reason": "反转历史权重"
+  },
+  {
     "file": "src/trainer.py",
-    "old": "states[:-1] != 2",
-    "new": "states[1:] != 2",
-    "test": "test_stress_imagine",
-    "reason": "后继决定延续"
+    "id": "fast_only",
+    "test": "test_slow",
+    "old": "(1 - slow_tau) * slow + slow_tau * fast",
+    "new": "fast.copy()",
+    "reason": "取消慢网络"
+  },
+  {
+    "file": "src/trainer.py",
+    "id": "reset_rng",
+    "test": "test_resume",
+    "old": "rng.bit_generator.state = state[\"rng_state\"]",
+    "new": "rng = np.random.default_rng(seed)",
+    "reason": "恢复时重置随机流"
+  },
+  {
+    "file": "src/trainer.py",
+    "id": "no_entropy",
+    "test": "test_trajectory",
+    "old": "advantage - ent_coef * log_probs(actor)",
+    "new": "advantage",
+    "reason": "遗漏策略熵奖励"
+  },
+  {
+    "file": "src/trainer.py",
+    "id": "wrong_sign",
+    "test": "test_actor",
+    "old": "actor += actor_lr",
+    "new": "actor -= actor_lr",
+    "reason": "策略下降方向错误"
+  },
+  {
+    "id": "default_leak",
+    "file": "src/world_model.py",
+    "test": "test_kl_fd",
+    "old": "live * rep_weight * post",
+    "new": "live * (rep_weight + (dyn_weight if rep_weight == .1 and dyn_weight == .5 else 0.)) * post",
+    "reason": "默认权重下动力学梯度泄漏到后验"
   }
 ]

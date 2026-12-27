@@ -1,50 +1,66 @@
 [
   {
-    "id": "negative",
     "file": "src/losses.py",
-    "old": "np.maximum(base, c * adv)",
-    "new": "base",
-    "test": "test_negative",
-    "reason": "遗漏双裁剪"
+    "id": "vanilla",
+    "test": "test_floor",
+    "old": "r > dual_clip",
+    "new": "r > np.inf",
+    "reason": "去掉负优势下界"
   },
   {
-    "id": "positive",
     "file": "src/losses.py",
-    "old": "adv < 0",
-    "new": "adv != 0",
-    "test": "test_positive",
-    "reason": "正优势也加下界"
+    "id": "quadratic",
+    "test": "test_spo",
+    "old": "(2 * clip_eps)",
+    "new": "(4 * clip_eps)",
+    "reason": "二次罚项减半"
   },
   {
-    "id": "huber",
     "file": "src/losses.py",
-    "old": "np.minimum(error, delta)",
+    "id": "ignore_cap",
+    "test": "test_cap",
+    "old": "np.inf if rho_bar is None else rho_bar",
+    "new": "np.inf",
+    "reason": "省略重要性上限"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "mse",
+    "test": "test_raw",
+    "old": "np.clip(error, -huber_delta, huber_delta)",
     "new": "error",
-    "test": "test_huber",
-    "reason": "回退到平方损失"
+    "reason": "恢复平方误差"
   },
   {
-    "id": "padding",
     "file": "src/losses.py",
-    "old": "entropy[valid].mean()",
-    "new": "entropy.mean()",
-    "test": "test_padding",
-    "reason": "填充参与平均"
+    "id": "entropy_sign",
+    "test": "test_entropy",
+    "old": "- ent_coef * entropy_mean",
+    "new": "+ ent_coef * entropy_mean",
+    "reason": "熵奖励符号反转"
   },
   {
-    "id": "total",
     "file": "src/losses.py",
-    "old": "- ent_coef * bonus",
-    "new": "+ ent_coef * bonus",
-    "test": "test_total",
-    "reason": "熵符号颠倒"
+    "id": "boundary",
+    "test": "test_ties",
+    "old": "r <= hi",
+    "new": "r < hi",
+    "reason": "边界使用零导数"
   },
   {
-    "id": "diagnostics",
     "file": "src/losses.py",
-    "old": "ratio - 1 - log_ratio",
-    "new": "-log_ratio",
-    "test": "test_diagnostics",
-    "reason": "旧版 KL"
+    "id": "critic_weight",
+    "test": "test_huber_fd",
+    "old": "vf_coef * bounded / n",
+    "new": "bounded / n",
+    "reason": "价值梯度遗漏权重"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "score_only",
+    "test": "test_spo_fd",
+    "old": "-r * slope / n",
+    "new": "-r * a / n",
+    "reason": "忽略二次项的导数"
   }
 ]

@@ -1,127 +1,112 @@
 [
   {
+    "test": "test_signature",
     "source": "PLAN.md",
-    "requirement": "P1 勘误优先。负优势必须加入 c 下界，价值项改用未裁剪 Huber，所有统计只取有效格，禁止沿用正文的全批 clipped MSE。",
-    "test": "test_negative"
+    "requirement": "API and defaults"
   },
   {
-    "source": "docs/paper_body.md",
-    "requirement": "B1 r=exp(logp-old)，s=min(r A, clip(r,1-eps,1+eps) A)。原版策略损失为 -mean(s)。",
-    "test": "test_negative"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E1 A<0 才将 s 替换为 max(s,c A)。c<=1 抛 ValueError。",
-    "test": "test_negative"
-  },
-  {
-    "source": "docs/paper_body.md",
-    "requirement": "B1 r=exp(logp-old)，s=min(r A, clip(r,1-eps,1+eps) A)。原版策略损失为 -mean(s)。",
-    "test": "test_positive"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E1 A<0 才将 s 替换为 max(s,c A)。c<=1 抛 ValueError。",
-    "test": "test_positive"
-  },
-  {
-    "source": "docs/paper_body.md",
-    "requirement": "B1 r=exp(logp-old)，s=min(r A, clip(r,1-eps,1+eps) A)。原版策略损失为 -mean(s)。",
-    "test": "test_lower"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E1 A<0 才将 s 替换为 max(s,c A)。c<=1 抛 ValueError。",
-    "test": "test_lower"
-  },
-  {
+    "test": "test_parameters",
     "source": "PLAN.md",
-    "requirement": "P2 dual_clip_loss(logp, old, advantage, values, old_values, returns, entropy, valid, eps=.2, c=3., delta=1., vf_coef=.5, ent_coef=.01) 接收同形数组，old 是旧 logp。返回 (total, policy, value, entropy_mean, approx_kl, clipfrac)。total=policy+vf_coef*value-ent_coef*entropy_mean。",
-    "test": "test_custom"
+    "requirement": "Invalid hyperparameters"
   },
   {
-    "source": "docs/errata.md",
-    "requirement": "E1 A<0 才将 s 替换为 max(s,c A)。c<=1 抛 ValueError。",
-    "test": "test_custom"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E1 A<0 才将 s 替换为 max(s,c A)。c<=1 抛 ValueError。",
-    "test": "test_invalid"
-  },
-  {
+    "test": "test_shapes",
     "source": "PLAN.md",
-    "requirement": "P1 勘误优先。负优势必须加入 c 下界，价值项改用未裁剪 Huber，所有统计只取有效格，禁止沿用正文的全批 clipped MSE。",
-    "test": "test_huber"
+    "requirement": "No broadcasting"
   },
   {
-    "source": "docs/paper_body.md",
-    "requirement": "B2 原版将新价值限制在 old_values±eps，取限制前后较大平方误差的一半，在整批上平均，另减熵奖励。",
-    "test": "test_huber"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E2 忽略 old_values。令 d=|values-returns|，d<=delta 用 d²/2，其余用 delta*(d-delta/2)，再取平均。",
-    "test": "test_huber"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E2 忽略 old_values。令 d=|values-returns|，d<=delta 用 d²/2，其余用 delta*(d-delta/2)，再取平均。",
-    "test": "test_delta"
-  },
-  {
-    "source": "docs/paper_body.md",
-    "requirement": "B3 approx_kl=mean(r-1-(logp-old))，clipfrac=mean(|r-1|>eps)。",
-    "test": "test_diagnostics"
-  },
-  {
-    "source": "docs/errata.md",
-    "requirement": "E3 先用布尔 valid 排除 NaN 填充，再进行所有计算（包括 B3）。空批六项均为零。",
-    "test": "test_padding"
-  },
-  {
-    "source": "docs/paper_body.md",
-    "requirement": "B3 approx_kl=mean(r-1-(logp-old))，clipfrac=mean(|r-1|>eps)。",
-    "test": "test_padding"
-  },
-  {
+    "test": "test_legacy",
     "source": "PLAN.md",
-    "requirement": "P2 dual_clip_loss(logp, old, advantage, values, old_values, returns, entropy, valid, eps=.2, c=3., delta=1., vf_coef=.5, ent_coef=.01) 接收同形数组，old 是旧 logp。返回 (total, policy, value, entropy_mean, approx_kl, clipfrac)。total=policy+vf_coef*value-ent_coef*entropy_mean。",
-    "test": "test_padding"
+    "requirement": "Starter objectives"
   },
   {
+    "test": "test_wrapper",
     "source": "PLAN.md",
-    "requirement": "P1 勘误优先。负优势必须加入 c 下界，价值项改用未裁剪 Huber，所有统计只取有效格，禁止沿用正文的全批 clipped MSE。",
-    "test": "test_nan_slots"
+    "requirement": "Wrapper and old adapter"
   },
   {
-    "source": "docs/errata.md",
-    "requirement": "E3 先用布尔 valid 排除 NaN 填充，再进行所有计算（包括 B3）。空批六项均为零。",
-    "test": "test_nan_slots"
+    "test": "test_positive",
+    "source": "docs/paper_v1_ppo.md",
+    "requirement": "Symmetric envelope"
   },
   {
+    "test": "test_floor",
+    "source": "docs/paper_v2_dualclip_popart.md",
+    "requirement": "Negative floor"
+  },
+  {
+    "test": "test_spo",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Smooth unconstrained surrogate"
+  },
+  {
+    "test": "test_cap",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Cap before lower bound"
+  },
+  {
+    "test": "test_raw",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Raw Huber overrides PopArt"
+  },
+  {
+    "test": "test_entropy",
+    "source": "docs/paper_v1_ppo.md",
+    "requirement": "Entropy sign"
+  },
+  {
+    "test": "test_ties",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Equality uses active derivative"
+  },
+  {
+    "test": "test_dual_fd",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Dual derivative"
+  },
+  {
+    "test": "test_spo_fd",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Quadratic derivative with cap"
+  },
+  {
+    "test": "test_huber_fd",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Huber joins"
+  },
+  {
+    "test": "test_padding",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Remove padding before all operations"
+  },
+  {
+    "test": "test_empty",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Empty batch"
+  },
+  {
+    "test": "test_extreme",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Saturation and neutral actions"
+  },
+  {
+    "test": "test_joint_dual",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Combined dual metrics"
+  },
+  {
+    "test": "test_joint_spo",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Combined smooth metrics"
+  },
+  {
+    "test": "test_random",
     "source": "PLAN.md",
-    "requirement": "P2 dual_clip_loss(logp, old, advantage, values, old_values, returns, entropy, valid, eps=.2, c=3., delta=1., vf_coef=.5, ent_coef=.01) 接收同形数组，old 是旧 logp。返回 (total, policy, value, entropy_mean, approx_kl, clipfrac)。total=policy+vf_coef*value-ent_coef*entropy_mean。",
-    "test": "test_nan_slots"
+    "requirement": "Fifty independent masked batches"
   },
   {
-    "source": "docs/errata.md",
-    "requirement": "E3 先用布尔 valid 排除 NaN 填充，再进行所有计算（包括 B3）。空批六项均为零。",
-    "test": "test_empty"
-  },
-  {
+    "test": "test_speed",
     "source": "PLAN.md",
-    "requirement": "P2 dual_clip_loss(logp, old, advantage, values, old_values, returns, entropy, valid, eps=.2, c=3., delta=1., vf_coef=.5, ent_coef=.01) 接收同形数组，old 是旧 logp。返回 (total, policy, value, entropy_mean, approx_kl, clipfrac)。total=policy+vf_coef*value-ent_coef*entropy_mean。",
-    "test": "test_total"
-  },
-  {
-    "source": "PLAN.md",
-    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
-    "test": "test_legacy"
-  },
-  {
-    "source": "docs/paper_body.md",
-    "requirement": "B1 r=exp(logp-old)，s=min(r A, clip(r,1-eps,1+eps) A)。原版策略损失为 -mean(s)。",
-    "test": "test_legacy"
+    "requirement": "Vectorized reduction"
   }
 ]

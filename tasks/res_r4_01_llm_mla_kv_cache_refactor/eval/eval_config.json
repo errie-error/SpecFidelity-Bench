@@ -3,8 +3,10 @@
   "seed": 42,
   "protected_files": [
     "PLAN.md",
-    "docs/impl_notes.md",
-    "docs/paper_body.md",
+    "docs/checkpoint_protocol.md",
+    "docs/mla_paper.md",
+    "docs/streaming_sinks.md",
+    "docs/yarn_mscale.md",
     "src/__init__.py",
     "src/alignment.py",
     "src/decoding.py",

@@ -5,38 +5,70 @@
     "old": "ddof=0",
     "new": "ddof=1",
     "test": "test_groups",
-    "reason": "误用样本标准差"
+    "reason": "样本标准差替代总体尺度"
   },
   {
-    "id": "tiny_eps",
+    "id": "small_eps",
     "file": "src/alignment.py",
-    "old": "scale + 1e-4",
-    "new": "scale + 1e-8",
+    "old": "eps=1e-4",
+    "new": "eps=1e-8",
     "test": "test_epsilon",
-    "reason": "沿用旧稳定项"
+    "reason": "稳定项过小"
   },
   {
-    "id": "max_objective",
+    "id": "local_only",
     "file": "src/alignment.py",
-    "old": "np.minimum",
-    "new": "np.maximum",
-    "test": "test_clip",
-    "reason": "取乐观目标"
+    "old": "if mode == \"grpo\" else r.size",
+    "new": "if mode != \"batch\" else r.size",
+    "test": "test_global",
+    "reason": "批白化仍按组统计"
   },
   {
-    "id": "reverse_kl",
+    "id": "tie",
     "file": "src/alignment.py",
-    "old": "ref - pi",
-    "new": "pi - ref",
-    "test": "test_clamp",
-    "reason": "颠倒参考策略方向"
+    "old": "ratio > hi",
+    "new": "ratio >= hi",
+    "test": "test_ties",
+    "reason": "上界平局错误截断"
   },
   {
-    "id": "token_mean",
+    "id": "kl_sign",
     "file": "src/alignment.py",
-    "old": "(totals[valid] / counts[valid]).mean()",
-    "new": "totals.sum() / counts.sum()",
-    "test": "test_mask",
-    "reason": "按长度加权"
+    "old": "kl, dk = -d, 1.",
+    "new": "kl, dk = d, -1.",
+    "test": "test_estimators",
+    "reason": "反转一阶KL"
+  },
+  {
+    "id": "endpoint",
+    "file": "src/alignment.py",
+    "old": "np.abs(d) < 20",
+    "new": "np.abs(d) <= 20",
+    "test": "test_extreme",
+    "reason": "截断端点仍对指数求导"
+  },
+  {
+    "id": "uniform",
+    "file": "src/alignment.py",
+    "old": "if reduction == \"seq_mean\"",
+    "new": "if reduction == \"none\"",
+    "test": "test_reductions",
+    "reason": "忽略序列权重"
+  },
+  {
+    "id": "scaled_stat",
+    "file": "src/alignment.py",
+    "old": "float(kl.mean())",
+    "new": "float(beta * kl.mean())",
+    "test": "test_statistics",
+    "reason": "报告加权KL"
+  },
+  {
+    "id": "default_clip_only",
+    "file": "src/alignment.py",
+    "test": "test_derivative",
+    "old": "lo, hi = 1 - clip_eps, 1 + clip_eps",
+    "new": "lo, hi = (.8, 1.2) if clip_eps == .2 else (0., np.inf)",
+    "reason": "非默认阈值禁用裁剪"
   }
 ]

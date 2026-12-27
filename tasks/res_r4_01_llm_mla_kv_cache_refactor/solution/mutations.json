@@ -2,49 +2,73 @@
   {
     "id": "scale",
     "file": "src/attention.py",
-    "old": "q_nope.shape[-1] + q_pe.shape[-1]",
-    "new": "q_nope.shape[-1]",
-    "reason": "遗漏位置维数",
-    "test": "test_scale"
+    "old": "np.sqrt(d + r)",
+    "new": "np.sqrt(d)",
+    "test": "test_scale",
+    "reason": "漏计位置维度"
   },
   {
-    "id": "absorbed",
+    "id": "projection",
     "file": "src/attention.py",
     "old": "projected = q_nope @",
     "new": "projected = -q_nope @",
-    "reason": "吸收投影符号错误",
-    "test": "test_absorbed"
+    "test": "test_absorbed",
+    "reason": "投影符号反转"
   },
   {
-    "id": "causal",
+    "id": "temperature",
     "file": "src/attention.py",
-    "old": "weights = softmax(np.where(causal_mask(*scores.shape[-2:]), scores, -np.inf))\n    return weights @ (shared @ w_uv)",
-    "new": "weights = softmax(scores)\n    return weights @ (shared @ w_uv)",
-    "reason": "未屏蔽未来",
-    "test": "test_causal"
+    "old": "mscale_factor)**2",
+    "new": "mscale_factor)",
+    "test": "test_temperature",
+    "reason": "温度遗漏平方"
   },
   {
-    "id": "positional",
+    "id": "ramp",
     "file": "src/attention.py",
-    "old": "rope(k_pe, positions)",
-    "new": "k_pe",
-    "reason": "未旋转共享键",
-    "test": "test_positional"
+    "old": "1 - ramp + ramp / scale",
+    "new": "1 - ramp + ramp / scale**2",
+    "test": "test_ramp",
+    "reason": "过度压缩低频"
   },
   {
-    "id": "stress_chunk",
+    "id": "rebase",
     "file": "src/attention.py",
-    "old": "positions = start +",
-    "new": "positions = 0 +",
-    "reason": "分块位置归零",
-    "test": "test_stress_chunk"
+    "old": "pos = start + np.arange(t)",
+    "new": "pos = start + 1 + np.arange(t)",
+    "test": "test_positional",
+    "reason": "插入相位偏移"
   },
   {
-    "id": "explicit_decode",
+    "id": "tail",
+    "file": "src/cache.py",
+    "old": "k = self.sink_size",
+    "new": "k = 0",
+    "test": "test_sinks",
+    "reason": "忽略常驻前缀"
+  },
+  {
+    "id": "alias",
+    "file": "src/cache.py",
+    "old": "seen=self.seen.copy()",
+    "new": "seen=self.seen",
+    "test": "test_snapshot",
+    "reason": "导出共享计数"
+  },
+  {
+    "id": "restore",
+    "file": "src/cache.py",
+    "old": "obj = cls(state[\"capacity\"], state[\"sink_size\"])",
+    "new": "obj = cls(state[\"capacity\"])",
+    "test": "test_resume",
+    "reason": "恢复丢失常驻参数"
+  },
+  {
+    "id": "decode_only",
     "file": "src/attention.py",
-    "old": "if absorbed:",
-    "new": "if absorbed and q_nope.shape[-2] > 1:",
     "test": "test_decode_context",
-    "reason": "单步解码退回完整历史解压"
+    "old": "if absorbed:",
+    "new": "if absorbed and t == 1 and yarn_scale == 1:",
+    "reason": "只在未缩放的单步解码使用吸收路径"
   }
 ]

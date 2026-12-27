@@ -4,6 +4,7 @@
   "protected_files": [
     "PLAN.md",
     "docs/appendix_a.md",
+    "docs/appendix_kl.md",
     "docs/impl_notes.md",
     "docs/paper_body.md",
     "docs/table_hyperparams.md",

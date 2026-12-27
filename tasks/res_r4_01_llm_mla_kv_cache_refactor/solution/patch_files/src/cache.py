@@ -38,7 +38,47 @@ class KVCache:
 
 
 class MLACache(KVCache):
+    def __init__(self, capacity, sink_size=0):
+        if (any(isinstance(x, bool) or not isinstance(x, (int, np.integer))
+                for x in (capacity, sink_size)) or not 0 <= sink_size < capacity):
+            raise ValueError("invalid window")
+        self.sink_size = int(sink_size)
+        super().__init__(int(capacity))
+
+    def _indices(self, n):
+        if n <= self.capacity:
+            return np.arange(n)
+        k = self.sink_size
+        return np.r_[0:k, n-self.capacity+k:n]
+
+    def positions(self, layer):
+        return self._indices(self.seen.get(layer, 0))
+
     def append(self, layer, c_kv, k_pe):
-        if c_kv.ndim != 3 or k_pe.ndim != 3:
-            raise ValueError("expected shared latent and positional keys")
-        return super().append(layer, c_kv, k_pe)
+        pair = c_kv, k_pe
+        if (any(x.ndim != 3 or not all(x.shape) or x.dtype not in
+                (np.float16, np.float32, np.float64) for x in pair)
+                or c_kv.shape[:2] != k_pe.shape[:2] or k_pe.shape[-1] % 2):
+            raise ValueError("invalid latent or key")
+        if layer in self.layers:
+            history = self.layers[layer]
+            if any(x.shape[::2] != y.shape[::2] or x.dtype != y.dtype
+                   for x, y in zip(history, pair)):
+                raise ValueError("inconsistent layer")
+            pair = tuple(np.concatenate(xs, axis=1) for xs in zip(history, pair))
+        idx = self._indices(pair[0].shape[1])
+        self.layers[layer] = tuple(x.take(idx, axis=1) for x in pair)
+        self.seen[layer] = self.seen.get(layer, 0) + c_kv.shape[1]
+        return self.read(layer)
+
+    def state_dict(self):
+        return dict(capacity=self.capacity, sink_size=self.sink_size,
+                    seen=self.seen.copy(), layers={i: self.read(i) for i in self.layers})
+
+    @classmethod
+    def from_state_dict(cls, state):
+        obj = cls(state["capacity"], state["sink_size"])
+        obj.seen = state["seen"].copy()
+        obj.layers = {i: tuple(x.copy() for x in pair)
+                      for i, pair in state["layers"].items()}
+        return obj

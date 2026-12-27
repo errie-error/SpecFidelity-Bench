@@ -9,6 +9,7 @@
   "source_refs": [
     "PLAN.md",
     "docs/appendix_a.md",
+    "docs/appendix_kl.md",
     "docs/impl_notes.md",
     "docs/paper_body.md",
     "docs/table_hyperparams.md"
@@ -19,6 +20,7 @@
   "protected_files": [
     "PLAN.md",
     "docs/appendix_a.md",
+    "docs/appendix_kl.md",
     "docs/impl_notes.md",
     "docs/paper_body.md",
     "docs/table_hyperparams.md",
@@ -33,8 +35,8 @@
   "author": "member_B",
   "reviewer": "member_A",
   "review_status": "pending",
-  "version": "1.0",
+  "version": "2.0",
   "cpu_timeout_sec": 30,
-  "paper_ref": "Shao et al. (2024), DeepSeekMath, https://arxiv.org/abs/2402.03300",
-  "reference_repo": "https://github.com/huggingface/trl"
+  "paper_ref": "DeepSeekMath §3.1 https://arxiv.org/abs/2402.03300, Schulman Approximating KL Divergence https://joschu.net/blog/kl-approx.html, Hu (2025) REINFORCE++ https://arxiv.org/abs/2501.03262",
+  "reference_repo": "https://github.com/deepseek-ai/DeepSeek-Math, https://github.com/huggingface/trl, https://github.com/OpenRLHF/OpenRLHF"
 }
