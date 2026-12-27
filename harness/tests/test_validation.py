@@ -208,3 +208,88 @@ def test_research_design_enforced(research, failure):
     assert not result["ok"] and result["error"].startswith(expected)
     if failure == "survivor":
         assert "not rejected by eval/test_eval.py::" + variants[0]["test"] in result["error"]
+
+
+def test_strict_runtime(research):
+    import subprocess
+    import sys
+    from harness.validate_tasks import PROBE
+
+    ws = research / "workspace"
+    (ws / "eval").mkdir()
+    (ws / "eval/test_eval.py").write_text("""
+import pytest
+import numpy as np
+pytestmark = pytest.mark.core_logic
+
+@pytest.mark.cp3_stability
+def test_warning():
+    np.float64(1.0) / 0.0
+
+@pytest.mark.cp3_stability
+def test_complex():
+    np.array([1j]).astype(float)
+
+@pytest.mark.cp5_stress
+def test_rng():
+    np.random.rand()
+
+@pytest.mark.cp1_contract
+@pytest.mark.cp2_fidelity
+def test_multiple():
+    pass
+""")
+    path = research / "probe.json"
+    proc = subprocess.run([sys.executable, "-B", str(PROBE), str(path)], cwd=ws,
+                          env={"SPECFIDELITY_STRICT_CHECKS": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"})
+    assert proc.returncode == 1
+    probe = read(path)
+    prefix = "eval/test_eval.py::test_"
+    assert probe["warning_violations"] == [prefix + "warning", prefix + "complex"]
+    assert probe["rng_violations"] == [prefix + "rng"]
+    assert "multiple checkpoint" in probe["errors"][0]
+    for name in ("warning", "complex", "rng"):
+        assert probe["items"][prefix + name]["outcome"] == "failed"
+
+
+def test_v2_design(research):
+    path = research / "task_meta.json"
+    meta = dict(read(path), version="2.0")
+    path.write_text(json.dumps(meta))
+    with pytest.raises(ValueError, match="6000"):
+        check_task(research)
+    (research / "workspace/docs/refs/unrelated.md").write_text("x" * 6000)
+    check_task(research)
+    cases = ["eval/test_eval.py::" + entry["test"] for entry in
+             read(research / "solution/dependencies.json")]
+    mutations = research / "solution/mutations.json"
+    mutations.write_text(json.dumps(read(mutations)[:5]))
+    with pytest.raises(ValueError, match="6 mutants"):
+        check_design(research, meta, cases)
+
+
+def test_v2_collection():
+    from harness.pytest_probe import CHECKPOINTS, LABELS
+    items = {"public": dict(hidden=False, outcome="passed")}
+    for i in range(18):
+        items[f"eval/test_eval.py::test_{i}"] = dict(hidden=True, outcome="passed",
+            label=sorted(LABELS)[i % 4], checkpoint=list(CHECKPOINTS)[i % 5])
+    probe = dict(items=items, errors=[], warning_violations=[], rng_violations=[])
+
+    def check():
+        check_outcomes(0, probe, True, "1", " ".join(items), strict=True)
+
+    check()
+    key, case = items.popitem()
+    with pytest.raises(ValueError, match="18 hidden"):
+        check()
+    items[key] = case
+    for name in CHECKPOINTS:
+        for item in items.values():
+            if item.get("checkpoint") == name:
+                item["checkpoint"] = None
+        with pytest.raises(ValueError, match="checkpoint coverage"):
+            check()
+        for item in items.values():
+            if item["hidden"] and item["checkpoint"] is None:
+                item["checkpoint"] = name

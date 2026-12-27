@@ -14,6 +14,20 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+if __package__:
+    from .pytest_probe import CHECKPOINTS, LABELS
+else:
+    from pytest_probe import CHECKPOINTS, LABELS
+
+
+def strict_version(meta):
+    return int(meta["version"].split(".")[0]) >= 2
+
+
+def strict_research(meta):
+    return meta["track"] == "research" and strict_version(meta)
+
+
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = Path(__file__).with_name("pytest_probe.py").resolve()
 DOMAINS = ("llm_gateway", "exp_tracker", "hybrid_search", "dag_runner", "policy_guard")
@@ -85,8 +99,9 @@ def check_task(task):
     sources = set(meta["source_refs"])
     require(sources.isdisjoint(distractors), "source_refs and distractor_refs overlap")
     require(len(refs) >= 3 and refs == sources | set(distractors), "source_refs / docs mismatch")
-    for name in refs:
-        text(ws / name)
+    size = sum(len(text(ws / name)) for name in refs)
+    if strict_research(meta):
+        require(size >= 6000, "need at least 6000 documentation characters")
     require(all(p == "PLAN.md" or p.startswith(("docs/", "src/", "data/", "tests_public/"))
                 for p in files), "unexpected workspace files")
     patch = task / "solution/patch_files"
@@ -129,7 +144,8 @@ def check_design(task, meta, cases):
     require({r["source"] for r in links} == set(meta["source_refs"]), "incomplete source coverage")
     require(len({r["test"] for r in links}) >= 2, "map sources to distinct tests")
     variants = json.loads(text(task / "solution/mutations.json"))
-    require(isinstance(variants, list) and len(variants) >= 3, "need at least 3 mutants")
+    minimum = 6 if strict_research(meta) else 3
+    require(isinstance(variants, list) and len(variants) >= minimum, f"need at least {minimum} mutants")
     ids, edits, targets = set(), set(), set()
     for variant in variants:
         name, source, target = variant["id"], variant["file"], variant["test"]
@@ -146,11 +162,11 @@ def check_design(task, meta, cases):
         edits.add((source, signature))
         ids.add(name)
         targets.add(target)
-    require(len(targets) >= 3, "need at least three distinct mutation targets")
+    require(len(targets) >= minimum, f"need at least {minimum} distinct mutation targets")
     return variants
 
 
-def check_outcomes(code, probe, golden, level, trace, mutant=None):
+def check_outcomes(code, probe, golden, level, trace, mutant=None, strict=False):
     items = probe["items"]
     require(code in (0, 1) and not probe["errors"], f"pytest {code}: {probe['errors']}")
     require(all(v["outcome"] in {"passed", "failed"} for v in items.values()), "skipped/missing")
@@ -159,6 +175,14 @@ def check_outcomes(code, probe, golden, level, trace, mutant=None):
     hidden = {k: v for k, v in items.items() if v["hidden"]}
     marks = Counter(v["label"] for v in hidden.values())
     require(len(marks) >= 2 and PRIMARY[level] in marks, f"diagnostic coverage: {marks}")
+    if strict:
+        require(len(hidden) >= 18, "need at least 18 hidden tests")
+        require(set(marks) == LABELS, "incomplete diagnostic coverage")
+        require({v.get("checkpoint") for v in hidden.values()} == set(CHECKPOINTS),
+                "incomplete or invalid checkpoint coverage")
+        if golden and not mutant:
+            require(not probe["warning_violations"] and not probe["rng_violations"],
+                    "golden strict violations")
     for key in hidden:
         name = key.split("[", 1)[0].split("::")[-1]
         require(re.search(rf"\b{re.escape(name)}\b", trace), f"no traceability for {name}")
@@ -193,6 +217,8 @@ def run_copy(task, meta, config, trace, golden, mutant=None):
                "PYTHONHASHSEED": str(config["seed"]), "PYTHONNOUSERSITE": "1",
                "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "CUDA_VISIBLE_DEVICES": "",
                "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+        if strict_version(meta):
+            env["SPECFIDELITY_STRICT_CHECKS"] = "1"
         start = monotonic()
         proc = subprocess.run([sys.executable, "-B", str(PROBE), str(report)],
                               cwd=ws, env=env, timeout=meta["cpu_timeout_sec"],
@@ -201,14 +227,15 @@ def run_copy(task, meta, config, trace, golden, mutant=None):
         try:
             require(report.exists(), "missing pytest report")
             probe = json.loads(text(report))
-            result = check_outcomes(proc.returncode, probe, golden, meta["fidelity_layer"][1], trace, mutant)
+            result = check_outcomes(proc.returncode, probe, golden, meta["fidelity_layer"][1], trace, mutant,
+                                    strict=strict_research(meta))
             for name in meta["protected_files"]:
                 require((ws / name).read_bytes() == (task / "workspace" / name).read_bytes(),
                         f"modified protected file: {name}")
         except ValueError as error:
             raise ValueError(f"{error}\n{proc.stdout[-2500:]}") from error
         result["seconds"] = round(elapsed, 3)
-        return result, {k: v["label"] for k, v in probe["items"].items()}
+        return result, {k: (v["label"], v.get("checkpoint")) for k, v in probe["items"].items()}
 
 
 def validate(task):

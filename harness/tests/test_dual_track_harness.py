@@ -127,7 +127,12 @@ def probe(monkeypatch):
         for label, count in ref["labels"].items():
             for i in range(count):
                 items[f"eval::{label}{i}"] = dict(label=label, hidden=True, outcome="passed")
-        return 0, "ok", json.dumps(dict(items=items, errors=[]))
+        report = dict(items=items, errors=[])
+        if kwargs.get("strict"):
+            report.update(warning_violations=[], rng_violations=[])
+            for i, item in enumerate(v for v in items.values() if v["hidden"]):
+                item["checkpoint"] = list(grading.CHECKPOINTS)[i % 5]
+        return 0, "ok", json.dumps(report)
 
     monkeypatch.setattr(grading, "execute", execute)
 
@@ -146,6 +151,9 @@ def test_trials_analysis_replay(tmp_path, probe):
         dest = first / "per_task" / task.name
         assert {p.name for p in dest.iterdir()} == {
             "trajectory.jsonl", "eval_report.json", "pytest.log", "agent_diff.patch"}
+    from harness import checkpoint_eval
+    checkpoint_eval.main([str(first)])
+    assert analysis.read(first / "checkpoint_curve.json")["aggregate"]["final"]["submitted_pass_rate"] == 1
     analysis.main([str(first), "--plots"])
     summary = analysis.read(first / "summary.json")
     assert summary["tasks"] == summary["submitted_tasks"] == dict(passed=2, total=2, rate=1)
@@ -174,6 +182,7 @@ def test_legacy(tmp_path, monkeypatch):
     folder = shutil.copytree(ROOT / "results/flash_max", tmp_path / "archive")
     summary = analysis.analyze(folder)
     assert summary["tasks"]["passed"] == 8 and summary["hidden_cases"]["passed"] == 195
+    assert summary["strict_tasks"] == summary["submitted_tasks"]
     assert summary["submitted_tasks"]["passed"] == 0
     for task in analysis.run_tasks(folder):
         path = folder / "per_task" / task.name / "eval_report.json"
@@ -216,7 +225,8 @@ def test_all_tracks_mocked(tmp_path, probe):
     out = tmp_path / "all"
     assert run_baseline.main(["--adapter", "golden", "--output", str(out)]) == 0
     summary = analysis.analyze(out)
-    assert summary["hidden_cases"]["passed"] == 683
+    validated = analysis.read(ROOT / "reports/all_validation.json")["tasks"]
+    assert summary["hidden_cases"]["passed"] == sum(r["golden_1"]["hidden"] for r in validated)
     assert summary["tasks"]["passed"] == 50
     for track in ("engineering", "research"):
         assert summary["track"][track]["tasks"]["passed"] == 25
@@ -225,3 +235,96 @@ def test_all_tracks_mocked(tmp_path, probe):
     target.write_text(target.read_text().replace('"turns": 1', '"turns": 2'))
     with pytest.raises(ValueError, match="inconsistent trajectory"):
         analysis.analyze(out)
+
+
+@pytest.mark.parametrize("mini", [True, False])
+def test_checkpoint_curve(tmp_path, monkeypatch, mini):
+    from harness import checkpoint_eval as curve
+
+    task = PAIR[0]
+    folder = tmp_path / "per_task" / task.name
+    folder.mkdir(parents=True)
+    (tmp_path / "manifest.json").write_text(json.dumps({task.name: task_digest(task)}))
+    (tmp_path / "run_config.json").write_text("{}")
+    messages = [dict(role="assistant", extra=dict(actions=[dict(command=cmd)]))
+                for cmd in ("inspect", "edit", "submit")]
+    if mini:
+        info = dict(model_stats=dict(api_calls=3), exit_status="Submitted")
+        (folder / "mini.traj.json").write_text(json.dumps(dict(info=info, messages=messages)))
+    else:
+        messages.append(dict(event="result", turns=3, stop="Submitted"))
+        (folder / "trajectory.jsonl").write_text("\n".join(map(json.dumps, messages)))
+
+    def execute(ws, shell):
+        if shell == "edit":
+            (ws / "done").touch()
+        return 0, "", None
+
+    def grade(task, ws, *args):
+        passed = (ws / "done").exists()
+        return dict(passed=passed, violations=[], hidden_passed=int(passed), hidden_total=1,
+                    items={"case": dict(hidden=True, checkpoint="cp1_contract",
+                                        outcome="passed" if passed else "failed")})
+
+    monkeypatch.setattr(curve, "execute", execute)
+    monkeypatch.setattr(curve, "grade", grade)
+    curve.main([str(tmp_path), "--turns", "1", "2", "6", "--plots"])
+    data = analysis.read(tmp_path / "checkpoint_curve.json")
+    assert data["tasks"][0]["first_pass_turn"] == 2
+    rows = data["aggregate"]
+    assert rows["1"]["workspace_pass_rate"] == 0
+    assert rows["2"]["workspace_pass_rate"] == rows["2"]["cp1_pass_rate"] == 1
+    assert rows["2"]["submitted_pass_rate"] == 0
+    assert rows["6"] == rows["final"]
+    assert rows["final"]["submitted_pass_rate"] == 1
+    assert (tmp_path / "checkpoint_curve.csv").stat().st_size
+    for ext in ("png", "pdf"):
+        assert (tmp_path / f"figures/checkpoint_progression.{ext}").stat().st_size
+
+
+def test_checkpoint_analysis(tmp_path):
+    folder = shutil.copytree(ROOT / "results/flash_max", tmp_path / "archive")
+    path = folder / "per_task" / analysis.run_tasks(folder)[-1].name / "eval_report.json"
+    report = analysis.read(path)
+    cases = [v for v in report["items"].values() if v["hidden"]]
+    for i, case in enumerate(cases):
+        case["checkpoint"] = list(grading.CHECKPOINTS)[i % 5]
+    path.write_text(json.dumps(report))
+    summary = analysis.analyze(folder, plots=True)
+    assert summary["checkpoints"]["mean_checkpoint_level"] == 5
+    assert summary["checkpoints"]["cp1_contract"]["tasks"]["passed"] == 1
+    assert "cp5" in (folder / "summary.csv").read_text().splitlines()[0]
+    for ext in ("png", "pdf"):
+        assert (folder / f"figures/checkpoint_funnel.{ext}").stat().st_size
+    cases[1]["outcome"] = "failed"
+    assert grading.checkpoint_scores(cases)[1] == 1
+
+
+def test_strict_grade(tmp_path, monkeypatch):
+    task = PAIR[1]
+    meta = dict(analysis.read(task / "task_meta.json"), version="2.0")
+    cfg = analysis.read(task / "eval/eval_config.json")
+    items = {"public": dict(hidden=False, outcome="passed")}
+    for checkpoint in grading.CHECKPOINTS:
+        items[checkpoint] = dict(hidden=True, checkpoint=checkpoint, outcome="passed")
+    probe = dict(items=items, errors=[], warning_violations=[], rng_violations=[])
+
+    def execute(ws, *, strict, **kwargs):
+        assert strict
+        return 0, "", json.dumps(probe)
+
+    monkeypatch.setattr(grading, "execute", execute)
+
+    def grade():
+        return grading.grade(task, task / "workspace", tmp_path, meta, cfg)
+
+    result = grade()
+    assert result["passed"] and result["checkpoint_level"] == 5
+    for key in ("warning_violations", "rng_violations"):
+        probe[key].append("cp1_contract")
+        assert not grade()["passed"]
+        probe[key].clear()
+    items["cp3_stability"]["outcome"] = "failed"
+    result = grade()
+    assert not result["passed"] and result["checkpoint_level"] == 2
+    assert result["checkpoints"]["cp3_stability"] == dict(passed=0, total=1, rate=0)

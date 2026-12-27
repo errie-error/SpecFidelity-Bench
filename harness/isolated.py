@@ -6,7 +6,7 @@ import sysconfig
 import tempfile
 
 
-def execute(workspace, *, script=None, shell=None, hidden=None, timeout=30, seed=42):
+def execute(workspace, *, script=None, shell=None, hidden=None, timeout=30, seed=42, strict=False):
     """Only the grader gets the hidden suite. No host home, network or API environment."""
     if sum(x is not None for x in (script, shell, hidden)) != 1:
         raise ValueError("choose one of script, shell or hidden")
@@ -33,6 +33,8 @@ def execute(workspace, *, script=None, shell=None, hidden=None, timeout=30, seed
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                NUMEXPR_NUM_THREADS="1", CUDA_VISIBLE_DEVICES="",
                LANG="C.UTF-8", TZ="UTC", PYTHONHOME="/opt/py")
+    if strict:
+        env["SPECFIDELITY_STRICT_CHECKS"] = "1"
     for k, v in env.items():
         cmd += ["--setenv", k, v]
     if hidden:

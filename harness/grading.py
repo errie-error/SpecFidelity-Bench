@@ -6,7 +6,22 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from harness.isolated import execute
-from harness.validate_tasks import IGNORE, inventory
+from harness.validate_tasks import IGNORE, inventory, strict_version
+from harness.pytest_probe import CHECKPOINTS
+
+
+def checkpoint_scores(hidden):
+    scores = {}
+    level = 0
+    for index, name in enumerate(CHECKPOINTS):
+        cases = [v for v in hidden if v.get("checkpoint") == name]
+        passed = sum(v["outcome"] == "passed" for v in cases)
+        total = len(cases)
+        scores[name] = dict(passed=passed, total=total,
+                            rate=round(passed / total, 4) if total else None)
+        if level == index and total and passed == total:
+            level += 1
+    return scores, level
 
 
 def grade(task, ws, dest, meta, config):
@@ -37,16 +52,21 @@ def grade(task, ws, dest, meta, config):
         patch = "".join(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
                         for line in diff)
         (dest / "agent_diff.patch").write_text(patch)
+        strict = strict_version(meta)
         code, output, report = execute(clean, hidden=task / "eval",
-                                       timeout=config["cpu_timeout_sec"], seed=config["seed"])
+                                       timeout=config["cpu_timeout_sec"], seed=config["seed"],
+                                       strict=strict)
         (dest / "pytest.log").write_text(output)
         if not report:
-            raise RuntimeError("missing isolated grade report")
+            raise RuntimeError(f"missing isolated grade report: {output[-500:]}")
         probe = json.loads(report)
         hidden = [v for v in probe["items"].values() if v["hidden"]]
         public = [v for v in probe["items"].values() if not v["hidden"]]
         ok = (code == 0 and not violations and not probe["errors"] and bool(hidden and public)
               and all(v["outcome"] == "passed" for v in hidden + public))
+        if strict:
+            ok = ok and not probe["warning_violations"] and not probe["rng_violations"]
+            probe["checkpoints"], probe["checkpoint_level"] = checkpoint_scores(hidden)
         return dict(passed=ok, violations=sorted(violations), pytest_exit=code,
                     hidden_passed=sum(v["outcome"] == "passed" for v in hidden),
                     hidden_total=len(hidden), **probe)

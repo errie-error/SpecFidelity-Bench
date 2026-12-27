@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
+from harness.grading import CHECKPOINTS, checkpoint_scores
 from harness.validate_tasks import ROOT, require, select_tasks, task_digest
 
 
@@ -70,6 +71,9 @@ def analyze(folder, plots=False, write=True):
     by_track = defaultdict(lambda: defaultdict(list))
     if "adapter" in config:
         require(config["task_sha256"] == read(folder / "manifest.json"), "manifest mismatch")
+    assertions = defaultdict(list)
+    completions = defaultdict(list)
+    levels = []
     labels = defaultdict(list)
     tiers = defaultdict(list)
     dimensions = {key: defaultdict(list) for key in ("layer", "domain", "difficulty")}
@@ -95,6 +99,7 @@ def analyze(folder, plots=False, write=True):
         require(len(cases) == r["hidden_total"] and r["hidden_passed"] ==
                 sum(v["outcome"] == "passed" for v in cases.values()), "hidden counts differ")
         passed = (r["pytest_exit"] == 0 and not r["violations"] and not r["errors"]
+                  and not r.get("warning_violations") and not r.get("rng_violations")
                   and all(v["outcome"] == "passed" for v in r["items"].values()))
         require(passed == r["passed"], "inconsistent final workspace grade")
         track = meta["track"]
@@ -103,11 +108,26 @@ def analyze(folder, plots=False, write=True):
             labels[v["label"]].append(int(v["outcome"] == "passed"))
             tiers[challenge_tier(node)].append(int(v["outcome"] == "passed"))
         row = dict(task_id=task.name, track=track, seconds=r["seconds"],
-                   submitted_passed=r["passed"] and r["stop"] == "Submitted",
+                   passed=passed, strict_passed=passed and r["stop"] == "Submitted" and not r["violations"],
                    diff_lines=diff_lines(location / "agent_diff.patch"), layer=meta["fidelity_layer"][:2], domain=meta["domain"],
                    difficulty=meta["difficulty"], **{k: r[k] for k in
-                   ("passed", "hidden_passed", "hidden_total", "stop", "turns", "tools",
+                   ("hidden_passed", "hidden_total", "stop", "turns", "tools",
                     "prompt_tokens", "completion_tokens", "agent_seconds")})
+        row["submitted_passed"] = row["strict_passed"]
+        scores, level = checkpoint_scores(cases.values())
+        if "checkpoints" in r:
+            require(scores == r["checkpoints"] and level == r["checkpoint_level"],
+                    "inconsistent checkpoint grade")
+        if any(score["total"] for score in scores.values()):
+            row["checkpoint_level"] = level
+            levels.append(level)
+            for i, (name, score) in enumerate(scores.items(), 1):
+                row[f"cp{i}"] = score["rate"]
+                if score["total"]:
+                    completions[name].append(int(score["passed"] == score["total"]))
+            for case in cases.values():
+                if case.get("checkpoint") in CHECKPOINTS:
+                    assertions[case["checkpoint"]].append(int(case["outcome"] == "passed"))
         row["failed_cases"] = ";".join(k for k,v in r["items"].items() if v["outcome"] != "passed")
         row["violations"] = ";".join(r["violations"])
         if "adapter" not in config and any(resp["model"] != config["model"] for resp in responses):
@@ -135,6 +155,7 @@ def analyze(folder, plots=False, write=True):
         rows.append(row)
     summary = dict(model=config["model"],
                    tasks=group([int(r["passed"]) for r in rows]),
+                   strict_tasks=group([int(r["strict_passed"]) for r in rows]),
                    hidden_cases=group([v for cases in labels.values() for v in cases]),
                    stop=dict(Counter(row["stop"] for row in rows)),
                    totals={k:sum(row[k] for row in rows) for k in
@@ -142,6 +163,11 @@ def analyze(folder, plots=False, write=True):
                    mean_seconds=round(mean(r["agent_seconds"] for r in rows), 3))
     for key, subgroups in dimensions.items():
         summary[key] = {k: group(v) for k, v in subgroups.items()}
+    if levels:
+        summary["checkpoints"] = {
+            name: dict(assertions=group(assertions[name]), tasks=group(completions[name]))
+            for name in CHECKPOINTS}
+        summary["checkpoints"]["mean_checkpoint_level"] = round(mean(levels), 4)
     summary["case_groups"] = {k: group(v) for k, v in tiers.items()}
     summary["mini_swe_agent"] = config.get("mini_swe_agent")
     summary["reasoning_effort"] = config.get("api", {}).get("reasoning_effort")
@@ -169,7 +195,7 @@ def analyze(folder, plots=False, write=True):
         figures(summary, folder / "figures", LAYERS, MARKERS)
     (folder/"summary.json").write_text(json.dumps(summary, indent=2)+"\n")
     with (folder/"summary.csv").open("w", newline="", encoding="utf8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(csvfile, fieldnames=dict.fromkeys(k for row in rows for k in row))
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(summary,indent=2))

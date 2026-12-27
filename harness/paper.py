@@ -57,6 +57,19 @@ def figures(summary, out, layers, markers):
             ax.set(title=key.title(), xlabel="Task pass rate (%)", xlim=(0, 100))
         save(fig, "domain_difficulty")
 
+        if "checkpoints" in summary:
+            from harness.pytest_probe import CHECKPOINTS
+            fig, ax = plt.subplots(figsize=(6.4, 3))
+            x = np.arange(len(CHECKPOINTS))
+            for i, key in enumerate(("assertions", "tasks")):
+                values = [summary["checkpoints"][name][key]["rate"] for name in CHECKPOINTS]
+                ax.bar(x + (i - .5) * .38, 100 * np.array(values, dtype=float), .36,
+                       color=colors[i], label=key.title())
+            ax.set(xticks=x, xticklabels=[name.split("_")[0].upper() for name in CHECKPOINTS],
+                   ylim=(0, 105), ylabel="Pass rate (%)")
+            ax.legend(frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(.5, 1))
+            save(fig, "checkpoint_funnel")
+
 
 def tex(value):
     escapes = {c: "\\" + c for c in "#$%&_{}"}
@@ -66,9 +79,9 @@ def tex(value):
 
 def comparison(runs, out):
     out.mkdir(parents=True, exist_ok=True)
-    header = ["Run", "Model", "N", "Pass (%)", "Submitted (%)", "Hidden (%)", "Seconds"]
+    header = ["Run", "Model", "N", "Workspace Pass (%)", "Strict Pass (%)", "Hidden (%)", "Seconds"]
     rows = [[path.name, s["model"], str(s["tasks"]["total"]),
-             *(f"{s[k]['rate']*100:.2f}" for k in ("tasks", "submitted_tasks", "hidden_cases")),
+             *(f"{s[k]['rate']*100:.2f}" for k in ("tasks", "strict_tasks", "hidden_cases")),
              f"{s['efficiency']['mean_seconds']:.2f}"] for path, s in runs]
     with (out / "comparison.csv").open("w", newline="") as f:
         csv.writer(f).writerows([header, *rows])

@@ -14,7 +14,8 @@ from harness.grading import grade
 from harness.validate_tasks import IGNORE, check_task
 
 
-def replay(task, folder):
+def replay_grade(task, folder):
+    """Reconstruct the archived final workspace and verify its complete grade."""
     meta, cfg, _ = check_task(task)
     archived = folder / "per_task" / task.name
     report = read(archived / "eval_report.json")
@@ -58,8 +59,14 @@ def replay(task, folder):
         result = grade(task, ws, Path(tmp), meta, cfg)
         if (Path(tmp) / "agent_diff.patch").read_bytes() != patch:
             raise ValueError(f"{task.name}: source diff differs on replay")
-        if result != {key: report[key] for key in result}:
+        # Require every field emitted by this task version, including strict diagnostics.
+        if not result.keys() <= report.keys() or any(report[k] != v for k, v in result.items()):
             raise ValueError(f"{task.name}: archived and replayed outcomes differ")
+    return result
+
+
+def replay(task, folder):
+    replay_grade(task, folder)
     return task.name
 
 

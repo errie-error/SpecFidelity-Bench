@@ -7,6 +7,11 @@ dependencies = ["pytest==8.4.2", "python-dotenv==1.2.1", "numpy==2.5.5", "matplo
 [tool.pytest.ini_options]
 testpaths = ["harness/tests"]
 markers = [
+    "cp1_contract: CP1 API signatures, schemas, immutability and legacy contracts",
+    "cp2_fidelity: CP2 equations, multi-document synthesis and errata",
+    "cp3_stability: CP3 gradients, stop-gradient, precision, stability and NaN/Inf masking",
+    "cp4_coupled: CP4 combined constraints and state save/load round trips",
+    "cp5_stress: CP5 randomized properties, vectorized scaling and memory ceilings",
     "retrieval: details distributed among multiple sources",
     "core_logic: algorithm and state transitions",
     "plan_contract: priority and interface requirements",
