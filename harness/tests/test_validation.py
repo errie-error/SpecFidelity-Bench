@@ -68,11 +68,15 @@ def test_results_require_exact_task_set_and_fingerprints(tmp_path):
     assert len(tasks) == 8
     name = tasks[0].name
     (tmp_path / "manifest.json").write_text(json.dumps({name: "changed"}))
+    (tmp_path / "run_config.json").write_text("{}")
     (tmp_path / "per_task").mkdir()
     with pytest.raises(ValueError, match="incomplete"):
         run_tasks(tmp_path)
     (tmp_path / "per_task" / name).mkdir()
     with pytest.raises(ValueError, match="fingerprint"):
+        run_tasks(tmp_path)
+    (tmp_path / "run_config.json").write_text(json.dumps({"task_sha256": {}}))
+    with pytest.raises(ValueError, match="manifest mismatch"):
         run_tasks(tmp_path)
 
 

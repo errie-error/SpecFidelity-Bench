@@ -5,17 +5,21 @@
 | 赛道 | 领域 | 公开用例 | 隐藏用例 | 拦截的错误变体 |
 |---|---|---:|---:|---:|
 | [Track 1 · Engineering](docs/engineering_tasks.md) | 模型网关、实验追踪、混合检索、DAG 调度、策略管理 | 65 | 352 | 117 |
-| [Track 2 · Research](docs/research_tasks.md) | 大语言模型、强化学习、具身智能（含 5 道 v2.0 强化试点题） | 25 | 387 | 146 |
+| [Track 2 · Research](docs/research_tasks.md) | 大语言模型、强化学习、具身智能 | 25 | 387 | 146 |
 
-[评分规范](docs/benchmark_spec.md) · [50 题自检报告](reports/all_validation.json) · [修订记录](docs/revision_log.md) · [分工](docs/contributions.md)
+[评分规范](docs/benchmark_spec.md) · [科研题验收要点](docs/research_checks.md) · [50 题自检报告](reports/all_validation.json) · [分工](docs/contributions.md)
 
-### 归档实跑结果（`deepseek-flash` · `reasoning_effort=max` · `mini-SWE-agent==3.1.0`）
+## 模型实跑
 
-| 归档目录 | 范围 | 最终工作区通过 | 严格提交通过 (`Submitted`) | 隐藏用例通过 | 说明 |
-|---|---|---:|---:|---:|---|
-| [results/flash_max](results/flash_max/summary.json) | Track 1 工程 L4 5 题 + L5 3 题 | 8/8 (100.0%) | 0/8 (0.0%) | 195/195 (100.0%) | 8 题均用满 20 步 (`LimitsExceeded`)；离线回放 8/8 一致 |
-| [results/flash_max_research](results/flash_max_research/summary.json) | Track 2 研究全量 25 题（v1.0 基线） | 22/25 (88.0%) | 12/25 (48.0%) | 327/331 (98.8%) | v2.0 升级前全量基线与轮次曲线 (`checkpoint_curve.json`) |
-| [results/flash_max_v2_pilot](results/flash_max_v2_pilot/summary.json) | Track 2 5 道 v2.0 强化试点题（每层 1 题） | 2/5 (40.0%) | 0/5 (0.0%) | 99/126 (78.6%) | CP1–CP5 严格评分、零警告/零全局 RNG 约束；离线回放 5/5 一致 |
+`deepseek-flash` · Max · mini-SWE-agent 3.1.0。每题 20 次调用、600 秒，单次最多 32,768 个输出 token。主指标是停止时的工作区通过率，主动提交通过率另计。
+
+| 范围 | 工作区通过 | 主动提交且通过 | 隐藏用例通过 |
+|---|---:|---:|---:|
+| [工程 · L4 五题及 L5 三题](results/flash_max/summary.csv) | 8/8 | 0/8 | 195/195 |
+| [科研 · 常规题](results/flash_max_research/summary.csv) | 19/20 | 10/20 | 260/261 |
+| [科研 · 检查点题](results/flash_max_checkpoints/summary.csv) | 2/5 | 0/5 | 99/126 |
+
+三批存档覆盖 33 道不同题，均按题目指纹匹配。科研两批共覆盖 25 题。检查点题从 CP1 到 CP5 的累计通过数为 4、3、2、2、2。[分项统计](results/flash_max_checkpoints/summary.json)
 
 ## 安装与自检
 
@@ -26,26 +30,29 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pytest -q
 .venv/bin/python -m harness.validate_tasks --track all --report .local/check.json
-.venv/bin/python -m harness.catalog
 ```
 
-`catalog` 读取已归档的 `reports/all_validation.json`。维护者更新题库时，先将上面的 `--report` 改为该路径并确认 50/50 通过，再生成两套清单。宿主机可运行 `SPECFIDELITY_HOST_TESTS=1 .venv/bin/python -m pytest -q` 加测隔离环境。
+在支持沙箱的机器上用 `SPECFIDELITY_HOST_TESTS=1 .venv/bin/python -m pytest -q` 加测隔离环境。维护者将全量自检结果写入 `reports/all_validation.json` 后，运行 `.venv/bin/python -m harness.catalog` 生成题目索引。
 
 ## 离线基线、回放与图表
 
-每次运行使用新的输出目录。默认选择全部 50 题，支持 `--track engineering`、`--track research` 和重复的 `--task`。参考解预期通过 50 题，起始代码预期通过 0 题。回放无需 API。
+用存档补丁在干净工作区复核判分，无需 API：
+
+```bash
+for run in results/flash_max results/flash_max_research results/flash_max_checkpoints; do
+  .venv/bin/python -m harness.replay_mini "$run"
+done
+```
+
+默认选择全部 50 题，支持 `--track engineering`、`--track research` 和重复的 `--task`。运行时指定新目录。参考解预期通过 50 题，起始代码预期通过 0 题。
 
 ```bash
 .venv/bin/python -m harness.run_baseline --adapter golden --track all --output .local/golden
 .venv/bin/python -m harness.run_baseline --adapter starter --output .local/starter
-.venv/bin/python -m harness.replay_mini .local/golden
-.venv/bin/python -m harness.replay_mini results/flash_max
-.venv/bin/python -m harness.replay_mini results/flash_max_v2_pilot
-.venv/bin/python -m harness.checkpoint_eval results/flash_max_v2_pilot --turns 6 10 15 20 --plots --jobs 5
 .venv/bin/python -m harness.analyze_results .local/golden --plots
 .venv/bin/python -m harness.analyze_results --compare .local/golden .local/starter --out .local/paper
-cp -r results/flash_max .local/flash_copy
-.venv/bin/python -m harness.analyze_results .local/flash_copy --plots
+cp -r results/flash_max_checkpoints .local/checkpoints
+.venv/bin/python -m harness.checkpoint_eval .local/checkpoints --turns 6 10 15 20 --plots
 ```
 
 单次分析会写入运行目录，请始终在副本中分析历史归档。图表位于 `figures/`，比较表包括 CSV、Markdown 和可由 LaTeX 的 `booktabs` 包渲染的 `comparison_table.tex`。多次试验加 `--trials 3`，根目录保存聚合指标，分析和回放分别指定 `trial_01/` 等子目录。
@@ -63,7 +70,7 @@ cp -r results/flash_max .local/flash_copy
 .venv/bin/python -m harness.analyze_results .local/model --plots
 ```
 
-默认每题 20 步、600 秒，每次请求最多 32768 个输出 token，工具限时 30 秒。推理强度可省略。默认只回传最近一个助手轮次的推理内容，需保留全部历史时使用 `--no-prune-reasoning-history`。历史工程专用入口 `harness.run_mini` 仍使用原 DeepSeek 配置。
+每条 Bash 命令限时 30 秒。默认回传完整推理历史，存档仅保留可见消息、工具调用和用量。`harness.run_mini` 使用同一运行器，默认选择工程赛道。
 
 ## 外部 CLI
 

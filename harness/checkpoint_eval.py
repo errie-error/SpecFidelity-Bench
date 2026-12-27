@@ -48,11 +48,10 @@ def metrics(result, submitted):
                submitted_pass_rate=int(submitted and passed and not result["violations"]),
                hidden_passed=result["hidden_passed"], hidden_total=result["hidden_total"])
     row["hidden_assertion_rate"] = row["hidden_passed"] / row["hidden_total"] if row["hidden_total"] else 0
-    scores = result.get("checkpoints")
-    if scores is None:
-        scores, _ = checkpoint_scores([v for v in result["items"].values() if v["hidden"]])
+    scores, level = checkpoint_scores([v for v in result["items"].values() if v["hidden"]])
     for i, name in enumerate(CHECKPOINTS, 1):
         row[f"cp{i}_pass_rate"] = scores[name]["rate"]
+        row[f"through_cp{i}_rate"] = int(level >= i) if scores[name]["total"] else None
     return row
 
 
@@ -80,6 +79,12 @@ def evaluate_task(task, folder, requested):
                     if output.splitlines()[:1] == ["COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"]:
                         break
             result = grade(task, ws, Path(tmp), meta, config)
+            if turn == final:
+                report = read(location / "eval_report.json")
+                require(all(report.get(k) == v for k, v in result.items())
+                        and (Path(tmp) / "agent_diff.patch").read_bytes()
+                        == (location / "agent_diff.patch").read_bytes(),
+                        f"{task.name}: trajectory replay differs from archived submission")
             snapshots[turn] = metrics(result, turn == final and stop == "Submitted")
             previous = turn
     # Keep early finishers in the denominator at every subsequent budget.
@@ -137,7 +142,7 @@ def main(argv=None):
     (folder / "checkpoint_curve.json").write_text(json.dumps(data, indent=2) + "\n")
     with (folder / "checkpoint_curve.csv").open("w", newline="") as stream:
         fields = ["task_id", "turn", "first_pass_turn", "final_turn", "stopped_reason", *curve["final"]]
-        writer = csv.DictWriter(stream, fields)
+        writer = csv.DictWriter(stream, fields, lineterminator="\n")
         writer.writeheader()
         for task in [*tasks, dict(task_id="aggregate", checkpoints=curve)]:
             info = {k: v for k, v in task.items() if k != "checkpoints"}

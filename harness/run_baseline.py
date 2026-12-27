@@ -98,7 +98,7 @@ def main(argv=None):
     p.add_argument("--api-key-env", default="OPENAI_API_KEY")
     p.add_argument("--env", type=Path, default=ROOT.parent / ".env")
     p.add_argument("--reasoning-effort", choices="none low medium high xhigh max".split())
-    p.add_argument("--prune-reasoning-history", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--prune-reasoning-history", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--cli-key-env", help="explicit CLI credential variable name from host environment")
     p.add_argument("--cli-cmd", help="argv template with {workspace} and {prompt_file}")
     for flag, default in (("step-limit", 20), ("max-tokens", 32768), ("wall-time", 600),

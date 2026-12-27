@@ -7,74 +7,6 @@
   ],
   "tasks": [
     {
-      "task_id": "res_r1_01_llm_grpo_group_norm",
-      "final_turn": 14,
-      "stopped_reason": "Submitted",
-      "first_pass_turn": 6,
-      "checkpoints": {
-        "6": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 12,
-          "hidden_total": 12,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "10": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 12,
-          "hidden_total": 12,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "15": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 1,
-          "hidden_passed": 12,
-          "hidden_total": 12,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "20": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 1,
-          "hidden_passed": 12,
-          "hidden_total": 12,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "final": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 1,
-          "hidden_passed": 12,
-          "hidden_total": 12,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        }
-      }
-    },
-    {
       "task_id": "res_r1_02_llm_yarn_rope_scaling",
       "final_turn": 13,
       "stopped_reason": "Submitted",
@@ -87,10 +19,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -99,10 +36,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -111,10 +53,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -123,10 +70,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -135,10 +87,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -155,10 +112,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -167,10 +129,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -179,10 +146,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -191,10 +163,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -203,10 +180,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -223,10 +205,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 0.15384615384615385,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -235,10 +222,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -247,10 +239,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -259,10 +256,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -271,10 +273,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -291,10 +298,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 0.2727272727272727,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 0,
@@ -303,10 +315,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 0.9090909090909091,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 0,
@@ -315,10 +332,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 0.9090909090909091,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 0,
@@ -327,10 +349,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 0.9090909090909091,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 0,
@@ -339,10 +366,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 0.9090909090909091,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -359,10 +391,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 0.09090909090909091,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -371,10 +408,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -383,10 +425,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -395,10 +442,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -407,10 +459,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -427,10 +484,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 0.1,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -439,10 +501,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -451,10 +518,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -463,10 +535,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -475,10 +552,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -495,10 +577,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -507,10 +594,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -519,10 +611,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -531,10 +628,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -543,78 +645,15 @@
           "hidden_total": 13,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        }
-      }
-    },
-    {
-      "task_id": "res_r2_04_embodied_ddim_multihop",
-      "final_turn": 17,
-      "stopped_reason": "Submitted",
-      "first_pass_turn": null,
-      "checkpoints": {
-        "6": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 8,
-          "hidden_total": 10,
-          "hidden_assertion_rate": 0.8,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "10": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 8,
-          "hidden_total": 10,
-          "hidden_assertion_rate": 0.8,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "15": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 8,
-          "hidden_total": 10,
-          "hidden_assertion_rate": 0.8,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "20": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 8,
-          "hidden_total": 10,
-          "hidden_assertion_rate": 0.8,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "final": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 8,
-          "hidden_total": 10,
-          "hidden_assertion_rate": 0.8,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -631,10 +670,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 0.1,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -643,10 +687,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -655,10 +704,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -667,10 +721,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -679,10 +738,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -699,10 +763,15 @@
           "hidden_total": 12,
           "hidden_assertion_rate": 0.9166666666666666,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 0,
@@ -711,10 +780,15 @@
           "hidden_total": 12,
           "hidden_assertion_rate": 0.9166666666666666,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -723,10 +797,15 @@
           "hidden_total": 12,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -735,10 +814,15 @@
           "hidden_total": 12,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -747,10 +831,15 @@
           "hidden_total": 12,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -767,10 +856,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -779,10 +873,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -791,10 +890,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -803,10 +907,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -815,78 +924,15 @@
           "hidden_total": 11,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        }
-      }
-    },
-    {
-      "task_id": "res_r3_03_rl_ppo_errata_override",
-      "final_turn": 12,
-      "stopped_reason": "Submitted",
-      "first_pass_turn": 6,
-      "checkpoints": {
-        "6": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 13,
-          "hidden_total": 13,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "10": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 13,
-          "hidden_total": 13,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "15": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 1,
-          "hidden_passed": 13,
-          "hidden_total": 13,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "20": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 1,
-          "hidden_passed": 13,
-          "hidden_total": 13,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "final": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 1,
-          "hidden_passed": 13,
-          "hidden_total": 13,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -903,10 +949,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 0.1,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -915,10 +966,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -927,10 +983,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -939,10 +1000,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -951,10 +1017,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -971,10 +1042,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 0.9,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 0,
@@ -983,10 +1059,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 0.9,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 0,
@@ -995,10 +1076,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 0.9,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1007,10 +1093,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1019,78 +1110,15 @@
           "hidden_total": 10,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        }
-      }
-    },
-    {
-      "task_id": "res_r4_01_llm_mla_kv_cache_refactor",
-      "final_turn": 18,
-      "stopped_reason": "Submitted",
-      "first_pass_turn": null,
-      "checkpoints": {
-        "6": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 15,
-          "hidden_total": 16,
-          "hidden_assertion_rate": 0.9375,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "10": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 15,
-          "hidden_total": 16,
-          "hidden_assertion_rate": 0.9375,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "15": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 15,
-          "hidden_total": 16,
-          "hidden_assertion_rate": 0.9375,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "20": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 15,
-          "hidden_total": 16,
-          "hidden_assertion_rate": 0.9375,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "final": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 15,
-          "hidden_total": 16,
-          "hidden_assertion_rate": 0.9375,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1107,10 +1135,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1119,10 +1152,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1131,10 +1169,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1143,10 +1186,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1155,10 +1203,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1175,10 +1228,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1187,10 +1245,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1199,10 +1262,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1211,10 +1279,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1223,10 +1296,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1243,10 +1321,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1255,10 +1338,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1267,10 +1355,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1279,10 +1372,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1291,10 +1389,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1311,10 +1414,15 @@
           "hidden_total": 14,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1323,10 +1431,15 @@
           "hidden_total": 14,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1335,10 +1448,15 @@
           "hidden_total": 14,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1347,10 +1465,15 @@
           "hidden_total": 14,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1359,10 +1482,15 @@
           "hidden_total": 14,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1379,10 +1507,15 @@
           "hidden_total": 21,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1391,10 +1524,15 @@
           "hidden_total": 21,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1403,10 +1541,15 @@
           "hidden_total": 21,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1415,10 +1558,15 @@
           "hidden_total": 21,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1427,10 +1575,15 @@
           "hidden_total": 21,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1447,10 +1600,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1459,10 +1617,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1471,10 +1634,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1483,10 +1651,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1495,10 +1668,15 @@
           "hidden_total": 15,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1515,10 +1693,15 @@
           "hidden_total": 17,
           "hidden_assertion_rate": 0.23529411764705882,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1527,10 +1710,15 @@
           "hidden_total": 17,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1539,10 +1727,15 @@
           "hidden_total": 17,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1551,10 +1744,15 @@
           "hidden_total": 17,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1563,78 +1761,15 @@
           "hidden_total": 17,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        }
-      }
-    },
-    {
-      "task_id": "res_r5_04_rl_dreamer_rssm_repro",
-      "final_turn": 20,
-      "stopped_reason": "LimitsExceeded",
-      "first_pass_turn": 10,
-      "checkpoints": {
-        "6": {
-          "workspace_pass_rate": 0,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 3,
-          "hidden_total": 19,
-          "hidden_assertion_rate": 0.15789473684210525,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "10": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 19,
-          "hidden_total": 19,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "15": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 19,
-          "hidden_total": 19,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "20": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 19,
-          "hidden_total": 19,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
-        },
-        "final": {
-          "workspace_pass_rate": 1,
-          "submitted_pass_rate": 0,
-          "hidden_passed": 19,
-          "hidden_total": 19,
-          "hidden_assertion_rate": 1.0,
-          "cp1_pass_rate": null,
-          "cp2_pass_rate": null,
-          "cp3_pass_rate": null,
-          "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     },
@@ -1651,10 +1786,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 0.1875,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "10": {
           "workspace_pass_rate": 1,
@@ -1663,10 +1803,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "15": {
           "workspace_pass_rate": 1,
@@ -1675,10 +1820,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "20": {
           "workspace_pass_rate": 1,
@@ -1687,10 +1837,15 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         },
         "final": {
           "workspace_pass_rate": 1,
@@ -1699,74 +1854,104 @@
           "hidden_total": 16,
           "hidden_assertion_rate": 1.0,
           "cp1_pass_rate": null,
+          "through_cp1_rate": null,
           "cp2_pass_rate": null,
+          "through_cp2_rate": null,
           "cp3_pass_rate": null,
+          "through_cp3_rate": null,
           "cp4_pass_rate": null,
-          "cp5_pass_rate": null
+          "through_cp4_rate": null,
+          "cp5_pass_rate": null,
+          "through_cp5_rate": null
         }
       }
     }
   ],
   "aggregate": {
     "6": {
-      "hidden_passed": 228,
-      "hidden_total": 331,
-      "workspace_pass_rate": 0.48,
+      "hidden_passed": 177,
+      "hidden_total": 261,
+      "workspace_pass_rate": 0.5,
       "submitted_pass_rate": 0,
-      "hidden_assertion_rate": 0.6888217522658611,
+      "hidden_assertion_rate": 0.6781609195402298,
       "cp1_pass_rate": null,
+      "through_cp1_rate": null,
       "cp2_pass_rate": null,
+      "through_cp2_rate": null,
       "cp3_pass_rate": null,
+      "through_cp3_rate": null,
       "cp4_pass_rate": null,
-      "cp5_pass_rate": null
+      "through_cp4_rate": null,
+      "cp5_pass_rate": null,
+      "through_cp5_rate": null
     },
     "10": {
-      "hidden_passed": 325,
-      "hidden_total": 331,
-      "workspace_pass_rate": 0.8,
-      "submitted_pass_rate": 0.04,
-      "hidden_assertion_rate": 0.9818731117824774,
+      "hidden_passed": 258,
+      "hidden_total": 261,
+      "workspace_pass_rate": 0.85,
+      "submitted_pass_rate": 0.05,
+      "hidden_assertion_rate": 0.9885057471264368,
       "cp1_pass_rate": null,
+      "through_cp1_rate": null,
       "cp2_pass_rate": null,
+      "through_cp2_rate": null,
       "cp3_pass_rate": null,
+      "through_cp3_rate": null,
       "cp4_pass_rate": null,
-      "cp5_pass_rate": null
+      "through_cp4_rate": null,
+      "cp5_pass_rate": null,
+      "through_cp5_rate": null
     },
     "15": {
-      "hidden_passed": 326,
-      "hidden_total": 331,
-      "workspace_pass_rate": 0.84,
-      "submitted_pass_rate": 0.28,
-      "hidden_assertion_rate": 0.9848942598187311,
+      "hidden_passed": 259,
+      "hidden_total": 261,
+      "workspace_pass_rate": 0.9,
+      "submitted_pass_rate": 0.25,
+      "hidden_assertion_rate": 0.9923371647509579,
       "cp1_pass_rate": null,
+      "through_cp1_rate": null,
       "cp2_pass_rate": null,
+      "through_cp2_rate": null,
       "cp3_pass_rate": null,
+      "through_cp3_rate": null,
       "cp4_pass_rate": null,
-      "cp5_pass_rate": null
+      "through_cp4_rate": null,
+      "cp5_pass_rate": null,
+      "through_cp5_rate": null
     },
     "20": {
-      "hidden_passed": 327,
-      "hidden_total": 331,
-      "workspace_pass_rate": 0.88,
-      "submitted_pass_rate": 0.48,
-      "hidden_assertion_rate": 0.9879154078549849,
+      "hidden_passed": 260,
+      "hidden_total": 261,
+      "workspace_pass_rate": 0.95,
+      "submitted_pass_rate": 0.5,
+      "hidden_assertion_rate": 0.9961685823754789,
       "cp1_pass_rate": null,
+      "through_cp1_rate": null,
       "cp2_pass_rate": null,
+      "through_cp2_rate": null,
       "cp3_pass_rate": null,
+      "through_cp3_rate": null,
       "cp4_pass_rate": null,
-      "cp5_pass_rate": null
+      "through_cp4_rate": null,
+      "cp5_pass_rate": null,
+      "through_cp5_rate": null
     },
     "final": {
-      "hidden_passed": 327,
-      "hidden_total": 331,
-      "workspace_pass_rate": 0.88,
-      "submitted_pass_rate": 0.48,
-      "hidden_assertion_rate": 0.9879154078549849,
+      "hidden_passed": 260,
+      "hidden_total": 261,
+      "workspace_pass_rate": 0.95,
+      "submitted_pass_rate": 0.5,
+      "hidden_assertion_rate": 0.9961685823754789,
       "cp1_pass_rate": null,
+      "through_cp1_rate": null,
       "cp2_pass_rate": null,
+      "through_cp2_rate": null,
       "cp3_pass_rate": null,
+      "through_cp3_rate": null,
       "cp4_pass_rate": null,
-      "cp5_pass_rate": null
+      "through_cp4_rate": null,
+      "cp5_pass_rate": null,
+      "through_cp5_rate": null
     }
   }
 }

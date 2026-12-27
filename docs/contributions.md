@@ -1,6 +1,6 @@
 # 两人分工与交叉复核
 
-下表为责任分配。实际完成情况由提交、验证报告和[修订记录](revision_log.md)追踪。题目作者与复核人按任务元数据指定。
+题目作者与复核人见任务元数据，复核状态见[工程清单](../reports/engineering_manifest.csv)和[科研清单](../reports/research_manifest.csv)。
 
 | 工作 | member_A | member_B | 交付依据 |
 |---|---|---|---|

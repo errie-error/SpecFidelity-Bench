@@ -46,7 +46,6 @@
   "isolation": "bwrap --unshare-all",
   "tool_seconds": 30,
   "task_sha256": {
-    "res_r1_01_llm_grpo_group_norm": "8ac8802679207ccd8da66118ae5d87ecd167a97145293cf312983c75dc4ee2d2",
     "res_r1_02_llm_yarn_rope_scaling": "4c0c6c332332265135810ceae2a628cb60530f85ffb34a14dcf2f3c86acd340b",
     "res_r1_03_rl_ppo_gae_truncation": "d86bfcbf03bcf1efc0c8e7f6a16ce72543836858e39532b6ef268be297b6d95b",
     "res_r1_04_rl_dreamerv3_symlog_twohot": "436729f7b6be8ce7f72373efc332a0a366a007d17c53f596596a2e0a516da11a",
@@ -54,14 +53,11 @@
     "res_r2_01_llm_moe_auxfree_multihop": "9178d91a9bdd12ed329aadd22dbe341f88965e85902e46f673ae0e42d7954348",
     "res_r2_02_llm_simpo_dpo_multihop": "cee3a7d8ac0112e380cc052b7687b434a17f39b17b1cbb1e60dda7eac97c10c9",
     "res_r2_03_rl_iql_awr_multihop": "397db0eae3875a7fdf60f10260778e3fffef3ec5b152f3c69d8561b5e0f106b3",
-    "res_r2_04_embodied_ddim_multihop": "bc1208f09b341e4c20b209b0a4ac93bd72569816924b2edcb02806b7e6d6c332",
     "res_r2_05_embodied_vla_tokenizer_multihop": "e84b9979a145a18331b9f4343104df4268770af652760cecb53137b8a9115b78",
     "res_r3_01_llm_grpo_errata_override": "eeff7f7ad8cfb893e8e1fbd238b105f69c3896ddbb2f890ffbef88fd5b150c0b",
     "res_r3_02_llm_h2o_eviction_override": "67668bc46b92cad438cf93a6614c38f62d20a9108ce3cae303346b37d5dc3cf3",
-    "res_r3_03_rl_ppo_errata_override": "1d24a1a79f35fe2239ec867952bdd0372625adf1fd925cbcfa56c81103afcd42",
     "res_r3_04_embodied_diffusion_override": "4e934b2c8000ca340e84a676ae2c05c9a60c792d465505dd1e552123b0b9af5b",
     "res_r3_05_embodied_flow_matching_override": "37807f5702a08406100e97038108b000f58b2007797338c42af76d7fd6a09abe",
-    "res_r4_01_llm_mla_kv_cache_refactor": "fea8851c3e24bf9186764c77cced782b1ff1f25c1f049940b0b8d52173959b91",
     "res_r4_02_llm_rope_cache_integration": "5e443366d711ee70c02ff786e9910177c5e813520ff9c32cb33c2c425eea8388",
     "res_r4_03_rl_cql_trainer_integration": "917ea8253f5ba953870257d79c719476474c2a61d47632cd71f634dc9c2f0330",
     "res_r4_04_rl_sac_nstep_buffer_integration": "780ba3555b590a029edb1256c44358de6dfbca472fd22a2cb254838a40bd998b",
@@ -69,7 +65,6 @@
     "res_r5_01_llm_speculative_decode_repro": "c530e7709d1a3bbeeb870ce2ba5089fbb49009636622259d427645c919159d48",
     "res_r5_02_embodied_se3_safety_repro": "bdec4b943e2e4dc5de8d09dc2664edc90a75682ae544f20348fc15ba252f02a8",
     "res_r5_03_rl_ppo_grid_repro": "5ec770f1a3b747220c938522fc77d4cff88e703be6f499bd817d482bbad1e227",
-    "res_r5_04_rl_dreamer_rssm_repro": "4f550ba37b92dfe75fa204b6ac393a93c7509e20e1a135110f23715ee644dca4",
     "res_r5_05_embodied_diffusion_rollout_repro": "0f6b01f001dc50f708925f20f3993a15a0727ec7d12653ba119e035d90c511a6"
   },
   "harness_sha256": {
@@ -77,5 +72,6 @@
     "grading.py": "5f1c28b3f23339b867b570815fd6b0ca1c63beda51838d53281d62f82f3a1edd",
     "isolated.py": "4f2a90f456a0bfa79adb13b717d719d32b422b02ea8ae6a6f8c5f4ba603fed04",
     "pytest_probe.py": "bbbc3c87c5a688fc316e93959915ed8d33ad5d47e914553cc2d9834f88b59b99"
-  }
+  },
+  "selection": "Matching task fingerprints from 25 recorded attempts"
 }

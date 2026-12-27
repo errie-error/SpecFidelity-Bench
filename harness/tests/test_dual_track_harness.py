@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import time
+import urllib.error
 import urllib.request
 
 import pytest
@@ -79,7 +80,7 @@ def test_http(monkeypatch, tmp_path, prune):
     key = "secret-12345"
     monkeypatch.setenv("CUSTOM_KEY", key)
     adapter = OpenAIMiniAdapter("test", "https://example.org/v1", api_key_env="CUSTOM_KEY",
-                                prune_reasoning_history=prune)
+                                prune_reasoning_history=prune, step_limit=4)
     seen = []
 
     def respond(self, request, timeout):
@@ -109,10 +110,46 @@ def test_http(monkeypatch, tmp_path, prune):
     monkeypatch.setattr(run_mini, "execute", lambda *a, **kw: (0, "/work", None))
     result = adapter.run(None, tmp_path, "test", time.monotonic()+10)
     assert result.error is None
-    assert result.length_stops == 1 and result.exit_status == "Length"
-    assert result.turns == 3 and result.tools == 2 and result.reasoning_tokens == 6
-    assert [m["reasoning_content"] for m in seen[-1] if "reasoning_content" in m] == expected
+    assert result.length_stops == 1 and result.exit_status == "LimitsExceeded"
+    assert result.turns == 4 and result.tools == 3 and result.reasoning_tokens == 8
+    assert [m["reasoning_content"] for m in seen[2] if "reasoning_content" in m] == expected
     assert key not in json.dumps(result.messages) and "thought" not in json.dumps(result.messages)
+
+
+def test_deepseek_protocol_and_retries(monkeypatch):
+    monkeypatch.setenv("TEST_API_KEY", "dummy-key")
+    adapter = OpenAIMiniAdapter("deepseek-flash", "https://api.deepseek.com", api_key_env="TEST_API_KEY")
+    requests = []
+
+    def respond(self, request, timeout):
+        requests.append(json.loads(request.data))
+        if len(requests) < 3:
+            raise urllib.error.HTTPError(request.full_url, 429, "retry", None, None)
+        return io.BytesIO(b"{}")
+
+    monkeypatch.setattr(urllib.request.OpenerDirector, "open", respond)
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    history = [dict(role="assistant", extra={"response": {"id": i}}) for i in (1, 2)]
+    adapter.request(history, {1: "a", 2: "b"}, time.monotonic()+60, {}, urllib.request.HTTPRedirectHandler())
+    assert len(requests) == 3 and requests[0] == requests[1] == requests[2]
+    payload = requests[0]
+    assert [m["reasoning_content"] for m in payload["messages"]] == ["a", "b"]
+    assert payload["thinking"] == {"type": "enabled"}
+    assert payload["reasoning_effort"] == "max" and payload["max_tokens"] == 32768
+
+
+def test_research_archives_cover_current_tasks_once():
+    names = set()
+    for run in ("flash_max_research", "flash_max_checkpoints"):
+        folder = ROOT / "results" / run
+        tasks = {t.name for t in analysis.run_tasks(folder)}
+        assert not names.intersection(tasks)
+        names.update(tasks)
+        summary = analysis.analyze(folder, write=False)
+        stored = analysis.read(folder / "summary.json")
+        for key in ("tasks", "submitted_tasks", "hidden_cases", "checkpoints"):
+            assert stored.get(key) == summary.get(key)
+    assert names == {t.name for t in TASKS if t.name.startswith("res_r")}
 
 
 @pytest.fixture
@@ -182,7 +219,6 @@ def test_legacy(tmp_path, monkeypatch):
     folder = shutil.copytree(ROOT / "results/flash_max", tmp_path / "archive")
     summary = analysis.analyze(folder)
     assert summary["tasks"]["passed"] == 8 and summary["hidden_cases"]["passed"] == 195
-    assert summary["strict_tasks"] == summary["submitted_tasks"]
     assert summary["submitted_tasks"]["passed"] == 0
     for task in analysis.run_tasks(folder):
         path = folder / "per_task" / task.name / "eval_report.json"
@@ -262,12 +298,19 @@ def test_checkpoint_curve(tmp_path, monkeypatch, mini):
 
     def grade(task, ws, *args):
         passed = (ws / "done").exists()
+        (args[0] / "agent_diff.patch").write_text("done" if passed else "")
         return dict(passed=passed, violations=[], hidden_passed=int(passed), hidden_total=1,
                     items={"case": dict(hidden=True, checkpoint="cp1_contract",
                                         outcome="passed" if passed else "failed")})
 
     monkeypatch.setattr(curve, "execute", execute)
     monkeypatch.setattr(curve, "grade", grade)
+    (folder / "agent_diff.patch").write_text("done")
+    (folder / "eval_report.json").write_text(json.dumps(grade(task, tmp_path, tmp_path)))
+    with pytest.raises(ValueError, match="trajectory replay differs"):
+        curve.evaluate_task(task, tmp_path, [2])
+    (tmp_path / "done").touch()
+    (folder / "eval_report.json").write_text(json.dumps(grade(task, tmp_path, tmp_path)))
     curve.main([str(tmp_path), "--turns", "1", "2", "6", "--plots"])
     data = analysis.read(tmp_path / "checkpoint_curve.json")
     assert data["tasks"][0]["first_pass_turn"] == 2
@@ -298,6 +341,11 @@ def test_checkpoint_analysis(tmp_path):
         assert (folder / f"figures/checkpoint_funnel.{ext}").stat().st_size
     cases[1]["outcome"] = "failed"
     assert grading.checkpoint_scores(cases)[1] == 1
+    report.update(passed=False, pytest_exit=1, hidden_passed=report["hidden_passed"] - 1)
+    path.write_text(json.dumps(report))
+    cps = analysis.analyze(folder, write=False)["checkpoints"]
+    assert [cps[k]["tasks"]["passed"] for k in grading.CHECKPOINTS] == [1, 0, 1, 1, 1]
+    assert [cps[k]["cumulative_tasks"]["passed"] for k in grading.CHECKPOINTS] == [1, 0, 0, 0, 0]
 
 
 def test_strict_grade(tmp_path, monkeypatch):

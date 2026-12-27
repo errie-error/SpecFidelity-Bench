@@ -35,18 +35,24 @@ Agent 接收 `prompt.md` 及 `workspace/` 的独立副本。工作区含 `PLAN.m
 
 ## 评分与复现
 
-`harness.run_baseline` 记录 `manifest.json` 的任务 SHA-256 和 `run_config.json` 的运行控制、Python 版本与评测代码指纹。每题的 `per_task/<id>/` 下保存 `trajectory.jsonl`、`agent_diff.patch`、`pytest.log` 和 `eval_report.json`。轨迹末行记录停止原因和用量。额外或受保护文件的违规变动保存在轨迹中，以便离线重建。
+`manifest.json` 记录入选题目和 SHA-256，`run_config.json` 记录运行参数。每题的 `per_task/<id>/` 下保存轨迹（`trajectory.jsonl` 或 `mini.traj.json`）、`agent_diff.patch`、`pytest.log` 和 `eval_report.json`。
 
-- `tasks` 要求最终工作区所有公开和隐藏测试通过、pytest 正常退出、无探针错误且无越界改动。`submitted_tasks` 使用相同分母，分子额外要求 `stop == "Submitted"`。用满步数的 `LimitsExceeded` 仍按最终工作区评分。输出截断时停止并记录 `length_stops`，不执行残缺命令。
+- 主指标 `tasks` 要求最终工作区所有公开和隐藏测试通过、pytest 正常退出、无探针错误且无越界改动。`submitted_tasks` 使用相同分母，分子额外要求 `stop == "Submitted"`。用满步数的 `LimitsExceeded` 按最终工作区评分。截断响应计入 `length_stops` 和调用预算，舍弃该轮命令，按 Agent 的格式错误机制恢复。
 - `hidden_cases` 按隐藏 pytest 用例计数，参数化实例分别计数。诊断、挑战组按用例统计，层级、领域和难度按题统计。未观测的分组显示为空。总耗时包含评分，Agent 耗时单列。
 - 同一题集重复 k 次时，pass@1 为全部题次中通过的比例，pass^k 为连续 k 次均通过的题目比例。执行错误单列并计为失败，需排查后再发布结果。
-- `harness.replay_mini` 核对清单和题目指纹，应用补丁并重新评分，逐项比较补丁和报告。历史 `mini.traj.json` 的违规操作在沙箱内重放。`harness.analyze_results` 检查轨迹、用量和验证集，再生成摘要、分组图与跨运行表。比较时应固定任务清单和预算。命令见 [README](../README.md)。
+- `harness.replay_mini` 核对题目指纹、补丁和逐例判分。`harness.checkpoint_eval` 回放工具操作，核对最终补丁和判分后输出各轮次指标。`harness.analyze_results` 校验轨迹、用量和用例数量。命令见 [README](../README.md)。
+
+### 五阶段检查点
+
+科研检查点题按接口契约、公式忠实度、数值稳定性、组合状态、压力测试分为 CP1–CP5。隐藏测试中的运行时数值警告、复数转换警告及全局 NumPy 随机状态变动计为失败。
+
+每阶段 `assertions` 按用例计，`tasks` 表示该阶段全部用例通过，`cumulative_tasks` 要求从 CP1 到该阶段连续通过。`checkpoint_level` 是连续通过的阶段数。例如只在 CP2 失败时，CP3 可独立通过，累计等级仍为 1。分母只包括设有检查点的题。
 
 ## 交叉复核清单
 
 - [ ] 隐去参考解，独立列出规则优先级、边界、可修改文件与干扰来源。
 - [ ] 逐项检查断言依据与等价实现，确认论文摘录、勘误和实验种子足够复现。
 - [ ] 检查错误变体的失败原因及公开测试，排除偶然崩溃与答案泄漏。
-- [ ] 在独立副本执行 `harness.validate_tasks --task <题号>`，记录版本、指纹和结论。分歧进入[修订记录](revision_log.md)，由另一成员复测。
+- [ ] 在独立副本执行 `harness.validate_tasks --task <题号>`，在 PR 中记录条款、反例和复测结论。
 
 [工程清单](../reports/engineering_manifest.csv) · [工程映射](../reports/engineering_dependencies.csv) · [研究清单](../reports/research_manifest.csv) · [研究映射](../reports/research_dependencies.csv)

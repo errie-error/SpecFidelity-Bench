@@ -5,7 +5,7 @@
     "total": 5,
     "rate": 0.4
   },
-  "strict_tasks": {
+  "submitted_tasks": {
     "passed": 0,
     "total": 5,
     "rate": 0
@@ -100,6 +100,11 @@
         "passed": 4,
         "total": 5,
         "rate": 0.8
+      },
+      "cumulative_tasks": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
       }
     },
     "cp2_fidelity": {
@@ -109,6 +114,11 @@
         "rate": 0.75
       },
       "tasks": {
+        "passed": 3,
+        "total": 5,
+        "rate": 0.6
+      },
+      "cumulative_tasks": {
         "passed": 3,
         "total": 5,
         "rate": 0.6
@@ -124,6 +134,11 @@
         "passed": 3,
         "total": 5,
         "rate": 0.6
+      },
+      "cumulative_tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
       }
     },
     "cp4_coupled": {
@@ -136,6 +151,11 @@
         "passed": 4,
         "total": 5,
         "rate": 0.8
+      },
+      "cumulative_tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
       }
     },
     "cp5_stress": {
@@ -148,6 +168,11 @@
         "passed": 4,
         "total": 5,
         "rate": 0.8
+      },
+      "cumulative_tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
       }
     },
     "mean_checkpoint_level": 2.6
@@ -167,11 +192,6 @@
   "mini_swe_agent": "3.1.0",
   "reasoning_effort": "max",
   "adapter": "openai_mini",
-  "submitted_tasks": {
-    "passed": 0,
-    "total": 5,
-    "rate": 0
-  },
   "efficiency": {
     "prompt_tokens": 5750966,
     "completion_tokens": 425803,
@@ -191,6 +211,11 @@
         "passed": 2,
         "total": 5,
         "rate": 0.4
+      },
+      "submitted_tasks": {
+        "passed": 0,
+        "total": 5,
+        "rate": 0
       },
       "hidden_cases": {
         "passed": 99,
