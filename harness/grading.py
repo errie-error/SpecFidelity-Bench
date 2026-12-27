@@ -33,7 +33,10 @@ def grade(task, ws, dest, meta, config):
             shutil.copyfile(dst, clean / name)
             diff.extend(difflib.unified_diff(src.read_text().splitlines(True),
                         dst.read_text().splitlines(True), "a/"+name, "b/"+name))
-        (dest / "agent_diff.patch").write_text("".join(diff))
+        # difflib omits Git's marker for unterminated final lines.
+        patch = "".join(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
+                        for line in diff)
+        (dest / "agent_diff.patch").write_text(patch)
         code, output, report = execute(clean, hidden=task / "eval",
                                        timeout=config["cpu_timeout_sec"], seed=config["seed"])
         (dest / "pytest.log").write_text(output)

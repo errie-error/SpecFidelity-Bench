@@ -1,5 +1,7 @@
-"""Replay archived engineering patches without making any model calls."""
+"""Replay archived patches on either track without making any model calls."""
 import argparse
+import base64
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
@@ -22,7 +24,23 @@ def replay(task, folder):
     with TemporaryDirectory() as tmp:
         ws = Path(tmp) / "work"
         shutil.copytree(task / "workspace", ws, ignore=IGNORE)
-        if report.get("violations"):
+        events = archived / "trajectory.jsonl"
+        if events.exists() and report.get("violations"):
+            changes = next(e["files"] for e in map(json.loads, events.read_text().splitlines())
+                           if e.get("event") == "violations")
+            if sorted(changes) != report["violations"]:
+                raise ValueError("inconsistent violation snapshot")
+            for name, data in changes.items():
+                if not name or Path(name).is_absolute() or ".." in Path(name).parts:
+                    raise ValueError("invalid snapshot path")
+                if data is None:
+                    (ws / name).unlink()
+            for name, data in changes.items():
+                if data is not None:
+                    path = ws / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(base64.b64decode(data, validate=True))
+        elif report.get("violations"):
             # The diff contains only allowed sources. Rebuild the actual extra
             # files from recorded sandbox actions, without contacting the model.
             trace = read(archived / "mini.traj.json")
@@ -33,7 +51,7 @@ def replay(task, folder):
                     execute(ws, shell=action["command"])
                     if action["command"].strip() == "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT":
                         break
-        elif patch:
+        if patch and (events.exists() or not report.get("violations")):
             subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=ws, input=patch,
                            env={"PATH": "/usr/bin:/bin", "GIT_CEILING_DIRECTORIES": tmp},
                            check=True, timeout=10)

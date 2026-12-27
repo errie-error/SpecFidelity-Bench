@@ -1,33 +1,52 @@
-# 题目格式与评分
+# 双赛道题目格式与评分
 
-每道题位于 `tasks/eng_e<层级>_<领域编号>_<名称>/`。评测时，Agent 接收 `prompt.md`，仅能访问独立的 `workspace/` 副本。
+Track 1 Engineering 使用 `eng_e<层>_<序号>_<名称>`，Track 2 Research 使用 `res_r<层>_<序号>_<名称>`。各赛道每层 5 题，共 50 个独立工作区。工程题每层覆盖五个工程领域，研究题每层从 LLM、RL 和具身智能中选取五个案例。
 
-| 层级 | 评测目标 |
-|---|---|
-| L1 | 从分散的文档中提取边界条件 |
-| L2 | 按优先级处理规范冲突与局部覆盖 |
-| L3 | 遵守接口、异常和资源约束 |
-| L4 | 迁移数据或接口，保持已有行为 |
-| L5 | 跨模块完成业务流程，保证状态一致 |
+| 层级 | 工程 | 研究 |
+|---|---|---|
+| L1 | 汇总分散的边界条件 | 合并正文、附录与参数表 |
+| L2 | 解决优先级与局部覆盖 | 多跳检索并追踪版本演进 |
+| L3 | 遵守接口、异常与资源约束 | 按勘误和覆盖规则兑现契约 |
+| L4 | 迁移接口或数据并保持兼容 | 集成框架，保持已有调用行为 |
+| L5 | 跨模块流程与状态一致性 | 端到端复现微型实验 |
 
-## 单题目录
+## 信息边界
 
-| 路径 | 内容 |
-|---|---|
-| `task_meta.json` | 题号、领域、层级、规范来源、允许修改的文件和复核状态 |
-| `prompt.md` | 任务目标、入口和自测命令 |
-| `workspace/` | `PLAN.md`、`docs/`、`src/` 和 `tests_public/` |
-| `eval/` | 隐藏测试、超时和文件保护配置 |
-| `solution/` | 参考解、测试依据、文档依赖和错误变体 |
+Agent 接收 `prompt.md` 及 `workspace/` 的独立副本。工作区含 `PLAN.md`、`docs/`、`src/`、`tests_public/` 和可选的 `data/`。模型工具离线运行。原生 CLI 可联网，但看不到题库目录。评分器在干净副本中只接收允许修改的源文件，并单独挂载 `eval/`。参考解、条款映射与错误变体位于作者专用的 `solution/`。
 
-## 判分
+`task_meta.json` 记录题号、作者、复核人、版本、领域、难度及文件权限。`source_refs` 给出判分依据，`distractor_refs` 列出可见但不作为判分依据的干扰材料。两者互斥，合并后恰好覆盖 PLAN 和 docs。每份依据通过 `solution/dependencies.json` 对应具体隐藏测试，`traceability.md` 说明断言来源。研究题的论文和仓库链接用于溯源，答题无需外部检索。
 
-公开与隐藏用例全部通过，且只修改允许的文件，记为通过。隐藏用例按主目标标记为 `retrieval`（信息提取）、`core_logic`（核心逻辑）、`plan_contract`（规范契约）或 `regression`（兼容性）。
+## 三道验证门槛
 
-出题自检要求：起始代码通过公开测试且至少一个隐藏断言失败；参考解在两个独立工作区全部通过；每个错误变体通过公开测试，并被指定的隐藏用例拦截。
+先检查矩阵、元数据、受保护文件和离线依赖，再用固定种子和独立副本运行。
 
-## 互审
+1. 起始代码通过全部公开测试，至少一个隐藏断言失败。
+2. 参考解两次通过全部测试，收集到的用例及标签保持一致。
+3. 每题至少三个语法树不同的错误变体，覆盖至少三个目标测试。每个变体通过公开测试，并在指定隐藏测试触发断言或显式失败。导入错误、崩溃和跳过不能充当反例。
 
-先读题面与工作区，写出规则优先级、边界条件和修改范围。再对照 `solution/traceability.md` 检查每条断言的依据，确认等价实现能通过。用 `harness/validate_tasks.py --task <题号>` 复测。
+每个隐藏 pytest 用例只有一个诊断标签。每题至少覆盖两个标签，主标签随层级固定。
 
-[题目清单与指纹](../reports/engineering_manifest.csv) · [规范与测试映射](../reports/engineering_dependencies.csv)
+| 标签 | 测量内容 | 主层级 |
+|---|---|---|
+| retrieval | 分散信息、例外和版本检索 | L1、L2 |
+| core_logic | 算法、数值与状态转换 | L5 |
+| plan_contract | 计划优先级、接口和资源契约 | L3 |
+| regression | 已有行为和兼容性 | L4 |
+
+## 评分与复现
+
+`harness.run_baseline` 记录 `manifest.json` 的任务 SHA-256 和 `run_config.json` 的运行控制、Python 版本与评测代码指纹。每题的 `per_task/<id>/` 下保存 `trajectory.jsonl`、`agent_diff.patch`、`pytest.log` 和 `eval_report.json`。轨迹末行记录停止原因和用量。额外或受保护文件的违规变动保存在轨迹中，以便离线重建。
+
+- `tasks` 要求最终工作区所有公开和隐藏测试通过、pytest 正常退出、无探针错误且无越界改动。`submitted_tasks` 使用相同分母，分子额外要求 `stop == "Submitted"`。用满步数的 `LimitsExceeded` 仍按最终工作区评分。输出截断时停止并记录 `length_stops`，不执行残缺命令。
+- `hidden_cases` 按隐藏 pytest 用例计数，参数化实例分别计数。诊断、挑战组按用例统计，层级、领域和难度按题统计。未观测的分组显示为空。总耗时包含评分，Agent 耗时单列。
+- 同一题集重复 k 次时，pass@1 为全部题次中通过的比例，pass^k 为连续 k 次均通过的题目比例。执行错误单列并计为失败，需排查后再发布结果。
+- `harness.replay_mini` 核对清单和题目指纹，应用补丁并重新评分，逐项比较补丁和报告。历史 `mini.traj.json` 的违规操作在沙箱内重放。`harness.analyze_results` 检查轨迹、用量和验证集，再生成摘要、分组图与跨运行表。比较时应固定任务清单和预算。命令见 [README](../README.md)。
+
+## 交叉复核清单
+
+- [ ] 隐去参考解，独立列出规则优先级、边界、可修改文件与干扰来源。
+- [ ] 逐项检查断言依据与等价实现，确认论文摘录、勘误和实验种子足够复现。
+- [ ] 检查错误变体的失败原因及公开测试，排除偶然崩溃与答案泄漏。
+- [ ] 在独立副本执行 `harness.validate_tasks --task <题号>`，记录版本、指纹和结论。分歧进入[修订记录](revision_log.md)，由另一成员复测。
+
+[工程清单](../reports/engineering_manifest.csv) · [工程映射](../reports/engineering_dependencies.csv) · [研究清单](../reports/research_manifest.csv) · [研究映射](../reports/research_dependencies.csv)

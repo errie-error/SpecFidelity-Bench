@@ -1,0 +1,227 @@
+import csv
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import time
+import urllib.request
+
+import pytest
+
+from harness import analyze_results as analysis, catalog, grading, replay_mini, run_baseline
+from harness.agent_adapters import (GoldenAdapter, StarterAdapter, CLIAgentAdapter,
+                                    OpenAIMiniAdapter, cli_agent)
+from harness.validate_tasks import ROOT, select_tasks, task_digest
+
+TASKS = select_tasks(ROOT / "tasks", "all", None)
+PAIR = [TASKS[0], TASKS[25]]
+
+
+def test_catalog(tmp_path):
+    assert len(TASKS) == 50
+    (tmp_path / "tasks").symlink_to(ROOT / "tasks")
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "docs").mkdir()
+    shutil.copy(ROOT / "reports/all_validation.json", tmp_path / "reports")
+    catalog.render(tmp_path)
+    for track in ("research", "engineering"):
+        for name in (f"docs/{track}_tasks.md", f"reports/{track}_dependencies.csv",
+                     f"reports/{track}_manifest.csv"):
+            assert (tmp_path / name).read_bytes() == (ROOT / name).read_bytes()
+        with (tmp_path / name).open() as f:
+            assert len(list(csv.DictReader(f))) == 25
+    assert analysis.read(tmp_path / "reports/research_validation.json")["passed"] == 25
+    index = (tmp_path / "docs/research_tasks.md").read_text()
+    for task in TASKS[25:]:
+        meta = analysis.read(task / "task_meta.json")
+        assert meta["paper_ref"] in index and meta["reference_repo"] in index
+
+
+def test_references(tmp_path):
+    for task in TASKS:
+        ws = shutil.copytree(task / "workspace", tmp_path / task.name)
+        before = task_digest(ws)
+        assert StarterAdapter().run(task, ws, "", 0).exit_status == "Submitted"
+        assert task_digest(ws) == before
+        result = GoldenAdapter().run(task, ws, "", 0)
+        assert result.turns == 1 and result.prompt_tokens == 0
+        assert task_digest(ws) != before
+
+
+def local_command(argv, workspace, prompt):
+    return [s.replace("/work", str(workspace)).replace("/prompt.md", str(prompt)) for s in argv]
+
+
+def test_cli(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "should-never-appear")
+    monkeypatch.setattr(cli_agent, "sandbox", local_command)
+    ws = shutil.copytree(PAIR[0] / "workspace", tmp_path / "ws")
+    adapter = CLIAgentAdapter("""/usr/bin/python3 -c 'import os,sys,pathlib;
+assert "OPENAI_API_KEY" not in os.environ;
+assert not os.path.exists("eval") and not os.path.exists("solution");
+assert os.getcwd()==sys.argv[2];
+print(open(sys.argv[1]).read());print("err",file=sys.stderr);
+pathlib.Path("src/edited").touch()' {prompt_file} {workspace}""")
+    result = adapter.run(PAIR[0], ws, "hello", time.monotonic()+5)
+    assert result.exit_status == "Submitted" and (ws / "src/edited").exists()
+    assert [m["content"].strip() for m in result.messages] == ["hello", "err"]
+    credential = CLIAgentAdapter("/usr/bin/printenv OPENAI_API_KEY", "OPENAI_API_KEY")
+    event = credential.run(None, ws, "", time.monotonic()+5).messages[0]
+    assert event["content"].strip() == "[REDACTED]"
+    timed = CLIAgentAdapter("/usr/bin/sleep 5").run(None, ws, "", time.monotonic()+.05)
+    assert timed.exit_status == "TimeExceeded"
+
+
+@pytest.mark.parametrize("prune", [True, False])
+def test_http(monkeypatch, tmp_path, prune):
+    key = "secret-12345"
+    monkeypatch.setenv("CUSTOM_KEY", key)
+    adapter = OpenAIMiniAdapter("test", "https://example.org/v1", api_key_env="CUSTOM_KEY",
+                                prune_reasoning_history=prune)
+    seen = []
+
+    def respond(self, request, timeout):
+        assert request.get_header("Authorization") == "Bearer " + key
+        seen.append(json.loads(request.data)["messages"])
+        i = len(seen)
+        msg = dict(role="assistant", content=key, reasoning_content=f"thought{i}",
+                   tool_calls=[dict(id=str(i), type="function", function=dict(
+                       name="bash", arguments=json.dumps({"command": "pwd"})))])
+        choice = dict(message=msg, finish_reason="length" if i == 3 else "tool_calls")
+        return io.BytesIO(json.dumps(dict(id=str(i), model="test", choices=[choice],
+            usage=dict(prompt_tokens=10, completion_tokens=5,
+                       completion_tokens_details=dict(reasoning_tokens=2)))).encode())
+
+    monkeypatch.setattr(urllib.request.OpenerDirector, "open", respond)
+    messages = [dict(role="assistant", extra=dict(response={"id": str(i)})) for i in (1, 2)]
+    adapter.request(messages, {"1": "thought1", "2": "thought2"}, time.monotonic()+5,
+                    {}, urllib.request.HTTPRedirectHandler())
+    expected = ["thought2"] if prune else ["thought1", "thought2"]
+    assert [m["reasoning_content"] for m in seen.pop() if "reasoning_content" in m] == expected
+    # Optional upstream wheel lives in the separate mini venv in developer checkouts.
+    for deps in ROOT.glob(".local/mini_runtime/lib/python*/site-packages"):
+        monkeypatch.syspath_prepend(str(deps))
+    if not importlib.util.find_spec("minisweagent"):
+        return
+    from harness import run_mini
+    monkeypatch.setattr(run_mini, "execute", lambda *a, **kw: (0, "/work", None))
+    result = adapter.run(None, tmp_path, "test", time.monotonic()+10)
+    assert result.error is None
+    assert result.length_stops == 1 and result.exit_status == "Length"
+    assert result.turns == 3 and result.tools == 2 and result.reasoning_tokens == 6
+    assert [m["reasoning_content"] for m in seen[-1] if "reasoning_content" in m] == expected
+    assert key not in json.dumps(result.messages) and "thought" not in json.dumps(result.messages)
+
+
+@pytest.fixture
+def probe(monkeypatch):
+    refs = {r["task_id"]: r["golden_1"] for r in
+            analysis.read(ROOT / "reports/all_validation.json")["tasks"]}
+
+    def execute(ws, *, hidden, **kwargs):
+        ref = refs[hidden.parent.name]
+        items = {f"public{i}": dict(label=None, hidden=False, outcome="passed")
+                 for i in range(ref["public"])}
+        for label, count in ref["labels"].items():
+            for i in range(count):
+                items[f"eval::{label}{i}"] = dict(label=label, hidden=True, outcome="passed")
+        return 0, "ok", json.dumps(dict(items=items, errors=[]))
+
+    monkeypatch.setattr(grading, "execute", execute)
+
+
+def test_trials_analysis_replay(tmp_path, probe):
+    out = tmp_path / "multi"
+    args = ["--adapter", "golden", "--trials", "2", "--output", str(out)]
+    for task in PAIR:
+        args.extend(["--task", task.name])
+    assert run_baseline.main(args) == 0
+    aggregate = analysis.read(out / "summary.json")
+    assert aggregate["pass@1"] == aggregate["pass^k"] == 1
+    first, second = out / "trial_01", out / "trial_02"
+    for task in analysis.run_tasks(first):
+        assert replay_mini.replay(task, first) == task.name
+        dest = first / "per_task" / task.name
+        assert {p.name for p in dest.iterdir()} == {
+            "trajectory.jsonl", "eval_report.json", "pytest.log", "agent_diff.patch"}
+    analysis.main([str(first), "--plots"])
+    summary = analysis.read(first / "summary.json")
+    assert summary["tasks"] == summary["submitted_tasks"] == dict(passed=2, total=2, rate=1)
+    for track in ("engineering", "research"):
+        assert len(summary["track_diagnostics"][track]) == 4
+        assert summary["track_layer"][track]["L1"]["rate"] == 1
+    for name in ("track_layer_pass_rate", "diagnostic_heatmap", "domain_difficulty"):
+        for ext in ("png", "pdf"):
+            assert (first / "figures" / f"{name}.{ext}").stat().st_size > 1000
+    analysis.main(["--compare", str(first), str(second), "--out", str(tmp_path)])
+    for name in ("comparison.csv", "comparison.md", "comparison_table.tex"):
+        assert "golden" in (tmp_path / name).read_text()
+    with pytest.raises(SystemExit):
+        run_baseline.main(args)
+
+
+def test_violation_replay(tmp_path, probe, monkeypatch):
+    monkeypatch.setattr(cli_agent, "sandbox", local_command)
+    task = PAIR[1]
+    report = run_baseline.run(task, CLIAgentAdapter("/usr/bin/touch extra"), tmp_path, 5)
+    assert not report["passed"] and report["violations"] == ["extra"]
+    assert replay_mini.replay(task, tmp_path) == task.name
+
+
+def test_legacy(tmp_path, monkeypatch):
+    folder = shutil.copytree(ROOT / "results/flash_max", tmp_path / "archive")
+    summary = analysis.analyze(folder)
+    assert summary["tasks"]["passed"] == 8 and summary["hidden_cases"]["passed"] == 195
+    assert summary["submitted_tasks"]["passed"] == 0
+    for task in analysis.run_tasks(folder):
+        path = folder / "per_task" / task.name / "eval_report.json"
+        report = analysis.read(path)
+        monkeypatch.setattr(grading, "execute", lambda *a, **kw: (
+            0, "", json.dumps(dict(items=report["items"], errors=[]))))
+        assert replay_mini.replay(task, folder) == task.name
+    report["prompt_tokens"] += 1
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="token accounting"):
+        analysis.analyze(folder)
+
+
+@pytest.mark.skipif(os.getenv("SPECFIDELITY_HOST_TESTS") != "1", reason="requires host namespaces")
+def test_host(tmp_path):
+    task = PAIR[1]
+    result = run_baseline.run(task, GoldenAdapter(), tmp_path / "golden", 30)
+    assert result["passed"]
+    assert not run_baseline.run(task, StarterAdapter(), tmp_path / "starter", 30)["passed"]
+    cli = CLIAgentAdapter("""/usr/bin/python3 -c 'import os;print(os.getcwd())'""")
+    result = cli.run(task, tmp_path / "starter", "", time.monotonic()+10)
+    assert result.messages[0]["content"].strip() == "/work"
+
+
+def test_no_final_newline_and_protected_edit(tmp_path, probe):
+    class Edit(StarterAdapter):
+        def run(self, task_dir, workspace_dir, prompt_text, deadline):
+            target = analysis.read(task_dir / "task_meta.json")["expected_files_modified"][0]
+            (workspace_dir / target).write_text("# no newline")
+            (workspace_dir / "PLAN.md").unlink()
+            return super().run(task_dir, workspace_dir, prompt_text, deadline)
+
+    task = PAIR[0]
+    result = run_baseline.run(task, Edit(), tmp_path, 5)
+    assert result["violations"] == ["PLAN.md"]
+    assert replay_mini.replay(task, tmp_path) == task.name
+
+
+def test_all_tracks_mocked(tmp_path, probe):
+    out = tmp_path / "all"
+    assert run_baseline.main(["--adapter", "golden", "--output", str(out)]) == 0
+    summary = analysis.analyze(out)
+    assert summary["hidden_cases"]["passed"] == 680
+    assert summary["tasks"]["passed"] == 50
+    for track in ("engineering", "research"):
+        assert summary["track"][track]["tasks"]["passed"] == 25
+        assert all(v["total"] == 5 for v in summary["track_layer"][track].values())
+    target = out / "per_task" / PAIR[1].name / "trajectory.jsonl"
+    target.write_text(target.read_text().replace('"turns": 1', '"turns": 2'))
+    with pytest.raises(ValueError, match="inconsistent trajectory"):
+        analysis.analyze(out)
