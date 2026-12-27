@@ -1,0 +1,65 @@
+--- a/src/diffusion.py
++++ b/src/diffusion.py
+@@ -30,3 +30,62 @@
+     def recover(self, noisy, predicted_noise, t):
+         signal, scale = self.coefficients(t)
+         return (noisy - scale * predicted_noise) / signal
++
++
++def enforce_zero_terminal_snr(betas):
++    """Rescale betas so the final cumulative signal is exactly zero."""
++    betas = np.array(betas, dtype=float, copy=True)
++    if betas.ndim != 1 or betas.size < 2:
++        raise ValueError("invalid noise schedule")
++    if not np.all((betas > 0) & (betas < 1)):
++        raise ValueError("invalid noise schedule")
++
++    alpha_bar = np.cumprod(1.0 - betas)
++    root = np.sqrt(alpha_bar)
++    root_0 = root[0]
++    root_last = root[-1]
++    scaled_root = (root - root_last) * root_0 / (root_0 - root_last)
++    alpha = scaled_root ** 2
++    previous = np.concatenate(([1.0], alpha[:-1]))
++    return 1.0 - alpha / previous
++
++
++class ActionDDIM:
++    """Deterministic action DDIM with zero-terminal-SNR v-prediction."""
++
++    def __init__(self, betas, steps, low, high):
++        betas = enforce_zero_terminal_snr(betas)
++        if isinstance(steps, bool) or not isinstance(steps, (int, np.integer)):
++            raise ValueError("invalid number of steps")
++        steps = int(steps)
++        if not 1 <= steps <= len(betas):
++            raise ValueError("invalid number of steps")
++
++        self.betas = betas
++        self.alpha_bar = np.cumprod(1.0 - betas)
++        n = len(betas)
++        self.timesteps = np.array(
++            [int(np.rint(n - j * n / steps)) - 1 for j in range(steps)],
++            dtype=int,
++        )
++        self.steps = steps
++        self.low = np.array(low, dtype=float, copy=True)
++        self.high = np.array(high, dtype=float, copy=True)
++
++    def predict(self, x, v, t):
++        """Return unclipped v-prediction estimates (x0, eps)."""
++        x = np.asarray(x)
++        v = np.asarray(v)
++        a = self.alpha_bar[t]
++        signal = np.sqrt(a)
++        scale = np.sqrt(1.0 - a)
++        x0 = signal * x - scale * v
++        eps = scale * x + signal * v
++        return x0, eps
++
++    def step(self, x, v, t, prev):
++        """Clip x0 per action axis and take one deterministic DDIM step."""
++        x0, eps = self.predict(x, v, t)
++        x0 = np.clip(x0, self.low, self.high)
++        b = 1.0 if prev < 0 else self.alpha_bar[prev]
++        return np.sqrt(b) * x0 + np.sqrt(1.0 - b) * eps

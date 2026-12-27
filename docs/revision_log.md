@@ -66,3 +66,10 @@
 - M2（次要，r1_05）object 数组中 NumPy 复数标量转换时可能丢失虚部。转换前逐元素检查 Python 和 NumPy 复数。test_invalid 对两类标量均使用合法形状 (2, 1)，排除形状错误造成的误通过。
 
 [全量复验](../reports/all_validation.json)通过 50/50 题，已重新生成目录及报告。工程题和 results/flash_max/ 无改动。
+
+## 研究赛道 v1.0 全量实跑、v2.0 严格评分与 5 题强化试点 · 2026-12-26
+
+1. **v1.0 全量 25 题基线实跑（[results/flash_max_research](../results/flash_max_research/summary.json)）**：沿用 Track 1 相同配置（`deepseek-flash`、`reasoning_effort=max`、20 步、600 秒、离线 `bwrap`），最终工作区通过 **22/25 (88.0%)**、严格提交通过 **12/25 (48.0%)**、隐藏用例 **327/331 (98.8%)**，离线回放 **25/25** 复现。失败归因发现 1 例 Type A 规范歧义（`res_r2_04` 未明确标量 `eps` 广播）与 2 例 Type B 模型缺陷（`res_r1_05` 未按调度抛 `ValueError`、`res_r4_01` 缓存 `float16` 位置键提升为 `float64`）。
+2. **v2.0 严格评分与多检查点体系**：新增 `CP1`–`CP5` 五阶段检查点标签、数值警告 (`RuntimeWarning`/`ComplexWarning`) 与全局 NumPy RNG 污染拦截 (`SPECFIDELITY_STRICT_CHECKS=1`)、严格 `Submitted` 门控以及轮次轨迹回放评分器 `harness.checkpoint_eval`。
+3. **5 道 v2.0 强化试点题升级与四轮独立对抗性复审**：每层升级 1 题（`res_r1_01`、`res_r2_04` 18 篇文献库并消除标量 `eps` 歧义、`res_r3_03` 5 层冲突勘误链、`res_r4_01` MLA+YaRN+Sink+逐位快照、`res_r5_04` DreamerV3 想象训练与逐位续训），新增解析梯度/止梯度检验与逐位断点续跑。独立只读复审共定位并闭环 11 项阻断问题、8 项次要问题及复审阶段 1 项批量窗口误杀与 5 项边界细节，最终达到 **0 BLOCKER / 0 MINOR** 签收。
+4. **v2.0 5 题校准实跑（[results/flash_max_v2_pilot](../results/flash_max_v2_pilot/summary.json)）**：同配置下工作区通过率由 v1.0 的 **3/5 (60%)** 降至 **2/5 (40%)**，严格提交通过率由 **2/5 (40%)** 降至 **0/5 (0%)**，隐藏用例由 **67/70 (95.7%)** 降至 **99/126 (78.6%)**，平均推理 token 增加约 **84%**；离线回放 **5/5** 复现。全库维持 **50/50** 通过三道验证门槛（工程 352 隐藏 / 117 变体；研究 387 隐藏 / 146 变体）。

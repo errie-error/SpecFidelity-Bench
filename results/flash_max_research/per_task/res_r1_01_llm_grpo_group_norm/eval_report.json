@@ -1,0 +1,85 @@
+{
+  "task_id": "res_r1_01_llm_grpo_group_norm",
+  "passed": true,
+  "started": "2026-12-26T08:12:34.614011+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 136.219,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 12,
+  "hidden_total": 12,
+  "items": {
+    "tests_public/test_smoke.py::test_pair": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_groups": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_epsilon": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_constant": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_shape": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_clip": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_unfavorable": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_kl": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_clamp": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_mask": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_empty": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_readonly": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_dpo": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 14,
+  "tools": 16,
+  "prompt_tokens": 336407,
+  "completion_tokens": 40918,
+  "reasoning_tokens": 33491,
+  "seconds": 136.399
+}

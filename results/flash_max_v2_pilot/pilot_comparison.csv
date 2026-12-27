@@ -1,0 +1,6 @@
+task_id,v1_workspace_pass,v1_submitted_pass,v1_hidden_passed,v1_hidden_total,v1_stop,v1_turns,v1_reasoning_tokens,v1_agent_seconds,v2_workspace_pass,v2_submitted_pass,v2_hidden_passed,v2_hidden_total,v2_stop,v2_turns,v2_reasoning_tokens,v2_agent_seconds,strict_pass,checkpoint_level,cp1_contract,cp2_fidelity,cp3_stability,cp4_coupled,cp5_stress,warning_violations,rng_violations,first_pass_turn
+res_r1_01_llm_grpo_group_norm,True,True,12,12,Submitted,14,33491,136.219,True,False,26,26,LimitsExceeded,20,53793,267.313,False,5,1.0,1.0,1.0,1.0,1.0,[],[],10
+res_r2_04_embodied_ddim_multihop,False,False,8,10,Submitted,17,35619,150.545,False,False,23,25,LimitsExceeded,20,47744,233.058,False,1,1.0,0.75,1.0,1.0,1.0,[],[],
+res_r3_03_rl_ppo_errata_override,True,True,13,13,Submitted,12,11675,59.407,True,False,22,22,LimitsExceeded,20,73224,335.615,False,5,1.0,1.0,1.0,1.0,1.0,[],[],6
+res_r4_01_llm_mla_kv_cache_refactor,False,False,15,16,Submitted,18,46642,203.944,False,False,5,29,RepeatedFormatError,6,98398,386.149,False,0,0.5,0.0,0.0,0.0,0.0,[],[],
+res_r5_04_rl_dreamer_rssm_repro,True,False,19,19,LimitsExceeded,20,67414,262.939,False,False,23,24,LimitsExceeded,20,85428,373.67,False,2,1.0,1.0,0.75,1.0,1.0,[],[],

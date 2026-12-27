@@ -1,0 +1,100 @@
+{
+  "task_id": "res_r4_02_llm_rope_cache_integration",
+  "passed": true,
+  "started": "2026-12-26T08:20:08.028963+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 197.066,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 15,
+  "hidden_total": 15,
+  "items": {
+    "tests_public/test_smoke.py::test_legacy": {
+      "hidden": false,
+      "label": null,
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_sinks": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_relative": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_raw": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_gain": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_ramp": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_query": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_window": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_invalid": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_scale": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_shift": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stress_reorder": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_rope": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_gqa": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_mha": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_legacy_cache": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 22,
+  "prompt_tokens": 875458,
+  "completion_tokens": 61362,
+  "reasoning_tokens": 49325,
+  "seconds": 197.299
+}

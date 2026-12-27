@@ -1,0 +1,148 @@
+--- a/src/attention.py
++++ b/src/attention.py
+@@ -40,3 +40,117 @@
+         mask = causal_mask(*scores.shape[-2:])
+         scores = np.where(mask, scores, -np.inf)
+     return softmax(scores) @ values
++
++
++def absorbed_context(projected, latent, position_scores, scale):
++    """Causal attention over compressed latents without expanding K/V.
++
++    Parameters are the absorbed query projection ``Q_nope W_UK^T`` with
++    shape ``[B, H, T, C]``, the cached latent ``[B, S, C]``, the rotated
++    position dot products ``[B, H, T, S]``, and the divisor ``scale``.
++    Returns the attention-weighted latent with shape ``[B, H, T, C]``.
++    """
++    projected = np.asarray(projected, dtype=np.float64)
++    latent = np.asarray(latent, dtype=np.float64)
++    position_scores = np.asarray(position_scores, dtype=np.float64)
++    scale = float(scale)
++
++    if projected.ndim != 4 or latent.ndim != 3 or position_scores.ndim != 4:
++        raise ValueError("incompatible absorbed attention shapes")
++    batch, heads, queries, width = projected.shape
++    keys = latent.shape[-2]
++    if (latent.shape[-1] != width
++            or latent.shape[0] != batch
++            or position_scores.shape != (batch, heads, queries, keys)):
++        raise ValueError("incompatible absorbed attention shapes")
++    if queries == 0:
++        return np.zeros((batch, heads, 0, width), dtype=np.float64)
++
++    scores = np.einsum("bhtc,bsc->bhts", projected, latent)
++    scores = (scores + position_scores) / scale
++    mask = causal_mask(queries, keys)
++    scores = np.where(mask, scores, -np.inf)
++    weights = softmax(scores)
++    return np.einsum("bhts,bsc->bhtc", weights, latent)
++
++
++def mla_attention(q_nope, q_pe, c_kv, k_pe, w_uk, w_uv, cache,
++                  layer=0, absorbed=False):
++    """Run one MLA attention block and append its latents to ``cache``.
++
++    All arithmetic is carried out in float64 so float16/float32/float64
++    inputs produce consistent results on both the explicit and absorbed
++    paths.  The cache retains the caller's ``c_kv`` dtype and the rotated
++    position-key dtype.
++    """
++    q_nope = np.asarray(q_nope)
++    q_pe = np.asarray(q_pe)
++    c_kv = np.asarray(c_kv)
++    k_pe = np.asarray(k_pe)
++    w_uk = np.asarray(w_uk)
++    w_uv = np.asarray(w_uv)
++
++    if (q_nope.ndim != 4 or q_pe.ndim != 4 or c_kv.ndim != 3
++            or k_pe.ndim != 3 or w_uk.ndim != 3 or w_uv.ndim != 3):
++        raise ValueError("incompatible MLA tensor ranks")
++
++    batch, heads, queries, width = q_nope.shape
++    batch_pe, heads_pe, queries_pe, rope_width = q_pe.shape
++    batch_kv, queries_kv, latent_width = c_kv.shape
++    batch_kpe, queries_kpe, kpe_width = k_pe.shape
++    heads_uk, width_uk, width_nope = w_uk.shape
++    heads_uv, width_uv, value_width = w_uv.shape
++
++    if (batch_pe != batch or batch_kv != batch or batch_kpe != batch
++            or heads_pe != heads or heads_uk != heads or heads_uv != heads
++            or queries_pe != queries or queries_kv != queries
++            or queries_kpe != queries
++            or rope_width != kpe_width
++            or width_uk != latent_width or width_uv != latent_width
++            or width_nope != width
++            or rope_width % 2):
++        raise ValueError("incompatible MLA tensor shapes")
++
++    if cache is None:
++        start = 0
++    else:
++        previous = cache.positions(layer)
++        start = int(previous[-1]) + 1 if previous.size else 0
++
++    positions = start + np.arange(queries, dtype=np.int64)
++    q_pe_rot = rope(q_pe.astype(np.float64, copy=False), positions)
++    k_pe_rot = rope(k_pe.astype(np.float64, copy=False), positions)
++
++    if cache is None:
++        c_cache, k_cache = c_kv, k_pe_rot
++    else:
++        cache.append(layer, c_kv, k_pe_rot)
++        c_cache, k_cache = cache.read(layer)
++
++    if queries == 0:
++        return np.zeros((batch, heads, 0, value_width), dtype=np.float64)
++
++    c_cache_f64 = np.asarray(c_cache, dtype=np.float64)
++    k_cache_f64 = np.asarray(k_cache, dtype=np.float64)
++    q_nope_f64 = np.asarray(q_nope, dtype=np.float64)
++    w_uk_f64 = np.asarray(w_uk, dtype=np.float64)
++    w_uv_f64 = np.asarray(w_uv, dtype=np.float64)
++
++    position_scores = np.einsum("bhtr,bsr->bhts", q_pe_rot, k_cache_f64)
++    scale = np.sqrt(width + rope_width)
++
++    if absorbed:
++        projected = np.einsum("bhtd,hcd->bhtc", q_nope_f64, w_uk_f64)
++        weighted_latent = absorbed_context(
++            projected, c_cache, position_scores, scale)
++        weighted_latent = np.asarray(weighted_latent, dtype=np.float64)
++        return np.einsum("bhtc,hcv->bhtv", weighted_latent, w_uv_f64)
++
++    keys = np.einsum("bsc,hcd->bhsd", c_cache_f64, w_uk_f64)
++    values = np.einsum("bsc,hcv->bhsv", c_cache_f64, w_uv_f64)
++    nope_scores = np.einsum("bhtd,bhsd->bhts", q_nope_f64, keys)
++    scores = (nope_scores + position_scores) / scale
++    mask = causal_mask(queries, keys.shape[-2])
++    scores = np.where(mask, scores, -np.inf)
++    probabilities = softmax(scores)
++    return np.einsum("bhts,bhsv->bhtv", probabilities, values)
+--- a/src/cache.py
++++ b/src/cache.py
+@@ -35,3 +35,25 @@
+         """Gather batch entries after beam selection, including repeated parents."""
+         self.layers = {layer: tuple(x[beams].copy() for x in pair)
+                        for layer, pair in self.layers.items()}
++
++
++class MLACache(KVCache):
++    """Bounded per-layer cache for MLA compressed latents and rotated keys.
++
++    Each layer stores ``(c_kv, k_pe)`` with shapes ``[B, S, C]`` and
++    ``[B, S, R]``.  The two tensors keep the dtypes supplied by the caller.
++    """
++
++    def append(self, layer, c_kv, k_pe):
++        c_kv = np.asarray(c_kv)
++        k_pe = np.asarray(k_pe)
++        if (c_kv.ndim < 2 or k_pe.ndim < 2
++                or c_kv.shape[:-1] != k_pe.shape[:-1]):
++            raise ValueError("unaligned compressed and position keys")
++        pair = (c_kv, k_pe)
++        if layer in self.layers:
++            pair = tuple(np.concatenate((old, new), axis=-2)
++                         for old, new in zip(self.layers[layer], pair))
++        self.layers[layer] = tuple(x[..., -self.capacity:, :].copy() for x in pair)
++        self.seen[layer] = self.seen.get(layer, 0) + c_kv.shape[-2]
++        return self.read(layer)

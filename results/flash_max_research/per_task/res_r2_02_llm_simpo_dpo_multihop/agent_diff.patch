@@ -1,0 +1,78 @@
+--- a/src/alignment.py
++++ b/src/alignment.py
+@@ -7,6 +7,75 @@
+     margin = np.asarray(chosen) - np.asarray(rejected)
+     return float(np.logaddexp(0, -beta * margin).mean())
+ 
++
++def _masked_logp_sums_and_counts(logp, mask):
++    """Return per-pair sums over valid tokens and their counts."""
++    logp = np.asarray(logp, dtype=float)
++    mask = np.asarray(mask, dtype=bool)
++    if logp.shape != mask.shape:
++        raise ValueError("logp and mask must have the same shape")
++    if logp.ndim == 0:
++        logp = logp.reshape(1, 1)
++        mask = mask.reshape(1, 1)
++    elif logp.ndim == 1:
++        logp = logp.reshape(1, -1)
++        mask = mask.reshape(1, -1)
++    else:
++        logp = logp.reshape(-1, logp.shape[-1])
++        mask = mask.reshape(-1, mask.shape[-1])
++    counts = mask.sum(axis=-1)
++    # Select before summing so NaN values at masked-out positions are ignored.
++    sums = np.where(mask, logp, 0.0).sum(axis=-1)
++    return sums, counts
++
++
++def compute_simpo_loss(chosen_logp, rejected_logp, chosen_mask, rejected_mask,
++                       beta=2.0, gamma_beta_ratio=0.5, label_smoothing=0.0):
++    """Mean cDPO loss over pairs using SimPO's reference-free reward.
++
++    Each response score is the mean log-probability over its valid tokens.
++    The reward is ``beta * score`` and the target margin is
++    ``beta * gamma_beta_ratio``.  A pair is ignored when either side has no
++    valid tokens; if no valid pairs remain, the loss is zero.
++    """
++    try:
++        smoothing = float(label_smoothing)
++    except (TypeError, ValueError) as exc:
++        raise ValueError("label_smoothing must be in [0, 1]") from exc
++    if not 0.0 <= smoothing <= 1.0:
++        raise ValueError("label_smoothing must be in [0, 1]")
++
++    chosen = np.asarray(chosen_logp, dtype=float)
++    rejected = np.asarray(rejected_logp, dtype=float)
++    chosen_mask = np.asarray(chosen_mask, dtype=bool)
++    rejected_mask = np.asarray(rejected_mask, dtype=bool)
++
++    if chosen.shape != chosen_mask.shape:
++        raise ValueError("chosen_logp and chosen_mask must have the same shape")
++    if rejected.shape != rejected_mask.shape:
++        raise ValueError("rejected_logp and rejected_mask must have the same shape")
++    if chosen.ndim != rejected.ndim:
++        raise ValueError("chosen and rejected inputs must have matching ranks")
++    if chosen.ndim > 0 and chosen.shape[:-1] != rejected.shape[:-1]:
++        raise ValueError("chosen and rejected batch shapes must match")
++
++    chosen_sums, chosen_counts = _masked_logp_sums_and_counts(chosen, chosen_mask)
++    rejected_sums, rejected_counts = _masked_logp_sums_and_counts(
++        rejected, rejected_mask
++    )
++
++    valid = (chosen_counts > 0) & (rejected_counts > 0)
++    if not np.any(valid):
++        return 0.0
++
++    chosen_scores = chosen_sums[valid] / chosen_counts[valid]
++    rejected_scores = rejected_sums[valid] / rejected_counts[valid]
++
++    logits = beta * (chosen_scores - rejected_scores)
++    margin = logits - beta * gamma_beta_ratio
++    losses = ((1.0 - smoothing) * np.logaddexp(0.0, -margin)
++              + smoothing * np.logaddexp(0.0, margin))
++    return float(losses.mean())
+ 
+ 
+ def group_advantages(rewards, group_size):

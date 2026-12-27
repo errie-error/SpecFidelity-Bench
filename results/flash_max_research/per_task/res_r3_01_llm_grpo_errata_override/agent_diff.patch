@@ -1,0 +1,153 @@
+--- a/src/alignment.py
++++ b/src/alignment.py
+@@ -8,14 +8,145 @@
+     return float(np.logaddexp(0, -beta * margin).mean())
+ 
+ 
++def _validate_group_size(group_size, batch_size):
++    if isinstance(group_size, (bool, np.bool_)):
++        raise ValueError("group_size must be a positive integer")
++    if not isinstance(group_size, (int, np.integer)):
++        raise ValueError("group_size must be a positive integer")
++    group_size = int(group_size)
++    if group_size <= 0:
++        raise ValueError("group_size must be a positive integer")
++    if batch_size % group_size != 0:
++        raise ValueError("group_size must divide the batch size")
++    return group_size
++
++
++def _finite_vector(values, name):
++    try:
++        arr = np.asarray(values)
++    except (TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a finite 1D vector") from exc
++    if (arr.ndim != 1 or arr.dtype.kind not in "biuf"
++            or np.iscomplexobj(arr)):
++        raise ValueError(f"{name} must be a finite 1D vector")
++    arr = arr.astype(float, copy=False)
++    if not np.all(np.isfinite(arr)):
++        raise ValueError(f"{name} must contain only finite values")
++    return arr
++
++
++def _log_matrix(values, name):
++    try:
++        arr = np.asarray(values)
++    except (TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a 2D numeric array") from exc
++    if (arr.ndim != 2 or arr.dtype.kind not in "biuf"
++            or np.iscomplexobj(arr)):
++        raise ValueError(f"{name} must be a 2D numeric array")
++    return arr.astype(float, copy=False)
++
++
++def _validate_coefficient(value, name):
++    if isinstance(value, (bool, np.bool_)):
++        raise ValueError(f"{name} must be a finite nonnegative scalar")
++    try:
++        arr = np.asarray(value)
++    except (TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a finite nonnegative scalar") from exc
++    if arr.ndim != 0 or arr.dtype.kind not in "iuf":
++        raise ValueError(f"{name} must be a finite nonnegative scalar")
++    value = float(arr)
++    if not np.isfinite(value) or value < 0:
++        raise ValueError(f"{name} must be a finite nonnegative scalar")
++    return value
++
+ 
+ def group_advantages(rewards, group_size):
+-    rewards = np.asarray(rewards, dtype=float)
+-    return (rewards - rewards.mean()) / (rewards.std() + 1e-8)
++    """Return group-centered advantages, preserving the input shape."""
++    rewards = _finite_vector(rewards, "rewards")
++    group_size = _validate_group_size(group_size, rewards.shape[0])
++    if rewards.size == 0:
++        return rewards.copy()
++
++    grouped = rewards.reshape(-1, group_size)
++    # Shift by one element first so identical rewards center to exact zero
++    # (rather than to floating-point mean-rounding noise).
++    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
++        shifted = grouped - grouped[:, :1]
++        centered = shifted - shifted.mean(axis=1, keepdims=True)
++    if np.all(np.isfinite(centered)):
++        return centered.reshape(rewards.shape)
++
++    # Fallback for extreme magnitudes where the shifted sum overflows.
++    scale = np.max(np.abs(grouped), axis=1, keepdims=True)
++    safe_scale = np.where(scale > 0, scale, 1.0)
++    normalized = grouped / safe_scale
++    centered = (normalized - normalized.mean(axis=1, keepdims=True)) * safe_scale
++    return centered.reshape(rewards.shape)
+ 
+ 
+ def compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask,
+-                      group_size, clip_eps=0.2, beta=0.04):
++                      group_size, eps_low=0.2, eps_high=0.28, beta=0.04):
++    """Compute the errata-corrected GRPO loss over valid response tokens."""
++    logp = _log_matrix(logp, "logp")
++    old_logp = _log_matrix(old_logp, "old_logp")
++    ref_logp = _log_matrix(ref_logp, "ref_logp")
++    if logp.shape != old_logp.shape or logp.shape != ref_logp.shape:
++        raise ValueError("log probability matrices must have the same shape")
++
++    try:
++        mask = np.asarray(response_mask)
++    except (TypeError, ValueError) as exc:
++        raise ValueError("response_mask must be a boolean array") from exc
++    if mask.dtype != bool:
++        raise ValueError("response_mask must be a boolean array")
++    if mask.shape != logp.shape:
++        raise ValueError("response_mask must match the log probability shape")
++
++    rewards = _finite_vector(rewards, "rewards")
++    if rewards.shape[0] != logp.shape[0]:
++        raise ValueError("rewards length must match the batch size")
++    group_size = _validate_group_size(group_size, logp.shape[0])
++
++    eps_low = _validate_coefficient(eps_low, "eps_low")
++    eps_high = _validate_coefficient(eps_high, "eps_high")
++    beta = _validate_coefficient(beta, "beta")
++
++    # Masked-out entries may contain arbitrary non-finite values; only valid
++    # positions are constrained and only they enter the calculation.
++    if np.any(mask):
++        for values, name in ((logp, "logp"), (old_logp, "old_logp"),
++                             (ref_logp, "ref_logp")):
++            if not np.all(np.isfinite(values[mask])):
++                raise ValueError(f"valid {name} entries must be finite")
++
++    valid_count = int(np.count_nonzero(mask))
++    if valid_count == 0:
++        return 0.0
++
+     advantages = group_advantages(rewards, group_size)
+-    ratio = np.exp(logp - old_logp)
+-    return float(-(advantages[:, None] * ratio).mean())
++    token_advantages = np.broadcast_to(
++        advantages[:, None], logp.shape
++    )[mask]
++
++    valid_logp = logp[mask]
++    valid_old_logp = old_logp[mask]
++    valid_ref_logp = ref_logp[mask]
++
++    # k1 is the signed KL estimate log(pi / pi_ref).  A zero-advantage token
++    # skips the probability ratio entirely, so an overflowing ratio cannot
++    # create inf * 0 = nan; its KL contribution is still included.
++    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
++        kl = valid_logp - valid_ref_logp
++        surrogate = np.zeros(valid_count, dtype=float)
++        active = token_advantages != 0.0
++        if np.any(active):
++            active_advantages = token_advantages[active]
++            ratio = np.exp(valid_logp[active] - valid_old_logp[active])
++            clipped = np.clip(ratio, 1.0 - eps_low, 1.0 + eps_high)
++            surrogate[active] = np.minimum(
++                ratio * active_advantages,
++                clipped * active_advantages,
++            )
++        total_loss = np.sum(beta * kl - surrogate)
++    return float(total_loss / valid_count)

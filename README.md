@@ -5,11 +5,17 @@
 | 赛道 | 领域 | 公开用例 | 隐藏用例 | 拦截的错误变体 |
 |---|---|---:|---:|---:|
 | [Track 1 · Engineering](docs/engineering_tasks.md) | 模型网关、实验追踪、混合检索、DAG 调度、策略管理 | 65 | 352 | 117 |
-| [Track 2 · Research](docs/research_tasks.md) | 大语言模型、强化学习、具身智能 | 25 | 328 | 124 |
+| [Track 2 · Research](docs/research_tasks.md) | 大语言模型、强化学习、具身智能（含 5 道 v2.0 强化试点题） | 25 | 387 | 146 |
 
 [评分规范](docs/benchmark_spec.md) · [50 题自检报告](reports/all_validation.json) · [修订记录](docs/revision_log.md) · [分工](docs/contributions.md)
 
-[Flash Max 历史实跑](results/flash_max/summary.json)仅覆盖工程 L4 的 5 题和 L5 的 3 题。8 题均在用满 20 次调用时停止。最终工作区通过 8/8 题、195/195 个隐藏用例，显式提交通过 0/8 题。该结果不能代表完整题库。
+### 归档实跑结果（`deepseek-flash` · `reasoning_effort=max` · `mini-SWE-agent==3.1.0`）
+
+| 归档目录 | 范围 | 最终工作区通过 | 严格提交通过 (`Submitted`) | 隐藏用例通过 | 说明 |
+|---|---|---:|---:|---:|---|
+| [results/flash_max](results/flash_max/summary.json) | Track 1 工程 L4 5 题 + L5 3 题 | 8/8 (100.0%) | 0/8 (0.0%) | 195/195 (100.0%) | 8 题均用满 20 步 (`LimitsExceeded`)；离线回放 8/8 一致 |
+| [results/flash_max_research](results/flash_max_research/summary.json) | Track 2 研究全量 25 题（v1.0 基线） | 22/25 (88.0%) | 12/25 (48.0%) | 327/331 (98.8%) | v2.0 升级前全量基线与轮次曲线 (`checkpoint_curve.json`) |
+| [results/flash_max_v2_pilot](results/flash_max_v2_pilot/summary.json) | Track 2 5 道 v2.0 强化试点题（每层 1 题） | 2/5 (40.0%) | 0/5 (0.0%) | 99/126 (78.6%) | CP1–CP5 严格评分、零警告/零全局 RNG 约束；离线回放 5/5 一致 |
 
 ## 安装与自检
 
@@ -34,6 +40,8 @@ python3.12 -m venv .venv
 .venv/bin/python -m harness.run_baseline --adapter starter --output .local/starter
 .venv/bin/python -m harness.replay_mini .local/golden
 .venv/bin/python -m harness.replay_mini results/flash_max
+.venv/bin/python -m harness.replay_mini results/flash_max_v2_pilot
+.venv/bin/python -m harness.checkpoint_eval results/flash_max_v2_pilot --turns 6 10 15 20 --plots --jobs 5
 .venv/bin/python -m harness.analyze_results .local/golden --plots
 .venv/bin/python -m harness.analyze_results --compare .local/golden .local/starter --out .local/paper
 cp -r results/flash_max .local/flash_copy

@@ -1,0 +1,344 @@
+--- a/src/advantages.py
++++ b/src/advantages.py
+@@ -11,11 +11,104 @@
+     return out
+ 
+ 
+-
+ def compute_gae(rewards, values, terminated, truncated, terminal_values,
+                 valid, gamma=0.99, lam=0.95):
+-    delta = rewards + gamma * values[1:] - values[:-1]
+-    return discounted_returns(delta, gamma * lam)
++    """Compute generalized advantage estimates along the time axis.
++
++    ``rewards`` (and the boolean/terminal arrays) may be shaped ``[T]`` or
++    ``[T, N]``.  ``values`` always carries one extra bootstrap step, i.e. its
++    first dimension is ``T + 1``.  Invalid entries produce zero advantages and
++    break the advantage carry for their stream.
++    """
++    rewards_arr = np.asarray(rewards, dtype=float)
++    if rewards_arr.ndim not in (1, 2):
++        raise ValueError("rewards must be shaped [T] or [T, N]")
++
++    squeeze = rewards_arr.ndim == 1
++    time_steps = rewards_arr.shape[0]
++    if squeeze:
++        rewards_2d = rewards_arr[:, None]
++        n_streams = 1
++    else:
++        rewards_2d = rewards_arr
++        n_streams = rewards_arr.shape[1]
++
++    values_arr = np.asarray(values, dtype=float)
++    if values_arr.ndim == 0 or values_arr.shape[0] != time_steps + 1:
++        raise ValueError("values must contain one extra tail step")
++
++    if squeeze:
++        if values_arr.ndim == 2 and values_arr.shape[1] == 1:
++            values_arr = values_arr[:, 0]
++        if values_arr.ndim != 1:
++            raise ValueError("values shape is incompatible with rewards")
++        values_2d = values_arr[:, None]
++    else:
++        if values_arr.ndim == 1:
++            values_2d = np.broadcast_to(values_arr[:, None],
++                                        (time_steps + 1, n_streams))
++        elif values_arr.shape == (time_steps + 1, n_streams):
++            values_2d = values_arr
++        else:
++            raise ValueError("values shape is incompatible with rewards")
++
++    def _time_major(array, dtype, name):
++        arr = np.asarray(array, dtype=dtype)
++        if arr.ndim == 0:
++            if squeeze:
++                return np.full((time_steps, 1), arr, dtype=dtype)
++            return np.broadcast_to(arr.reshape(1, 1), (time_steps, n_streams))
++        if squeeze:
++            if arr.ndim == 2 and arr.shape[1] == 1:
++                arr = arr[:, 0]
++            if arr.ndim != 1 or arr.shape[0] != time_steps:
++                raise ValueError(f"{name} shape is incompatible with rewards")
++            return arr[:, None]
++        if arr.ndim == 1:
++            if arr.shape[0] == time_steps:
++                return np.broadcast_to(arr[:, None],
++                                       (time_steps, n_streams))
++            if arr.shape[0] == 1:
++                return np.broadcast_to(arr.reshape(1, 1),
++                                       (time_steps, n_streams))
++            raise ValueError(f"{name} shape is incompatible with rewards")
++        if arr.shape == (time_steps, n_streams):
++            return arr
++        raise ValueError(f"{name} shape is incompatible with rewards")
++
++    terminated_2d = _time_major(terminated, bool, "terminated")
++    truncated_2d = _time_major(truncated, bool, "truncated")
++    terminal_2d = _time_major(terminal_values, float, "terminal_values")
++    valid_2d = _time_major(valid, bool, "valid")
++
++    advantages = np.empty((time_steps, n_streams), dtype=float)
++    next_advantage = np.zeros(n_streams, dtype=float)
++
++    for t in range(time_steps - 1, -1, -1):
++        term_t = terminated_2d[t]
++        trunc_t = truncated_2d[t]
++        valid_t = valid_2d[t]
++
++        # A terminal transition has priority over a simultaneous truncation.
++        # Truncated transitions bootstrap from the supplied true successor
++        # value; ordinary transitions bootstrap from V[t + 1].
++        boot = np.where(trunc_t, terminal_2d[t], values_2d[t + 1])
++        boot = np.where(term_t, 0.0, boot)
++
++        delta = rewards_2d[t] + gamma * boot - values_2d[t]
++        boundary = term_t | trunc_t
++        adv_t = np.where(boundary, delta, delta + gamma * lam * next_advantage)
++        adv_t = np.where(valid_t, adv_t, 0.0)
++
++        advantages[t] = adv_t
++        # Invalid entries clear the recursion for this stream.  At a valid
++        # boundary, the boundary transition's own advantage still feeds the
++        # preceding in-episode transition.
++        next_advantage = np.where(valid_t, adv_t, 0.0)
++
++    if squeeze:
++        return advantages[:, 0]
++    return advantages
+ 
+ 
+ def normalize_advantages(advantages, valid):
+--- a/src/losses.py
++++ b/src/losses.py
+@@ -34,3 +34,70 @@
+ 
+ def conservative_loss(q, actions):
+     return behavior_cloning(q, actions)
++
++
++def ppo_gradients(logits, actions, old, adv, values, returns,
++                  clip=.2, max_norm=.1):
++    """Per-row PPO/value gradients, KL, and joint L2 norm clipping.
++
++    The objective is the mean PPO clipped surrogate loss plus the mean
++    half-squared value error.  Gradients therefore include the actual batch
++    size divisor.  The two gradient arrays are then jointly rescaled so their
++    concatenated L2 norm is at most ``max_norm``.  A ratio exactly at a clip
++    boundary keeps the unclipped branch gradient.
++    """
++    logits_arr = np.asarray(logits, dtype=float)
++    if logits_arr.ndim != 2:
++        raise ValueError("logits must be shaped [B, K]")
++    batch_size = logits_arr.shape[0]
++
++    actions_arr = np.asarray(actions, dtype=int).reshape(-1)
++    old_arr = np.asarray(old, dtype=float).reshape(-1)
++    adv_arr = np.asarray(adv, dtype=float).reshape(-1)
++    values_arr = np.asarray(values, dtype=float).reshape(-1)
++    returns_arr = np.asarray(returns, dtype=float).reshape(-1)
++
++    if batch_size == 0:
++        return (np.zeros_like(logits_arr), np.zeros(0, dtype=float), 0.0)
++
++    for name, arr in (("actions", actions_arr), ("old", old_arr),
++                      ("adv", adv_arr), ("values", values_arr),
++                      ("returns", returns_arr)):
++        if arr.shape[0] != batch_size:
++            raise ValueError(f"{name} must have length batch_size")
++
++    all_logp = log_probs(logits_arr)
++    probabilities = np.exp(all_logp)
++    rows = np.arange(batch_size)
++    logp = all_logp[rows, actions_arr]
++
++    log_ratio = logp - old_arr
++    ratio = np.exp(log_ratio)
++
++    # The clipped surrogate has zero derivative only strictly outside the
++    # trust region in the direction that increases the clipped loss.  Keep
++    # the unclipped gradient at the boundary itself (with a tiny roundoff
++    # allowance so an exactly-on-boundary ratio is not misclassified).
++    lower = 1.0 - clip
++    upper = 1.0 + clip
++    boundary_tol = 1e-12
++    clipped_out = (((adv_arr > 0) & (ratio > upper + boundary_tol))
++                  | ((adv_arr < 0) & (ratio < lower - boundary_tol)))
++    active = ~clipped_out
++    surrogate_grad_logp = adv_arr * ratio * active
++
++    one_hot = np.zeros_like(probabilities)
++    one_hot[rows, actions_arr] = 1.0
++    logits_grad = (-surrogate_grad_logp / batch_size)[:, None] * (
++        one_hot - probabilities)
++    value_grad = (values_arr - returns_arr) / batch_size
++
++    norm = np.sqrt(np.sum(logits_grad * logits_grad)
++                   + np.sum(value_grad * value_grad))
++    if max_norm is not None and norm > 0.0 and norm > max_norm:
++        scale = max_norm / norm
++        logits_grad = logits_grad * scale
++        value_grad = value_grad * scale
++
++    kl = float(np.mean(ratio - 1.0 - log_ratio))
++    return logits_grad, value_grad, kl
+--- a/src/trainer.py
++++ b/src/trainer.py
+@@ -1,7 +1,10 @@
+ """Single-environment rollouts and tabular Q updates."""
+ import numpy as np
+ 
++from .advantages import compute_gae
+ from .buffers import Transition
++from .envs import Grid
++from .losses import log_probs, ppo_gradients
+ 
+ 
+ def rollout(env, policy, steps):
+@@ -39,3 +42,147 @@
+         if len(buffer) >= batch_size:
+             update(table, buffer.sample(batch_size))
+     return table
++
++
++# Grid(2, 3) constants from the experiment protocol.
++_GRID_SIZE = 2
++_GRID_HORIZON = 3
++_GRID_STATES = 4
++_GRID_GOAL = 3
++
++
++def _grid_index(state):
++    """Encode a Grid(2, 3) position as 2*x + y."""
++    pos = np.asarray(state)
++    return 2 * int(pos[0]) + int(pos[1])
++
++
++def _softmax(logits):
++    shifted = np.asarray(logits, dtype=float)
++    shifted = shifted - shifted.max()
++    exponentials = np.exp(shifted)
++    return exponentials / exponentials.sum()
++
++
++def _grid_next_table():
++    moves = Grid.moves
++    table = np.empty((_GRID_STATES, len(moves)), dtype=int)
++    for state in range(_GRID_STATES):
++        x, y = divmod(state, _GRID_SIZE)  # state = 2*x + y
++        for action in range(len(moves)):
++            nx = int(np.clip(x + moves[action, 0], 0, _GRID_SIZE - 1))
++            ny = int(np.clip(y + moves[action, 1], 0, _GRID_SIZE - 1))
++            table[state, action] = 2 * nx + ny
++    return table
++
++
++_GRID_NEXT = _grid_next_table()
++
++
++def grid_return(policy):
++    """Exact three-step reach probability from the origin under a linear policy.
++
++    ``policy`` is a ``[4, 4]`` matrix whose rows are action logits for each
++    one-hot encoded Grid(2, 3) position.  The goal is absorbing with value 1.
++    """
++    policy_arr = np.asarray(policy, dtype=float)
++    probabilities = np.exp(log_probs(policy_arr))
++    value = np.zeros(_GRID_STATES, dtype=float)
++    value[_GRID_GOAL] = 1.0
++    for _ in range(_GRID_HORIZON):
++        next_value = np.empty(_GRID_STATES, dtype=float)
++        next_value[_GRID_GOAL] = 1.0
++        for state in range(_GRID_STATES):
++            if state == _GRID_GOAL:
++                continue
++            next_value[state] = np.sum(
++                probabilities[state] * value[_GRID_NEXT[state]])
++        value = next_value
++    return float(value[0])
++
++
++def train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16,
++               rate=.6, max_norm=.1, target_kl=.03):
++    """Run small-batch PPO on Grid(2, 3) and return learned parameters/logs."""
++    rng = np.random.default_rng(seed)
++    policy = np.zeros((_GRID_STATES, _GRID_STATES), dtype=float)
++    value = np.zeros(_GRID_STATES, dtype=float)
++    env = Grid(_GRID_SIZE, _GRID_HORIZON)
++
++    history = [grid_return(policy)]
++    counts = []
++    diagnostics = []
++
++    for _ in range(rounds):
++        def sample_policy(state):
++            state_id = _grid_index(state)
++            return int(rng.choice(4, p=_softmax(policy[state_id])))
++
++        transitions = list(rollout(env, sample_policy, steps))
++        time_steps = len(transitions)
++
++        if time_steps == 0:
++            counts.append(0)
++            diagnostics.append([])
++            history.append(grid_return(policy))
++            continue
++
++        state_ids = np.array([_grid_index(item.state)
++                              for item in transitions], dtype=int)
++        next_ids = np.array([_grid_index(item.next_state)
++                             for item in transitions], dtype=int)
++        actions = np.array([item.action for item in transitions], dtype=int)
++        rewards = np.array([item.reward for item in transitions], dtype=float)
++        terminated = np.array([item.terminated for item in transitions],
++                              dtype=bool)
++        truncated = np.array([item.truncated for item in transitions],
++                             dtype=bool)
++        valid = np.ones(time_steps, dtype=bool)
++
++        old_logp_all = log_probs(policy[state_ids])
++        old_logp = old_logp_all[np.arange(time_steps), actions]
++        old_values = value[state_ids]
++        successor_values = value[next_ids]
++
++        # The tail value is the value prediction at the actual successor of
++        # the final transition, not the next rollout state after a reset.
++        values_for_gae = np.append(old_values, successor_values[-1])
++        advantages = compute_gae(
++            rewards, values_for_gae, terminated, truncated,
++            successor_values, valid)
++        returns = old_values + advantages
++
++        round_kls = []
++        updates = 0
++        stop_round = False
++
++        for _epoch in range(epochs):
++            order = rng.permutation(time_steps)
++            for start in range(0, time_steps, batch_size):
++                batch = order[start:start + batch_size]
++                logits_batch = policy[state_ids[batch]]
++                logits_grad, value_grad, kl = ppo_gradients(
++                    logits_batch, actions[batch], old_logp[batch],
++                    advantages[batch], value[state_ids[batch]],
++                    returns[batch], max_norm=max_norm)
++
++                round_kls.append(float(kl))
++                if kl > target_kl:
++                    stop_round = True
++                    break
++
++                batch_states = state_ids[batch]
++                for state_id in np.unique(batch_states):
++                    rows = batch_states == state_id
++                    policy[state_id] -= rate * logits_grad[rows].sum(axis=0)
++                    value[state_id] -= rate * value_grad[rows].sum()
++                updates += 1
++
++            if stop_round:
++                break
++
++        counts.append(updates)
++        diagnostics.append(round_kls)
++        history.append(grid_return(policy))
++
++    return policy, value, history, counts, diagnostics

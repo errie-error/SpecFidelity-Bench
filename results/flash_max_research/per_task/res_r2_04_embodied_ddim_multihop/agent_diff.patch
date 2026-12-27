@@ -1,0 +1,169 @@
+--- a/src/diffusion.py
++++ b/src/diffusion.py
+@@ -1,4 +1,7 @@
+-"""Forward diffusion of batched action trajectories."""
++"""Forward diffusion and DDIM action scheduling."""
++import math
++import operator
++
+ import numpy as np
+ 
+ 
+@@ -30,3 +33,157 @@
+     def recover(self, noisy, predicted_noise, t):
+         signal, scale = self.coefficients(t)
+         return (noisy - scale * predicted_noise) / signal
++
++
++class DDIMActionScheduler(Diffusion):
++    """DDIM reverse scheduler for batched action trajectories.
++
++    ``steps`` is the length of the cosine training schedule and
++    ``inference_steps`` is the number of sparse reverse steps.  The training
++    schedule arrays and the sparse reverse timestep order are exposed as
++    ``betas``, ``alpha_bar`` and ``timesteps``.
++    """
++
++    def __init__(self, steps, inference_steps, clip_sample=False):
++        steps = self._positive_index(steps, "steps")
++        inference_steps = self._positive_index(inference_steps, "inference_steps")
++        if inference_steps > steps:
++            raise ValueError("inference_steps must not exceed steps")
++
++        self.steps = steps
++        self.inference_steps = inference_steps
++        self.clip_sample = bool(clip_sample)
++
++        self.betas = np.asarray(cosine_schedule(steps), dtype=float)
++        self.alpha_bar = np.cumprod(1.0 - self.betas)
++        # Keep the base-class coefficient array in sync with alpha_bar.
++        self.power = self.alpha_bar
++
++        step_ratio = steps // inference_steps
++        self.timesteps = (
++            np.arange(inference_steps, dtype=np.int64) * step_ratio
++        )[::-1].copy()
++
++    @staticmethod
++    def _positive_index(value, name):
++        if isinstance(value, (bool, np.bool_)):
++            raise ValueError(f"{name} must be a positive integer")
++        try:
++            result = operator.index(value)
++        except TypeError as exc:
++            raise ValueError(f"{name} must be a positive integer") from exc
++        if result < 1:
++            raise ValueError(f"{name} must be a positive integer")
++        return int(result)
++
++    @staticmethod
++    def _index(value, name):
++        if isinstance(value, (bool, np.bool_)):
++            raise ValueError(f"{name} must be an integer")
++        try:
++            return int(operator.index(value))
++        except TypeError as exc:
++            raise ValueError(f"{name} must be an integer") from exc
++
++    def step(self, x, eps, t, prev, eta=0., z=None):
++        """Perform one explicit DDIM reverse step.
++
++        Parameters
++        ----------
++        x, eps : array-like
++            Current noisy action trajectory and predicted noise, with the same
++            shape.
++        t : int
++            Current training-schedule index into ``alpha_bar``.
++        prev : int
++            Previous/noisier schedule index.  A negative value selects
++            ``b = 1`` and therefore the clean prediction as the endpoint.
++        eta : float
++            Stochasticity in ``[0, 1]``.  When non-zero, the caller must supply
++            ``z``; no random numbers are drawn internally.
++        z : array-like, optional
++            Caller-provided noise with the same shape as ``x``.
++
++        Returns
++        -------
++        ndarray
++            A newly allocated array with the same shape as ``x``.
++        """
++        x = np.array(x, dtype=float, copy=True)
++        eps = np.asarray(eps, dtype=float)
++        if eps.shape != x.shape:
++            raise ValueError("eps must have the same shape as x")
++
++        t = self._index(t, "t")
++        prev = self._index(prev, "prev")
++        if t < 0 or t >= self.steps:
++            raise ValueError("t is outside the training schedule")
++        if prev >= self.steps:
++            raise ValueError("prev is outside the training schedule")
++
++        eta_value = float(eta)
++        if eta_value != 0.0:
++            if z is None:
++                raise ValueError("z must be provided when eta is non-zero")
++            noise = np.asarray(z, dtype=float)
++            if noise.shape != x.shape:
++                raise ValueError("z must have the same shape as x")
++        else:
++            noise = None
++
++        a = float(self.alpha_bar[t])
++        b = 1.0 if prev < 0 else float(self.alpha_bar[prev])
++
++        sqrt_a = math.sqrt(a)
++        sqrt_one_minus_a = math.sqrt(1.0 - a)
++
++        # DDIM clean prediction (D1).
++        x0 = (x - sqrt_one_minus_a * eps) / sqrt_a
++
++        # Optional clipping also enables use_clipped_model_output: recompute
++        # the epsilon direction from the clipped clean prediction (S2).
++        if self.clip_sample:
++            x0 = np.clip(x0, -1.0, 1.0)
++            eps = (x - sqrt_a * x0) / sqrt_one_minus_a
++
++        if eta_value == 0.0:
++            sigma = 0.0
++        else:
++            variance_scale = (1.0 - b) / (1.0 - a)
++            reverse_ratio = 1.0 - a / b
++            sigma = (
++                eta_value
++                * math.sqrt(max(0.0, variance_scale))
++                * math.sqrt(max(0.0, reverse_ratio))
++            )
++
++        # D2: deterministic part; the stochastic term is omitted for eta == 0.
++        output = (
++            math.sqrt(b) * x0
++            + math.sqrt(max(0.0, 1.0 - b - sigma * sigma)) * eps
++        )
++        if sigma != 0.0:
++            output = output + sigma * noise
++        return np.asarray(output, dtype=float)
++
++    def execute(self, chunk, To, Ta):
++        """Copy the ``Ta``-row rolling execution window from ``chunk``.
++
++        ``chunk`` has shape ``(..., Tp, D)``.  The current frame corresponds
++        to index ``To - 1`` and the returned array contains rows
++        ``[To - 1, To - 1 + Ta)`` along the ``Tp`` axis.  The returned array
++        never shares memory with ``chunk``.
++        """
++        chunk = np.asarray(chunk)
++        if chunk.ndim < 2:
++            raise ValueError("chunk must have shape (..., Tp, D)")
++
++        To = self._positive_index(To, "To")
++        Ta = self._positive_index(Ta, "Ta")
++
++        Tp = chunk.shape[-2]
++        start = To - 1
++        stop = start + Ta
++        if stop > Tp:
++            raise ValueError("execution window exceeds chunk length")
++        return chunk[..., start:stop, :].copy()

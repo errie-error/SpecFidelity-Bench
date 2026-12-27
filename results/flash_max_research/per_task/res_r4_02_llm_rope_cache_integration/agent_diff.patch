@@ -1,0 +1,149 @@
+--- a/src/attention.py
++++ b/src/attention.py
+@@ -24,6 +24,41 @@
+     return np.stack((a * c - b * s, a * s + b * c), axis=-1).reshape(x.shape)
+ 
+ 
++def _yarn_frequencies(width, scale, original_max_position, base,
++                      beta_fast, beta_slow):
++    """NTK-by-parts frequencies for YaRN."""
++    index = np.arange(0, width // 2, dtype=float)
++    frequency = base ** (-2.0 * index / width)
++
++    denom = 2.0 * np.log(base)
++
++    def correction_dim(beta):
++        return width * np.log(original_max_position / (2.0 * np.pi * beta)) / denom
++
++    low = max(0, int(np.floor(correction_dim(beta_fast))))
++    high = min(width - 1, int(np.ceil(correction_dim(beta_slow))))
++    ramp = np.clip((index - low) / max(high - low, 0.001), 0.0, 1.0)
++    gamma = 1.0 - ramp
++    return (1.0 - gamma) * frequency / scale + gamma * frequency
++
++
++def yarn_rope(x, positions, scale, original_max_position=4096,
++              base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None):
++    """Rotate even/odd pairs with YaRN NTK-by-parts frequencies and gain."""
++    x = np.asarray(x)
++    width = x.shape[-1]
++    if width % 2:
++        raise ValueError("RoPE requires pairs")
++    frequencies = _yarn_frequencies(
++        width, scale, original_max_position, base, beta_fast, beta_slow)
++    angle = np.asarray(positions)[..., None] * frequencies
++    c, s = np.cos(angle), np.sin(angle)
++    a, b = x[..., ::2], x[..., 1::2]
++    rotated = np.stack((a * c - b * s, a * s + b * c), axis=-1).reshape(x.shape)
++    gain = 1.0 + 0.1 * np.log(scale) if mscale is None else mscale
++    return rotated * gain
++
++
+ def causal_mask(queries, keys):
+     """Queries correspond to the last positions in the cache."""
+     return np.arange(keys) <= np.arange(keys - queries, keys)[:, None]
+@@ -40,3 +75,36 @@
+         mask = causal_mask(*scores.shape[-2:])
+         scores = np.where(mask, scores, -np.inf)
+     return softmax(scores) @ values
++
++
++def decode_step(q, k, v, cache, layer=0, original_max_position=4096):
++    """Append one K/V step and attend using dynamically scaled YaRN RoPE."""
++    q = np.asarray(q)
++    k = np.asarray(k)
++    v = np.asarray(v)
++
++    cache.append(layer, k, v)
++    keys, values = cache.read(layer)
++
++    relative_positions = getattr(cache, "relative_positions", None)
++    if callable(relative_positions):
++        positions = np.asarray(relative_positions(layer))
++    else:
++        positions = np.asarray(cache.positions(layer))
++
++    seen = getattr(cache, "seen", None)
++    if isinstance(seen, dict) and layer in seen:
++        total = int(seen[layer])
++    elif positions.size:
++        total = int(positions[-1]) + 1
++    else:
++        total = int(keys.shape[-2])
++
++    scale = max(1.0, total / original_max_position)
++    query_position = positions[-1] if positions.size else np.asarray(0)
++
++    rotated_q = yarn_rope(q, query_position, scale,
++                          original_max_position=original_max_position)
++    rotated_k = yarn_rope(keys, positions, scale,
++                          original_max_position=original_max_position)
++    return attention(rotated_q, rotated_k, values, causal=True)
+--- a/src/cache.py
++++ b/src/cache.py
+@@ -35,3 +35,65 @@
+         """Gather batch entries after beam selection, including repeated parents."""
+         self.layers = {layer: tuple(x[beams].copy() for x in pair)
+                        for layer, pair in self.layers.items()}
++
++
++class SinkKVCache(KVCache):
++    """Keep the earliest sink tokens and a recent sliding window per layer."""
++
++    def __init__(self, sink_size, window_size):
++        if sink_size < 0:
++            raise ValueError("sink_size must be non-negative")
++        if window_size < 1:
++            raise ValueError("window_size must be positive")
++        self.sink_size = sink_size
++        self.window_size = window_size
++        self.capacity = sink_size + window_size
++        self.clear()
++
++    def _retained_positions(self, end):
++        if end <= 0:
++            return np.empty(0, dtype=int)
++        sink_end = min(end, self.sink_size)
++        window_start = max(0, end - self.window_size)
++        if sink_end >= window_start:
++            return np.arange(end, dtype=int)
++        return np.concatenate((
++            np.arange(sink_end, dtype=int),
++            np.arange(window_start, end, dtype=int),
++        ))
++
++    def positions(self, layer):
++        return self._retained_positions(self.seen.get(layer, 0))
++
++    def relative_positions(self, layer):
++        return np.arange(self.positions(layer).size, dtype=int)
++
++    def append(self, layer, keys, values):
++        keys = np.asarray(keys)
++        values = np.asarray(values)
++        if keys.shape[:-1] != values.shape[:-1]:
++            raise ValueError("unaligned keys and values")
++
++        old_total = self.seen.get(layer, 0)
++        new_total = old_total + keys.shape[-2]
++        retained = self._retained_positions(new_total)
++
++        if layer in self.layers:
++            old_keys, old_values = self.layers[layer]
++            old_positions = self._retained_positions(old_total)
++            block_positions = np.arange(old_total, new_total, dtype=int)
++            combined_positions = np.concatenate((old_positions, block_positions))
++            combined_keys = np.concatenate((old_keys, keys), axis=-2)
++            combined_values = np.concatenate((old_values, values), axis=-2)
++        else:
++            combined_positions = np.arange(new_total, dtype=int)
++            combined_keys = keys
++            combined_values = values
++
++        keep = np.isin(combined_positions, retained)
++        self.layers[layer] = (
++            combined_keys[..., keep, :].copy(),
++            combined_values[..., keep, :].copy(),
++        )
++        self.seen[layer] = new_total
++        return self.read(layer)

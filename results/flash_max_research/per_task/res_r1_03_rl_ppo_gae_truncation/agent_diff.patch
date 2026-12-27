@@ -1,0 +1,67 @@
+--- a/src/advantages.py
++++ b/src/advantages.py
+@@ -3,20 +3,57 @@
+ 
+ 
+ def discounted_returns(rewards, gamma=0.99, bootstrap=0.):
+-    out = np.zeros_like(rewards, dtype=float)
+-    carry = bootstrap
+-    for t in reversed(range(len(out))):
++    rewards = np.asarray(rewards, dtype=float)
++    out = np.zeros(rewards.shape, dtype=float)
++    carry = np.asarray(bootstrap, dtype=float)
++    for t in range(rewards.shape[0] - 1, -1, -1):
+         carry = rewards[t] + gamma * carry
+         out[t] = carry
+     return out
+ 
+ 
+-
+ def compute_gae(rewards, values, terminated, truncated, terminal_values,
+                 valid, gamma=0.99, lam=0.95):
+-    delta = rewards + gamma * values[1:] - values[:-1]
+-    return discounted_returns(delta, gamma * lam)
++    rewards = np.asarray(rewards, dtype=float)
++    values = np.asarray(values, dtype=float)
++    terminated = np.asarray(terminated, dtype=bool)
++    truncated = np.asarray(truncated, dtype=bool)
++    terminal_values = np.asarray(terminal_values, dtype=float)
++    valid = np.asarray(valid, dtype=bool)
++
++    advantages = np.zeros(rewards.shape, dtype=float)
++    next_advantage = np.zeros(rewards.shape[1:], dtype=float)
++    gamma_lam = gamma * lam
++
++    for t in range(rewards.shape[0] - 1, -1, -1):
++        next_value = np.where(
++            terminated[t],
++            0.0,
++            np.where(truncated[t], terminal_values[t], values[t + 1]),
++        )
++        delta = rewards[t] + gamma * next_value - values[t]
++        advantage = delta + gamma_lam * next_advantage
++        advantage = np.where(terminated[t] | truncated[t], delta, advantage)
++        advantage = np.where(valid[t], advantage, 0.0)
++        advantages[t] = advantage
++        next_advantage = advantage
++    return advantages
+ 
+ 
+ def normalize_advantages(advantages, valid):
+-    return (advantages - advantages.mean()) / (advantages.std() + 1e-5)
++    advantages = np.asarray(advantages)
++    valid = np.asarray(valid, dtype=bool)
++    normalized = np.zeros(advantages.shape, dtype=float)
++    if valid.size == 0 or not np.any(valid):
++        return normalized
++
++    selected = advantages[valid].astype(float, copy=False)
++    if selected.size == 1 or np.all(selected == selected[0]):
++        return normalized
++
++    std = selected.std(ddof=0)
++    if std == 0.0:
++        return normalized
++
++    normalized[valid] = (selected - selected.mean()) / (std + 1e-8)
++    return normalized

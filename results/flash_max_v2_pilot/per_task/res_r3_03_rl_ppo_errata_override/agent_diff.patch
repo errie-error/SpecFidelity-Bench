@@ -1,0 +1,320 @@
+--- a/src/losses.py
++++ b/src/losses.py
+@@ -34,3 +34,317 @@
+ 
+ def conservative_loss(q, actions):
+     return behavior_cloning(q, actions)
++
++
++# Numerical guards for the double-precision extreme-input contract.
++_LOG_RATIO_SATURATION = 700.0
++_SPO_QUADRATIC_RATIO_LIMIT = float(np.exp(340.0))
++_POLICY_MODES = ("dual_clip", "spo")
++
++
++def _finite_real_scalar(name, value, *, allow_none=False):
++    """Validate and return a finite real scalar as a Python float."""
++    if value is None:
++        if allow_none:
++            return None
++        raise ValueError(f"{name} must be a finite real scalar")
++    if isinstance(value, (bool, np.bool_)):
++        raise ValueError(f"{name} must be a finite real scalar")
++    try:
++        arr = np.asarray(value)
++    except Exception as exc:
++        raise ValueError(f"{name} must be a finite real scalar") from exc
++    if arr.ndim != 0 or arr.dtype.kind not in ("i", "u", "f"):
++        raise ValueError(f"{name} must be a finite real scalar")
++    try:
++        scalar = float(arr)
++    except (TypeError, ValueError, OverflowError) as exc:
++        raise ValueError(f"{name} must be a finite real scalar") from exc
++    if not np.isfinite(scalar):
++        raise ValueError(f"{name} must be a finite real scalar")
++    return scalar
++
++
++def _strictly_positive_scalar(name, value):
++    scalar = _finite_real_scalar(name, value)
++    if not scalar > 0.0:
++        raise ValueError(f"{name} must be strictly positive")
++    return scalar
++
++
++def _real_array(name, value):
++    """Convert a real-valued array-like to float64 without touching its values."""
++    try:
++        raw = np.asarray(value)
++    except Exception as exc:
++        raise ValueError(f"{name} must be a real-valued array") from exc
++    if raw.dtype.kind == "c":
++        raise ValueError(f"{name} must be a real-valued array")
++    if raw.dtype.kind not in ("b", "i", "u", "f"):
++        raise ValueError(f"{name} must be a real-valued array")
++    try:
++        return np.asarray(raw, dtype=np.float64)
++    except (TypeError, ValueError, OverflowError) as exc:
++        raise ValueError(f"{name} must be a real-valued array") from exc
++
++
++def _boolean_array(name, value):
++    """Validate that an array-like carries a genuine boolean dtype."""
++    try:
++        raw = np.asarray(value)
++    except Exception as exc:
++        raise ValueError(f"{name} must have boolean dtype") from exc
++    if raw.dtype.kind != "b":
++        raise ValueError(f"{name} must have boolean dtype")
++    return raw
++
++
++def _validate_hyperparameters(clip_eps, dual_clip, rho_bar, policy_mode,
++                              vf_coef, ent_coef, huber_delta):
++    clip_eps = _strictly_positive_scalar("clip_eps", clip_eps)
++    dual_clip = _finite_real_scalar("dual_clip", dual_clip)
++    if not dual_clip > 1.0:
++        raise ValueError("dual_clip must be strictly greater than one")
++    vf_coef = _finite_real_scalar("vf_coef", vf_coef)
++    ent_coef = _finite_real_scalar("ent_coef", ent_coef)
++    huber_delta = _strictly_positive_scalar("huber_delta", huber_delta)
++    rho_bar = _finite_real_scalar("rho_bar", rho_bar, allow_none=True)
++    if rho_bar is not None and rho_bar < 1.0 + clip_eps:
++        raise ValueError("rho_bar must be at least 1 + clip_eps")
++    if not isinstance(policy_mode, str) or policy_mode not in _POLICY_MODES:
++        raise ValueError("policy_mode must be 'dual_clip' or 'spo'")
++    return clip_eps, dual_clip, rho_bar, policy_mode, vf_coef, ent_coef, huber_delta
++
++
++def _errata_core(logp, old_logp, advantages, values, returns, valid,
++                 entropies, clip_eps, dual_clip, rho_bar, policy_mode,
++                 vf_coef, ent_coef, huber_delta):
++    """Shared implementation for the errata objectives and compatibility shim."""
++    (clip_eps, dual_clip, rho_bar, policy_mode, vf_coef, ent_coef,
++     huber_delta) = _validate_hyperparameters(
++        clip_eps, dual_clip, rho_bar, policy_mode, vf_coef, ent_coef,
++        huber_delta)
++
++    logp_arr = _real_array("logp", logp)
++    old_arr = _real_array("old_logp", old_logp)
++    adv_arr = _real_array("advantages", advantages)
++    values_arr = _real_array("values", values)
++    returns_arr = _real_array("returns", returns)
++    valid_arr = _boolean_array("valid", valid)
++
++    shape = logp_arr.shape
++    if old_arr.shape != shape:
++        raise ValueError("all input arrays must have identical shapes")
++    if adv_arr.shape != shape:
++        raise ValueError("all input arrays must have identical shapes")
++    if values_arr.shape != shape:
++        raise ValueError("all input arrays must have identical shapes")
++    if returns_arr.shape != shape:
++        raise ValueError("all input arrays must have identical shapes")
++    if valid_arr.shape != shape:
++        raise ValueError("all input arrays must have identical shapes")
++
++    ent_arr = None
++    if entropies is not None:
++        ent_arr = _real_array("entropies", entropies)
++        if ent_arr.shape != shape:
++            raise ValueError("all input arrays must have identical shapes")
++
++    valid_flat = valid_arr.reshape(-1)
++    count = int(np.count_nonzero(valid_flat))
++    if count == 0:
++        d_logp = np.zeros(shape, dtype=np.float64)
++        d_values = np.zeros(shape, dtype=np.float64)
++        metrics = {
++            "policy_loss": 0.0,
++            "value_loss": 0.0,
++            "approx_kl": 0.0,
++            "clip_frac": 0.0,
++            "dual_clip_frac": 0.0,
++            "valid_count": 0,
++        }
++        return 0.0, d_logp, d_values, metrics, 0.0
++
++    idx = np.flatnonzero(valid_flat)
++    logp_valid = logp_arr.reshape(-1)[idx]
++    old_valid = old_arr.reshape(-1)[idx]
++    adv_valid = adv_arr.reshape(-1)[idx]
++    values_valid = values_arr.reshape(-1)[idx]
++    returns_valid = returns_arr.reshape(-1)[idx]
++    if ent_arr is not None:
++        entropy_valid = ent_arr.reshape(-1)[idx]
++    else:
++        entropy_valid = None
++
++    inv_n = 1.0 / float(count)
++
++    # Value regression: plain-unit Huber loss with no old-value clipping or
++    # batch normalisation.
++    residual = values_valid - returns_valid
++    clipped_residual = np.clip(residual, -huber_delta, huber_delta)
++    huber = clipped_residual * (residual - 0.5 * clipped_residual)
++    value_loss_stat = float(np.sum(huber * inv_n))
++    value_grad_valid = clipped_residual * (vf_coef * inv_n)
++
++    if entropy_valid is not None:
++        entropy_mean = float(np.sum(entropy_valid * inv_n))
++    else:
++        entropy_mean = 0.0
++
++    # Policy terms are evaluated only for valid positions with non-zero
++    # advantage.  Zero-advantage cells intentionally skip d = x - b and exp.
++    policy_returns_valid = np.zeros(count, dtype=np.float64)
++    policy_grad_valid = np.zeros(count, dtype=np.float64)
++    kl_valid = np.zeros(count, dtype=np.float64)
++    clip_valid = np.zeros(count, dtype=bool)
++    dual_clip_valid = np.zeros(count, dtype=bool)
++
++    nonzero = adv_valid != 0.0
++    if np.any(nonzero):
++        x = logp_valid[nonzero]
++        b = old_valid[nonzero]
++        adv = adv_valid[nonzero]
++
++        d = x - b
++        d_sat = np.minimum(d, _LOG_RATIO_SATURATION)
++        raw_ratio = np.exp(d_sat)
++        # Saturating the log ratio is a constant extension beyond 700.
++        saturation_cap = d > _LOG_RATIO_SATURATION
++
++        if policy_mode == "spo":
++            if rho_bar is not None:
++                z = np.minimum(raw_ratio, rho_bar)
++                ratio_capped = saturation_cap | (raw_ratio > rho_bar)
++                # The quadratic form has an additional safety bound.  In the
++                # specified experiments a finite rho_bar is far below it; this
++                # guard only prevents overflow for otherwise unrepresentable
++                # finite configurations.
++                over_quadratic_limit = z > _SPO_QUADRATIC_RATIO_LIMIT
++                if np.any(over_quadratic_limit):
++                    z = np.minimum(z, _SPO_QUADRATIC_RATIO_LIMIT)
++                    ratio_capped = ratio_capped | over_quadratic_limit
++            else:
++                z = np.minimum(raw_ratio, _SPO_QUADRATIC_RATIO_LIMIT)
++                ratio_capped = (saturation_cap
++                                | (raw_ratio > _SPO_QUADRATIC_RATIO_LIMIT))
++        else:
++            if rho_bar is not None:
++                z = np.minimum(raw_ratio, rho_bar)
++                ratio_capped = saturation_cap | (raw_ratio > rho_bar)
++            else:
++                z = raw_ratio
++                ratio_capped = saturation_cap
++
++        lower = 1.0 - clip_eps
++        upper = 1.0 + clip_eps
++
++        if policy_mode == "dual_clip":
++            positive = adv > 0.0
++            negative = adv < 0.0
++
++            policy_returns = np.zeros_like(adv)
++            policy_returns[positive] = (
++                adv[positive] * np.minimum(z[positive], upper))
++            policy_returns[negative] = (
++                adv[negative]
++                * np.minimum(np.maximum(z[negative], lower), dual_clip))
++
++            # One-sided derivatives at every junction:
++            #   A > 0, z <= 1 + eps  -> -z A / N
++            #   A < 0, 1 - eps <= z <= c -> -z A / N
++            # An active ratio cap makes z locally constant and hence zeroes
++            # the derivative even when z sits on one of those inclusive ends.
++            grad = np.zeros_like(adv)
++            pos_active = (positive & ~ratio_capped
++                          & (z <= upper))
++            grad[pos_active] = (-(z[pos_active] * adv[pos_active])
++                                * inv_n)
++            neg_active = (negative & ~ratio_capped
++                          & (z >= lower) & (z <= dual_clip))
++            grad[neg_active] = (-(z[neg_active] * adv[neg_active])
++                                * inv_n)
++
++            dual_flags = (adv < 0.0) & (z > dual_clip)
++        else:
++            abs_adv_over_eps = np.abs(adv) / clip_eps
++            policy_returns = (
++                z * adv
++                - 0.5 * abs_adv_over_eps * (z - 1.0) ** 2)
++
++            # SPO derivative from v3, retained on both sides of the
++            # 1 +/- clip_eps neighbourhood.  A ratio cap still zeroes it.
++            d_s_dz = adv - abs_adv_over_eps * (z - 1.0)
++            grad = np.where(~ratio_capped,
++                            -(z * d_s_dz) * inv_n,
++                            0.0)
++            dual_flags = np.zeros_like(adv, dtype=bool)
++
++        # Diagnostics use the raw (pre-rho_bar) ratio, but only for A != 0.
++        kl = np.expm1(d_sat) - d
++        clip_flags = (z < lower) | (z > upper)
++
++        policy_returns_valid[nonzero] = policy_returns
++        policy_grad_valid[nonzero] = grad
++        kl_valid[nonzero] = kl
++        clip_valid[nonzero] = clip_flags
++        dual_clip_valid[nonzero] = dual_flags
++
++    policy_loss_stat = -float(np.sum(policy_returns_valid * inv_n))
++    approx_kl_stat = float(np.sum(kl_valid * inv_n))
++    clip_frac_stat = float(np.count_nonzero(clip_valid)) * inv_n
++    dual_clip_frac_stat = float(np.count_nonzero(dual_clip_valid)) * inv_n
++
++    d_logp_flat = np.zeros(logp_arr.size, dtype=np.float64)
++    d_values_flat = np.zeros(values_arr.size, dtype=np.float64)
++    d_logp_flat[idx] = policy_grad_valid
++    d_values_flat[idx] = value_grad_valid
++    d_logp = d_logp_flat.reshape(shape)
++    d_values = d_values_flat.reshape(shape)
++
++    total_loss = (policy_loss_stat + vf_coef * value_loss_stat
++                  - ent_coef * entropy_mean)
++    metrics = {
++        "policy_loss": policy_loss_stat,
++        "value_loss": value_loss_stat,
++        "approx_kl": approx_kl_stat,
++        "clip_frac": clip_frac_stat,
++        "dual_clip_frac": dual_clip_frac_stat,
++        "valid_count": count,
++    }
++    return total_loss, d_logp, d_values, metrics, entropy_mean
++
++
++def ppo_errata_loss_and_grad(logp, old_logp, advantages, values, returns, valid,
++                             entropies=None, clip_eps=0.2, dual_clip=3.0,
++                             rho_bar=None, policy_mode="dual_clip", vf_coef=0.5,
++                             ent_coef=0.01, huber_delta=1.0):
++    total_loss, d_logp, d_values, metrics, _ = _errata_core(
++        logp, old_logp, advantages, values, returns, valid, entropies,
++        clip_eps, dual_clip, rho_bar, policy_mode, vf_coef, ent_coef,
++        huber_delta)
++    return total_loss, d_logp, d_values, metrics
++
++
++def ppo_errata_loss(logp, old_logp, advantages, values, returns, valid,
++                    entropies=None, clip_eps=0.2, dual_clip=3.0,
++                    rho_bar=None, policy_mode="dual_clip", vf_coef=0.5,
++                    ent_coef=0.01, huber_delta=1.0):
++    total_loss, _, _, metrics, _ = _errata_core(
++        logp, old_logp, advantages, values, returns, valid, entropies,
++        clip_eps, dual_clip, rho_bar, policy_mode, vf_coef, ent_coef,
++        huber_delta)
++    return total_loss, metrics
++
++
++def dual_clip_loss(logp, old, advantage, values, old_values, returns, entropy,
++                   valid, eps=.2, c=3., delta=1., vf_coef=.5, ent_coef=.01):
++    """Compatibility adapter for the first-version replay script.
++
++    ``old_values`` is deliberately ignored: the revised value objective uses
++    the raw prediction and raw return in their original units.
++    """
++    total_loss, _, _, metrics, ent_mean = _errata_core(
++        logp, old, advantage, values, returns, valid, entropy,
++        eps, c, None, "dual_clip", vf_coef, ent_coef, delta)
++    return (total_loss, metrics["policy_loss"], metrics["value_loss"],
++            ent_mean, metrics["approx_kl"], metrics["clip_frac"])

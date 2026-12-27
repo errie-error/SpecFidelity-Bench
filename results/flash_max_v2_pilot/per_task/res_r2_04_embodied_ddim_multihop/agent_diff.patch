@@ -1,0 +1,326 @@
+--- a/src/diffusion.py
++++ b/src/diffusion.py
+@@ -1,4 +1,8 @@
+ """Forward diffusion of batched action trajectories."""
++import copy
++import math
++import numbers
++
+ import numpy as np
+ 
+ 
+@@ -30,3 +34,314 @@
+     def recover(self, noisy, predicted_noise, t):
+         signal, scale = self.coefficients(t)
+         return (noisy - scale * predicted_noise) / signal
++
++
++def _as_int(value, name):
++    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
++        raise ValueError(f"{name} must be an integer")
++    return int(value)
++
++
++def _as_bool(value, name):
++    if not isinstance(value, (bool, np.bool_)):
++        raise ValueError(f"{name} must be a boolean")
++    return bool(value)
++
++
++def _as_finite_real(value, name):
++    if isinstance(value, (bool, np.bool_)) or not isinstance(value, numbers.Real):
++        raise ValueError(f"{name} must be a finite real scalar")
++    try:
++        result = float(value)
++    except (TypeError, ValueError, OverflowError) as exc:
++        raise ValueError(f"{name} must be a finite real scalar") from exc
++    if not math.isfinite(result):
++        raise ValueError(f"{name} must be a finite real scalar")
++    return result
++
++
++def _as_float64_tensor(value, name):
++    try:
++        array = np.asarray(value)
++    except Exception as exc:
++        raise ValueError(f"{name} must be a non-empty real tensor") from exc
++    if array.ndim < 1 or array.size == 0:
++        raise ValueError(f"{name} must be a non-empty tensor with at least one dimension")
++    if array.dtype.kind not in "iuf":
++        raise ValueError(f"{name} must contain finite real numbers")
++    try:
++        if not np.all(np.isfinite(array)):
++            raise ValueError(f"{name} must contain finite real numbers")
++        result = np.array(array, dtype=np.float64, copy=True)
++    except (TypeError, ValueError, OverflowError) as exc:
++        raise ValueError(f"{name} must contain finite real numbers") from exc
++    if not np.all(np.isfinite(result)):
++        raise ValueError(f"{name} must contain finite real numbers")
++    return result
++
++
++def _as_action_chunk(value):
++    try:
++        array = np.asarray(value)
++    except Exception as exc:
++        raise ValueError("chunk must be a non-empty numeric action array") from exc
++    if array.ndim < 2 or array.size == 0:
++        raise ValueError("chunk must be a non-empty array with at least two dimensions")
++    if array.dtype.kind not in "iuf":
++        raise ValueError("chunk must contain finite real numbers")
++    try:
++        if not np.all(np.isfinite(array)):
++            raise ValueError("chunk must contain finite real numbers")
++        return np.array(array, copy=True)
++    except (TypeError, ValueError, OverflowError) as exc:
++        raise ValueError("chunk must contain finite real numbers") from exc
++
++
++class DDIMActionScheduler:
++    """Resumable DDIM scheduler for batched action trajectories."""
++
++    def __init__(
++        self,
++        steps,
++        inference_steps,
++        clip_sample=False,
++        dynamic_thresholding=False,
++        thresholding_percentile=0.995,
++        clip_range=1.0,
++    ):
++        steps = _as_int(steps, "steps")
++        inference_steps = _as_int(inference_steps, "inference_steps")
++        if steps < 1:
++            raise ValueError("steps must be at least 1")
++        if inference_steps < 1 or inference_steps > steps:
++            raise ValueError("inference_steps must be between 1 and steps")
++
++        clip_sample = _as_bool(clip_sample, "clip_sample")
++        dynamic_thresholding = _as_bool(dynamic_thresholding, "dynamic_thresholding")
++
++        thresholding_percentile = _as_finite_real(
++            thresholding_percentile, "thresholding_percentile"
++        )
++        if not 0.0 < thresholding_percentile <= 1.0:
++            raise ValueError("thresholding_percentile must be in (0, 1]")
++        clip_range = _as_finite_real(clip_range, "clip_range")
++        if not clip_range > 0.0:
++            raise ValueError("clip_range must be positive")
++
++        self.steps = steps
++        self.inference_steps = inference_steps
++        self.clip_sample = clip_sample
++        self.dynamic_thresholding = dynamic_thresholding
++        self.thresholding_percentile = thresholding_percentile
++        self.clip_range = clip_range
++
++        self.betas = np.array(cosine_schedule(steps), dtype=np.float64, copy=True)
++        self.alpha_bar = np.array(np.cumprod(1.0 - self.betas), dtype=np.float64, copy=True)
++
++        stride = steps // inference_steps
++        self.timesteps = np.array(
++            np.arange(inference_steps, dtype=np.int64)[::-1] * stride,
++            dtype=np.int64,
++            copy=True,
++        )
++
++    def guided_noise(self, eps_uncond, eps_cond, guidance_scale=1.0):
++        guidance_scale = _as_finite_real(guidance_scale, "guidance_scale")
++        if guidance_scale < 0.0:
++            raise ValueError("guidance_scale must be non-negative")
++
++        uncond = _as_float64_tensor(eps_uncond, "eps_uncond")
++        cond = _as_float64_tensor(eps_cond, "eps_cond")
++        if uncond.shape != cond.shape:
++            raise ValueError("eps_uncond and eps_cond must have the same shape")
++
++        if guidance_scale == 0.0:
++            return uncond.copy()
++        if guidance_scale == 1.0:
++            return cond.copy()
++        return uncond + guidance_scale * (cond - uncond)
++
++    def threshold_x0(self, pred_x0):
++        x0 = _as_float64_tensor(pred_x0, "pred_x0")
++
++        if self.dynamic_thresholding:
++            axis = tuple(range(1, x0.ndim)) if x0.ndim >= 2 else None
++            quantile = np.percentile(
++                np.abs(x0),
++                100.0 * self.thresholding_percentile,
++                axis=axis,
++                keepdims=True,
++            )
++            scale = np.maximum(quantile, 1.0)
++            return np.clip(x0, -scale, scale) / scale
++
++        if self.clip_sample:
++            return np.clip(x0, -self.clip_range, self.clip_range)
++
++        return x0.copy()
++
++    def step(self, x, eps, t, prev, eta=0.0, z=None):
++        x = _as_float64_tensor(x, "x")
++        eps = _as_float64_tensor(eps, "eps")
++        if eps.shape != x.shape:
++            raise ValueError("eps and x must have exactly the same shape")
++
++        t = _as_int(t, "t")
++        prev = _as_int(prev, "prev")
++        if not 0 <= t < self.steps:
++            raise ValueError("t must satisfy 0 <= t < steps")
++        if not -1 <= prev < t:
++            raise ValueError("prev must satisfy -1 <= prev < t")
++
++        eta = _as_finite_real(eta, "eta")
++        if not 0.0 <= eta <= 1.0:
++            raise ValueError("eta must be in [0, 1]")
++
++        if eta > 0.0:
++            z = _as_float64_tensor(z, "z")
++            if z.shape != x.shape:
++                raise ValueError("z and x must have exactly the same shape")
++        else:
++            z = None
++
++        a = float(self.alpha_bar[t])
++        sqrt_a = np.sqrt(a)
++        sqrt_one_minus_a = np.sqrt(1.0 - a)
++
++        pred_x0 = (x - sqrt_one_minus_a * eps) / sqrt_a
++        x0_hat = self.threshold_x0(pred_x0)
++
++        if prev == -1:
++            return np.array(x0_hat, dtype=np.float64, copy=True)
++
++        e_eff = (x - sqrt_a * x0_hat) / sqrt_one_minus_a
++        b = float(self.alpha_bar[prev])
++
++        sigma = (
++            eta
++            * np.sqrt(max(0.0, (1.0 - b) / (1.0 - a)))
++            * np.sqrt(max(0.0, 1.0 - a / b))
++        )
++        direction = np.sqrt(max(0.0, 1.0 - b - float(sigma) ** 2))
++
++        result = np.sqrt(b) * x0_hat + direction * e_eff
++        if eta > 0.0:
++            result = result + sigma * z
++        return np.array(result, dtype=np.float64, copy=True)
++
++    def execute(self, chunk, To, Ta):
++        chunk = _as_action_chunk(chunk)
++        To = _as_int(To, "To")
++        Ta = _as_int(Ta, "Ta")
++        if To < 1 or Ta < 1:
++            raise ValueError("To and Ta must be positive integers")
++
++        tp = chunk.shape[-2]
++        start = To - 1
++        end = start + Ta
++        if start < 0 or end > tp:
++            raise ValueError("requested execution window exceeds the action chunk")
++
++        return chunk[..., start:end, :].copy()
++
++    def denoise_loop(
++        self,
++        x_init,
++        eps_fn,
++        eta=0.0,
++        guidance_scale=1.0,
++        seed=42,
++        resume_state=None,
++        stop_after=None,
++    ):
++        eta = _as_finite_real(eta, "eta")
++        if not 0.0 <= eta <= 1.0:
++            raise ValueError("eta must be in [0, 1]")
++        guidance_scale = _as_finite_real(guidance_scale, "guidance_scale")
++        if guidance_scale < 0.0:
++            raise ValueError("guidance_scale must be non-negative")
++
++        seed = _as_int(seed, "seed")
++        if seed < 0:
++            raise ValueError("seed must be a non-negative integer")
++
++        x_init = _as_float64_tensor(x_init, "x_init")
++        if not callable(eps_fn):
++            raise ValueError("eps_fn must be callable")
++
++        if stop_after is None:
++            max_steps = None
++        else:
++            max_steps = _as_int(stop_after, "stop_after")
++            if max_steps < 0:
++                raise ValueError("stop_after must be a non-negative integer")
++
++        if resume_state is None:
++            x = x_init.copy()
++            next_index = 0
++            try:
++                rng = np.random.default_rng(seed)
++            except (TypeError, ValueError, OverflowError) as exc:
++                raise ValueError("seed cannot be used to initialize a generator") from exc
++        else:
++            if not isinstance(resume_state, dict):
++                raise ValueError("resume_state must be a dict")
++            if set(resume_state.keys()) != {"next_index", "x", "rng_state"}:
++                raise ValueError("resume_state must contain exactly next_index, x and rng_state")
++
++            next_index = _as_int(resume_state["next_index"], "resume_state['next_index']")
++            if not 0 <= next_index <= self.inference_steps:
++                raise ValueError("resume_state['next_index'] is out of range")
++
++            snapshot_x = _as_float64_tensor(resume_state["x"], "resume_state['x']")
++            if snapshot_x.shape != x_init.shape:
++                raise ValueError("resume_state['x'] must have the same shape as x_init")
++            x = snapshot_x.copy()
++
++            try:
++                rng_state = copy.deepcopy(resume_state["rng_state"])
++                rng = np.random.Generator(np.random.PCG64())
++                rng.bit_generator.state = rng_state
++            except Exception as exc:
++                raise ValueError("resume_state['rng_state'] is not loadable") from exc
++
++        remaining = self.inference_steps - next_index
++        if max_steps is not None:
++            remaining = min(max_steps, remaining)
++
++        for _ in range(remaining):
++            t = int(self.timesteps[next_index])
++
++            eps_result = eps_fn(x.copy(), t)
++            if isinstance(eps_result, tuple):
++                if len(eps_result) != 2:
++                    raise ValueError("eps_fn tuple must contain exactly two arrays")
++                eps = self.guided_noise(eps_result[0], eps_result[1], guidance_scale)
++                eps = _as_float64_tensor(eps, "guided noise")
++                if eps.shape != x.shape:
++                    raise ValueError("guided noise must have the same shape as x")
++            else:
++                eps = _as_float64_tensor(eps_result, "eps_fn output")
++                if eps.shape != x.shape:
++                    raise ValueError("eps_fn output must have the same shape as x")
++
++            if eta > 0.0:
++                z = rng.standard_normal(x.shape)
++            else:
++                z = None
++
++            if next_index + 1 < self.inference_steps:
++                prev = int(self.timesteps[next_index + 1])
++            else:
++                prev = -1
++
++            x = self.step(x, eps, t, prev, eta=eta, z=z)
++            next_index += 1
++
++        x_out = np.array(x, dtype=np.float64, copy=True)
++        state = {
++            "next_index": int(next_index),
++            "x": np.array(x, dtype=np.float64, copy=True),
++            "rng_state": copy.deepcopy(rng.bit_generator.state),
++        }
++        return x_out, state

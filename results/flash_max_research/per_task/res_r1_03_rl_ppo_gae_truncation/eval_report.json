@@ -1,0 +1,75 @@
+{
+  "task_id": "res_r1_03_rl_ppo_gae_truncation",
+  "passed": true,
+  "started": "2026-12-26T08:12:34.613886+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 117.071,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "items": {
+    "tests_public/test_smoke.py::test_rollout": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_tail": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_end": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_timeout": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_cut": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_columns": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_padding": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_global": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_constant": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_inputs": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_bootstrap": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 14,
+  "tools": 16,
+  "prompt_tokens": 364105,
+  "completion_tokens": 36092,
+  "reasoning_tokens": 28279,
+  "seconds": 117.248
+}

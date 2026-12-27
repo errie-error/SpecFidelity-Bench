@@ -1,0 +1,208 @@
+--- a/src/buffers.py
++++ b/src/buffers.py
+@@ -12,6 +12,14 @@
+     next_state: np.ndarray
+     terminated: bool
+     truncated: bool
++
++
++@dataclass(frozen=True)
++class NStepTransition(Transition):
++    """A transition augmented with the return over its n-step window."""
++
++    discount: float = 1.0
++    mask: float = 1.0
+ 
+ 
+ class ReplayBuffer:
+@@ -43,3 +51,107 @@
+     def ordered(self):
+         start = self.cursor % max(1, len(self))
+         return self.items[start:] + self.items[:start]
++
++
++class PrioritizedNStepBuffer(ReplayBuffer):
++    """Prioritized replay buffer that emits n-step transitions.
++
++    Raw transitions are queued until either ``n`` of them are available or an
++    episode boundary (terminated/truncated) is reached.  At a boundary every
++    remaining suffix is emitted immediately, so no n-step window crosses an
++    episode boundary.
++    """
++
++    def __init__(self, capacity, n=3, gamma=.99, alpha=.6, eps=1e-6,
++                 seed=42):
++        if (isinstance(n, bool) or
++                not isinstance(n, (int, np.integer)) or n <= 0):
++            raise ValueError("n must be a positive integer")
++        self.n = int(n)
++        self.gamma = gamma
++        self.alpha = alpha
++        self.eps = eps
++        super().__init__(capacity, seed=seed)
++
++    def clear(self):
++        super().clear()
++        if hasattr(self, "pending"):
++            self.pending.clear()
++        else:
++            self.pending = []
++        if hasattr(self, "priorities"):
++            self.priorities.fill(0.0)
++        else:
++            self.priorities = np.zeros(self.capacity, dtype=float)
++
++    def _make_record(self, window):
++        reward = sum(self.gamma ** k * item.reward
++                     for k, item in enumerate(window))
++
++        last = window[-1]
++        terminated = bool(last.terminated)
++        return NStepTransition(
++            state=window[0].state,
++            action=window[0].action,
++            reward=float(reward),
++            next_state=last.next_state,
++            terminated=terminated,
++            truncated=bool(last.truncated),
++            discount=float(self.gamma ** len(window)),
++            mask=0.0 if terminated else 1.0,
++        )
++
++    def _store(self, record):
++        if len(self.items) == 0:
++            priority = 1.0
++        else:
++            priority = float(np.max(self.priorities[:len(self.items)]))
++
++        if len(self.items) < self.capacity:
++            slot = len(self.items)
++        else:
++            slot = self.cursor
++        super().append(record)
++        self.priorities[slot] = priority
++
++    def append(self, transition):
++        self.pending.append(transition)
++        if bool(transition.terminated) or bool(transition.truncated):
++            # Emit every suffix ending at the episode boundary.
++            while self.pending:
++                self._store(self._make_record(self.pending))
++                self.pending.pop(0)
++        elif len(self.pending) >= self.n:
++            self._store(self._make_record(self.pending[:self.n]))
++            self.pending.pop(0)
++
++    def update_priorities(self, indices, errors):
++        idx = np.asarray(indices, dtype=np.intp)
++        err = np.asarray(errors, dtype=float)
++        self.priorities[idx] = np.maximum(np.abs(err), self.eps)
++
++    def sample(self, size, beta=.4):
++        count = len(self.items)
++        if count == 0:
++            if size == 0:
++                return [], np.empty(0, dtype=np.intp), np.empty(0, dtype=float)
++            raise ValueError("cannot sample from an empty buffer")
++
++        probabilities = np.asarray(self.priorities[:count], dtype=float)
++        probabilities = probabilities ** self.alpha
++        total = probabilities.sum()
++        if not np.isfinite(total) or total <= 0:
++            probabilities = np.full(count, 1.0 / count, dtype=float)
++        else:
++            probabilities = probabilities / total
++
++        indices = self.rng.choice(count, size=size, replace=True,
++                                  p=probabilities)
++        records = [self.items[int(index)] for index in indices]
++
++        n = float(count)
++        all_is = np.power(n * probabilities, -float(beta))
++        max_is = np.max(all_is)
++        sampled_is = np.power(n * probabilities[indices], -float(beta))
++        weights = sampled_is / max_is
++        return records, indices, weights
+--- a/src/losses.py
++++ b/src/losses.py
+@@ -34,3 +34,80 @@
+ 
+ def conservative_loss(q, actions):
+     return behavior_cloning(q, actions)
++
++
++def _batch_field(batch, name):
++    """Return a float vector for ``name`` from a batch of records.
++
++    Returns ``None`` when the field is absent from the whole batch.  Missing
++    individual entries are represented by NaN so callers can supply defaults.
++    """
++    if isinstance(batch, dict):
++        if name not in batch:
++            return None
++        return np.asarray(batch[name], dtype=float)
++
++    if hasattr(batch, "reward"):
++        value = getattr(batch, name, None)
++        if value is None:
++            return None
++        return np.asarray(value, dtype=float)
++
++    values = []
++    for item in batch:
++        if isinstance(item, dict):
++            value = item.get(name, np.nan)
++        else:
++            value = getattr(item, name, np.nan)
++        values.append(np.nan if value is None else value)
++    return np.asarray(values, dtype=float)
++
++
++def sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi,
++               log_pi, log_alpha, target_entropy):
++    """Compute soft SAC targets and the double-Q / temperature losses.
++
++    ``batch`` and ``weights`` are the records and normalized importance
++    weights returned by :meth:`PrioritizedNStepBuffer.sample`.  N-step records
++    provide ``reward``, ``discount`` and ``mask``; plain one-step transitions
++    are also supported via the usual one-step defaults.
++    """
++    rewards = _batch_field(batch, "reward")
++    if rewards is None:
++        raise ValueError("batch records must provide rewards")
++
++    discounts = _batch_field(batch, "discount")
++    if discounts is None:
++        discounts = np.ones_like(rewards)
++    else:
++        discounts = np.where(np.isnan(discounts), 1.0, discounts)
++
++    masks = _batch_field(batch, "mask")
++    if masks is None or np.isnan(masks).any():
++        terminated = _batch_field(batch, "terminated")
++        if terminated is None:
++            terminated = np.zeros_like(rewards)
++        fallback = np.where(np.nan_to_num(terminated, nan=0.0) != 0,
++                            0.0, 1.0)
++        if masks is None:
++            masks = fallback
++        else:
++            masks = np.where(np.isnan(masks), fallback, masks)
++
++    q1 = np.asarray(q1, dtype=float)
++    q2 = np.asarray(q2, dtype=float)
++    next_q1 = np.asarray(next_q1, dtype=float)
++    next_q2 = np.asarray(next_q2, dtype=float)
++    next_log_pi = np.asarray(next_log_pi, dtype=float)
++    log_pi = np.asarray(log_pi, dtype=float)
++    weights = np.asarray(weights, dtype=float)
++
++    alpha = np.exp(log_alpha)
++    target = rewards + discounts * masks * (
++        np.minimum(next_q1, next_q2) - alpha * next_log_pi
++    )
++
++    errors = (q1 - target) ** 2 + (q2 - target) ** 2
++    q_loss = np.mean(weights * errors)
++    temperature_loss = -log_alpha * np.mean(log_pi + target_entropy)
++    return target, q_loss, temperature_loss

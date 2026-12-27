@@ -1,0 +1,294 @@
+--- a/src/alignment.py
++++ b/src/alignment.py
+@@ -1,5 +1,12 @@
+ """Pairwise preferences and grouped policy updates."""
+ import numpy as np
++
++
++_DEFAULT_ADV_EPS = 1e-4
++_KL_CLIP = 20.0
++_ADVANTAGE_MODES = ("grpo", "reinforce_pp")
++_KL_TYPES = ("k1", "k2", "k3")
++_REDUCTIONS = ("seq_mean", "token_mean")
+ 
+ 
+ def compute_dpo_loss(chosen, rejected, beta=0.1):
+@@ -8,14 +15,271 @@
+     return float(np.logaddexp(0, -beta * margin).mean())
+ 
+ 
+-
+-def group_advantages(rewards, group_size):
+-    rewards = np.asarray(rewards, dtype=float)
+-    return (rewards - rewards.mean()) / (rewards.std() + 1e-8)
++def _validate_group_size(group_size):
++    if isinstance(group_size, (bool, np.bool_)):
++        raise ValueError("group_size must be a positive integer")
++    if not isinstance(group_size, (int, np.integer)):
++        raise ValueError("group_size must be a positive integer")
++    value = int(group_size)
++    if value <= 0:
++        raise ValueError("group_size must be a positive integer")
++    return value
++
++
++def _validate_real_scalar(value, name, *, minimum=None, exclude_minimum=False,
++                          maximum=None, exclude_maximum=False):
++    if isinstance(value, (bool, np.bool_)):
++        raise ValueError(f"{name} must be a finite real scalar")
++    if not isinstance(value, (int, float, np.integer, np.floating)):
++        raise ValueError(f"{name} must be a finite real scalar")
++    try:
++        scalar = float(value)
++    except (OverflowError, TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a finite real scalar") from exc
++    if not np.isfinite(scalar):
++        raise ValueError(f"{name} must be a finite real scalar")
++    if minimum is not None:
++        if exclude_minimum:
++            if not scalar > minimum:
++                raise ValueError(f"{name} must be greater than {minimum}")
++        elif scalar < minimum:
++            raise ValueError(f"{name} must be at least {minimum}")
++    if maximum is not None:
++        if exclude_maximum:
++            if not scalar < maximum:
++                raise ValueError(f"{name} must be less than {maximum}")
++        elif scalar > maximum:
++            raise ValueError(f"{name} must be at most {maximum}")
++    return scalar
++
++
++def _validate_choice(value, name, choices):
++    if not isinstance(value, str) or value not in choices:
++        raise ValueError(f"invalid {name}: {value!r}")
++    return value
++
++
++def _as_float64_array(value, name):
++    try:
++        raw = np.asarray(value)
++    except (TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a real numeric array") from exc
++    if raw.dtype.kind == "c":
++        raise ValueError(f"{name} must be real-valued")
++    if raw.dtype.kind not in "biufO":
++        raise ValueError(f"{name} must be a real numeric array")
++    try:
++        arr = np.asarray(raw, dtype=np.float64)
++    except (OverflowError, TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a real numeric array") from exc
++    return arr
++
++
++def _as_bool_mask(value):
++    try:
++        raw = np.asarray(value)
++    except (TypeError, ValueError) as exc:
++        raise ValueError("response_mask must be a boolean array") from exc
++    if raw.dtype != np.bool_:
++        raise ValueError("response_mask must be a boolean array")
++    return raw
++
++
++def _compute_advantages(rewards, group_size, mode, eps):
++    """Compute float64 advantages on already validated inputs."""
++    total = rewards.shape[0]
++    if total == 0:
++        return np.empty(0, dtype=np.float64)
++
++    advantages = np.empty(total, dtype=np.float64)
++    with np.errstate(all="ignore"):
++        if mode == "reinforce_pp":
++            ordered = rewards
++            spread = ordered.max() - ordered.min()
++            if spread == 0.0:
++                return np.zeros(total, dtype=np.float64)
++            mean = ordered.mean()
++            std = np.sqrt(np.mean((ordered - mean) ** 2))
++            advantages[...] = (ordered - mean) / (std + eps)
++            return advantages
++
++        for start in range(0, total, group_size):
++            stop = start + group_size
++            chunk = rewards[start:stop]
++            spread = chunk.max() - chunk.min()
++            if spread == 0.0:
++                advantages[start:stop] = 0.0
++                continue
++            mean = chunk.mean()
++            std = np.sqrt(np.mean((chunk - mean) ** 2))
++            advantages[start:stop] = (chunk - mean) / (std + eps)
++    return advantages
++
++
++def group_advantages(rewards, group_size, mode="grpo", eps=1e-4):
++    """Return group-relative or full-batch whitened advantages."""
++    size = _validate_group_size(group_size)
++    mode = _validate_choice(mode, "mode", _ADVANTAGE_MODES)
++    eps = _validate_real_scalar(eps, "eps", minimum=0.0,
++                                exclude_minimum=True)
++
++    rewards_arr = _as_float64_array(rewards, "rewards")
++    if rewards_arr.ndim != 1:
++        raise ValueError("rewards must be one-dimensional")
++    if not np.isfinite(rewards_arr).all():
++        raise ValueError("rewards must be finite")
++    if rewards_arr.shape[0] % size != 0:
++        raise ValueError("number of rewards must be divisible by group_size")
++
++    return _compute_advantages(rewards_arr, size, mode, eps)
+ 
+ 
+ def compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask,
+                       group_size, clip_eps=0.2, beta=0.04):
+-    advantages = group_advantages(rewards, group_size)
+-    ratio = np.exp(logp - old_logp)
+-    return float(-(advantages[:, None] * ratio).mean())
++    """Return the scalar grouped policy objective."""
++    loss, _, _ = compute_grpo_loss_and_grad(
++        logp, old_logp, ref_logp, rewards, response_mask, group_size,
++        clip_eps=clip_eps, beta=beta, kl_type="k3",
++        advantage_mode="grpo", reduction="seq_mean",
++    )
++    return loss
++
++
++def compute_grpo_loss_and_grad(logp, old_logp, ref_logp, rewards, response_mask,
++                               group_size, clip_eps=0.2, beta=0.04,
++                               kl_type="k3", advantage_mode="grpo",
++                               reduction="seq_mean"):
++    """Return ``(loss, d_logp, stats)`` for the grouped policy objective."""
++    size = _validate_group_size(group_size)
++    clip = _validate_real_scalar(clip_eps, "clip_eps", minimum=0.0,
++                                 maximum=1.0, exclude_maximum=True)
++    beta = _validate_real_scalar(beta, "beta", minimum=0.0)
++    kl_type = _validate_choice(kl_type, "kl_type", _KL_TYPES)
++    advantage_mode = _validate_choice(advantage_mode, "advantage_mode",
++                                      _ADVANTAGE_MODES)
++    reduction = _validate_choice(reduction, "reduction", _REDUCTIONS)
++
++    logp_arr = _as_float64_array(logp, "logp")
++    old_arr = _as_float64_array(old_logp, "old_logp")
++    ref_arr = _as_float64_array(ref_logp, "ref_logp")
++    rewards_arr = _as_float64_array(rewards, "rewards")
++    mask = _as_bool_mask(response_mask)
++
++    if logp_arr.ndim != 2:
++        raise ValueError("logp must be a two-dimensional array")
++    if old_arr.ndim != 2 or old_arr.shape != logp_arr.shape:
++        raise ValueError("old_logp must have the same shape as logp")
++    if ref_arr.ndim != 2 or ref_arr.shape != logp_arr.shape:
++        raise ValueError("ref_logp must have the same shape as logp")
++    if mask.shape != logp_arr.shape:
++        raise ValueError("response_mask must have the same shape as logp")
++    if rewards_arr.ndim != 1:
++        raise ValueError("rewards must be one-dimensional")
++
++    batch_size, length = logp_arr.shape
++    if rewards_arr.shape[0] != batch_size:
++        raise ValueError("rewards length must equal the batch size")
++    if batch_size % size != 0:
++        raise ValueError("batch size must be divisible by group_size")
++    if not np.isfinite(rewards_arr).all():
++        raise ValueError("rewards must be finite")
++
++    rows, cols = np.nonzero(mask)
++    valid_logp = logp_arr[rows, cols]
++    valid_old = old_arr[rows, cols]
++    valid_ref = ref_arr[rows, cols]
++    valid_count = int(rows.size)
++
++    if valid_count and not (
++        np.isfinite(valid_logp).all()
++        and np.isfinite(valid_old).all()
++        and np.isfinite(valid_ref).all()
++    ):
++        raise ValueError("valid score positions must be finite")
++
++    row_lengths = np.count_nonzero(mask, axis=1)
++    active_count = int(np.count_nonzero(row_lengths))
++
++    if valid_count == 0:
++        gradient = np.zeros((batch_size, length), dtype=np.float64)
++        stats = {
++            "valid_tokens": 0,
++            "active_seqs": 0,
++            "mean_kl": 0.0,
++            "clip_frac": 0.0,
++        }
++        return 0.0, gradient, stats
++
++    advantages = _compute_advantages(
++        rewards_arr, size, advantage_mode, _DEFAULT_ADV_EPS
++    )
++    valid_advantages = advantages[rows]
++
++    if reduction == "seq_mean":
++        valid_row_lengths = row_lengths[rows].astype(np.float64)
++        weights = 1.0 / (float(active_count) * valid_row_lengths)
++    else:
++        weights = np.full(valid_count, 1.0 / float(valid_count),
++                          dtype=np.float64)
++
++    with np.errstate(all="ignore"):
++        lower = 1.0 - clip
++        upper = 1.0 + clip
++
++        surrogate = np.zeros(valid_count, dtype=np.float64)
++        surrogate_prime = np.zeros(valid_count, dtype=np.float64)
++        clip_count = 0
++
++        nonzero = valid_advantages != 0.0
++        if np.any(nonzero):
++            nz_adv = valid_advantages[nonzero]
++            delta = valid_logp[nonzero] - valid_old[nonzero]
++            ratio = np.exp(delta)
++            ratio_bar = np.clip(ratio, lower, upper)
++
++            positive = nz_adv > 0.0
++            negative = nz_adv < 0.0
++            clipped = (positive & (ratio > upper)) | (
++                negative & (ratio < lower)
++            )
++            active = (positive & (ratio <= upper)) | (
++                negative & (ratio >= lower)
++            )
++
++            nz_surrogate = -np.minimum(ratio * nz_adv,
++                                       ratio_bar * nz_adv)
++            nz_prime = np.where(active, -ratio * nz_adv, 0.0)
++
++            surrogate[nonzero] = nz_surrogate
++            surrogate_prime[nonzero] = nz_prime
++            clip_count = int(np.count_nonzero(clipped))
++
++        if kl_type == "k1":
++            kl_values = valid_logp - valid_ref
++            kl_prime = np.ones(valid_count, dtype=np.float64)
++        elif kl_type == "k2":
++            difference = valid_logp - valid_ref
++            kl_values = 0.5 * difference * difference
++            kl_prime = difference
++        else:
++            d = valid_ref - valid_logp
++            h = np.clip(d, -_KL_CLIP, _KL_CLIP)
++            kl_values = np.expm1(h) - d
++            interior = (d > -_KL_CLIP) & (d < _KL_CLIP)
++            kl_prime = np.where(interior, 1.0 - np.exp(h), 1.0)
++
++        mean_kl = float(np.mean(kl_values))
++        per_position_loss = surrogate + beta * kl_values
++        loss = float(np.sum(weights * per_position_loss))
++        grad_valid = weights * (surrogate_prime + beta * kl_prime)
++
++    gradient = np.zeros((batch_size, length), dtype=np.float64)
++    gradient[rows, cols] = grad_valid
++
++    stats = {
++        "valid_tokens": int(valid_count),
++        "active_seqs": int(active_count),
++        "mean_kl": mean_kl,
++        "clip_frac": float(clip_count / valid_count),
++    }
++    return loss, gradient, stats

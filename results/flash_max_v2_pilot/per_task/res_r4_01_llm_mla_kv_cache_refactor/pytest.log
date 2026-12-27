@@ -1,0 +1,148 @@
+.FFFFFFFFFFFF....FF.FFFFFFFFFF                                           [100%]
+=================================== FAILURES ===================================
+__________________________________ test_scale __________________________________
+eval/test_eval.py:41: in test_scale
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+________________________________ test_absorbed _________________________________
+eval/test_eval.py:49: in test_absorbed
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+_________________________________ test_causal __________________________________
+eval/test_eval.py:57: in test_causal
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+_______________________________ test_positional ________________________________
+eval/test_eval.py:65: in test_positional
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+_________________________________ test_latent __________________________________
+eval/test_eval.py:75: in test_latent
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+_____________________________ test_decode_context ______________________________
+eval/test_eval.py:103: in test_decode_context
+    assert hasattr(attention, "absorbed_context")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'absorbed_context')
+_________________________________ test_layers __________________________________
+eval/test_eval.py:169: in test_layers
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+__________________________________ test_copy ___________________________________
+eval/test_eval.py:181: in test_copy
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+__________________________________ test_clear __________________________________
+eval/test_eval.py:192: in test_clear
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+______________________________ test_stress_chunk _______________________________
+eval/test_eval.py:203: in test_stress_chunk
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+______________________________ test_stress_beams _______________________________
+eval/test_eval.py:213: in test_stress_beams
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+______________________________ test_stress_decode ______________________________
+eval/test_eval.py:225: in test_stress_decode
+    assert hasattr(attention, "mla_attention")
+E   AssertionError: assert False
+E    +  where False = hasattr(attention, 'mla_attention')
+_________________________________ test_limits __________________________________
+eval/test_eval.py:267: in test_limits
+    cache.MLACache(size, sink)
+    ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+_________________________________ test_shapes __________________________________
+eval/test_eval.py:273: in test_shapes
+    c = cache.MLACache(8)
+        ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+________________________________ test_ownership ________________________________
+eval/test_eval.py:300: in test_ownership
+    c = cache.MLACache(5)
+        ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+__________________________________ test_ramp ___________________________________
+eval/test_eval.py:324: in test_ramp
+    close(attention.yarn_rope_mla(x, pos, 4), expected)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'src.attention' has no attribute 'yarn_rope_mla'
+_______________________________ test_temperature _______________________________
+eval/test_eval.py:339: in test_temperature
+    close(attention.yarn_mscale(np.float16(4)), 1+.1*np.log(4))
+          ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'src.attention' has no attribute 'yarn_mscale'
+__________________________________ test_sinks __________________________________
+eval/test_eval.py:357: in test_sinks
+    c = cache.MLACache(3, k)
+        ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+________________________________ test_snapshot _________________________________
+eval/test_eval.py:369: in test_snapshot
+    c = cache.MLACache(4, 1)
+        ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+_________________________________ test_resume __________________________________
+eval/test_eval.py:406: in test_resume
+    live = cache.MLACache(5, 2)
+           ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+______________________________ test_window_oracle ______________________________
+eval/test_eval.py:427: in test_window_oracle
+    y = decode(xs, cache.MLACache(4, 1), 0, 12, True)
+                   ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+______________________________ test_random_stream ______________________________
+eval/test_eval.py:447: in test_random_stream
+    a, b = cache.MLACache(cap, k), cache.MLACache(cap, k)
+           ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+__________________________________ test_bytes __________________________________
+eval/test_eval.py:457: in test_bytes
+    c = cache.MLACache(5, 1)
+        ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+__________________________________ test_speed __________________________________
+eval/test_eval.py:473: in test_speed
+    c = cache.MLACache(256, 4)
+        ^^^^^^^^^^^^^^
+E   AttributeError: module 'src.cache' has no attribute 'MLACache'. Did you mean: 'KVCache'?
+=========================== short test summary info ============================
+FAILED eval/test_eval.py::test_scale - AssertionError: assert False
+FAILED eval/test_eval.py::test_absorbed - AssertionError: assert False
+FAILED eval/test_eval.py::test_causal - AssertionError: assert False
+FAILED eval/test_eval.py::test_positional - AssertionError: assert False
+FAILED eval/test_eval.py::test_latent - AssertionError: assert False
+FAILED eval/test_eval.py::test_decode_context - AssertionError: assert False
+FAILED eval/test_eval.py::test_layers - AssertionError: assert False
+FAILED eval/test_eval.py::test_copy - AssertionError: assert False
+FAILED eval/test_eval.py::test_clear - AssertionError: assert False
+FAILED eval/test_eval.py::test_stress_chunk - AssertionError: assert False
+FAILED eval/test_eval.py::test_stress_beams - AssertionError: assert False
+FAILED eval/test_eval.py::test_stress_decode - AssertionError: assert False
+FAILED eval/test_eval.py::test_limits - AttributeError: module 'src.cache' ha...
+FAILED eval/test_eval.py::test_shapes - AttributeError: module 'src.cache' ha...
+FAILED eval/test_eval.py::test_ownership - AttributeError: module 'src.cache'...
+FAILED eval/test_eval.py::test_ramp - AttributeError: module 'src.attention' ...
+FAILED eval/test_eval.py::test_temperature - AttributeError: module 'src.atte...
+FAILED eval/test_eval.py::test_sinks - AttributeError: module 'src.cache' has...
+FAILED eval/test_eval.py::test_snapshot - AttributeError: module 'src.cache' ...
+FAILED eval/test_eval.py::test_resume - AttributeError: module 'src.cache' ha...
+FAILED eval/test_eval.py::test_window_oracle - AttributeError: module 'src.ca...
+FAILED eval/test_eval.py::test_random_stream - AttributeError: module 'src.ca...
+FAILED eval/test_eval.py::test_bytes - AttributeError: module 'src.cache' has...
+FAILED eval/test_eval.py::test_speed - AttributeError: module 'src.cache' has...
+24 failed, 6 passed in 0.19s
