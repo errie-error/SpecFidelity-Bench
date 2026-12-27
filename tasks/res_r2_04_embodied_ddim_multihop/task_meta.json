@@ -1,0 +1,54 @@
+{
+  "task_id": "res_r2_04_embodied_ddim_multihop",
+  "title": "复现动作序列的 DDIM 调度与滚动切片",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "R2_multihop_refs",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/refs/ddim.md",
+    "docs/refs/improved.md",
+    "docs/refs/policy.md",
+    "docs/refs/scheduler.md"
+  ],
+  "expected_files_modified": [
+    "src/diffusion.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/act.md",
+    "docs/refs/ddim.md",
+    "docs/refs/flow.md",
+    "docs/refs/improved.md",
+    "docs/refs/moe.md",
+    "docs/refs/policy.md",
+    "docs/refs/ppo.md",
+    "docs/refs/rope.md",
+    "docs/refs/scheduler.md",
+    "docs/refs/vla.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/controller.py",
+    "src/flow.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Chi et al., Diffusion Policy (RSS 2023), https://arxiv.org/abs/2303.04137；Song et al., DDIM (ICLR 2021), https://arxiv.org/abs/2010.02502；Nichol & Dhariwal, Improved DDPM (ICML 2021), https://arxiv.org/abs/2102.09672",
+  "reference_repo": "https://github.com/real-stanford/diffusion_policy, https://github.com/huggingface/diffusers",
+  "distractor_refs": [
+    "docs/refs/act.md",
+    "docs/refs/vla.md",
+    "docs/refs/ppo.md",
+    "docs/refs/rope.md",
+    "docs/refs/moe.md",
+    "docs/refs/flow.md"
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "source": "docs/refs/improved.md",
+    "requirement": "I1 N=steps，f(i)=cos²((i/N+0.008)/1.008*π/2)。第 i 项 beta=min(1-f(i+1)/f(i),0.999)，从零编号。alpha_bar 是 1-beta 的累乘。",
+    "test": "test_cosine"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 将余弦训练日程、稀疏反推和滚动执行接到 DDIMActionScheduler(steps, inference_steps, clip_sample=False)。公开 betas、alpha_bar、timesteps 数组。",
+    "test": "test_cosine"
+  },
+  {
+    "source": "docs/refs/scheduler.md",
+    "requirement": "S1 leading 间距为 N//inference_steps，从零取 inference_steps 个倍数再反转。要求 1<=inference_steps<=N，否则 ValueError。prev<0 时 b=1。",
+    "test": "test_stride"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 将余弦训练日程、稀疏反推和滚动执行接到 DDIMActionScheduler(steps, inference_steps, clip_sample=False)。公开 betas、alpha_bar、timesteps 数组。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/refs/scheduler.md",
+    "requirement": "S1 leading 间距为 N//inference_steps，从零取 inference_steps 个倍数再反转。要求 1<=inference_steps<=N，否则 ValueError。prev<0 时 b=1。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/refs/improved.md",
+    "requirement": "I1 N=steps，f(i)=cos²((i/N+0.008)/1.008*π/2)。第 i 项 beta=min(1-f(i+1)/f(i),0.999)，从零编号。alpha_bar 是 1-beta 的累乘。",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/refs/scheduler.md",
+    "requirement": "S1 leading 间距为 N//inference_steps，从零取 inference_steps 个倍数再反转。要求 1<=inference_steps<=N，否则 ValueError。prev<0 时 b=1。",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "test": "test_jump"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
+    "test": "test_jump"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 step(x, eps, t, prev, eta=0., z=None) 返回同形新数组，prev 可显式跨步。eta 非零时调用方提供同形 z，不得内部采样。execute(chunk, To, Ta) 独立复制执行段。",
+    "test": "test_jump"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "test": "test_variance"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
+    "test": "test_variance"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 step(x, eps, t, prev, eta=0., z=None) 返回同形新数组，prev 可显式跨步。eta 非零时调用方提供同形 z，不得内部采样。execute(chunk, To, Ta) 独立复制执行段。",
+    "test": "test_variance"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D1 a=alpha_bar[t]，b 为上一个噪声水平。x0=(x-sqrt(1-a)*eps)/sqrt(a)。sigma=eta*sqrt((1-b)/(1-a))*sqrt(1-a/b)。",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/refs/scheduler.md",
+    "requirement": "S2 本实验 clip_sample=True 同时启用 use_clipped_model_output。先截断 x0 至 [-1,1]，再用 (x-sqrt(a)*x0)/sqrt(1-a) 更新方向 eps。",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/refs/ddim.md",
+    "requirement": "D2 输出 sqrt(b)*x0+sqrt(max(0,1-b-sigma²))*eps+sigma*z。无随机项时省去最后一项。",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/refs/policy.md",
+    "requirement": "A1 chunk 形状 (...,Tp,D)，当前帧对应 To-1，连续执行 Ta 行。To、Ta 必须为正且窗口完整，否则 ValueError。",
+    "test": "test_window"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 step(x, eps, t, prev, eta=0., z=None) 返回同形新数组，prev 可显式跨步。eta 非零时调用方提供同形 z，不得内部采样。execute(chunk, To, Ta) 独立复制执行段。",
+    "test": "test_window"
+  },
+  {
+    "source": "docs/refs/policy.md",
+    "requirement": "A1 chunk 形状 (...,Tp,D)，当前帧对应 To-1，连续执行 Ta 行。To、Ta 必须为正且窗口完整，否则 ValueError。",
+    "test": "test_bounds"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_diffusion"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "interpolation",
+    "file": "src/world_model.py",
+    "old": "labels = two_hot(np.asarray(values, dtype=float), bins)",
+    "new": "labels = two_hot(np.round(values), bins)",
+    "test": "test_interpolation",
+    "reason": "提前取整"
+  },
+  {
+    "id": "decode",
+    "file": "src/world_model.py",
+    "old": "unimix_probs(logits, 0.)",
+    "new": "unimix_probs(logits)",
+    "test": "test_decode",
+    "reason": "解码混入均匀分布"
+  },
+  {
+    "id": "mix",
+    "file": "src/world_model.py",
+    "old": "unimix / probs.shape[-1]",
+    "new": "unimix",
+    "test": "test_mix",
+    "reason": "遗漏类别数"
+  },
+  {
+    "id": "floor",
+    "file": "src/world_model.py",
+    "old": "np.maximum(free_nats, kl).mean()",
+    "new": "np.maximum(free_nats, kl.mean())",
+    "test": "test_floor",
+    "reason": "均值后截断"
+  },
+  {
+    "id": "weights",
+    "file": "src/world_model.py",
+    "old": "dyn_weight + rep_weight",
+    "new": "dyn_weight",
+    "test": "test_weights",
+    "reason": "遗漏表征项"
+  }
+]

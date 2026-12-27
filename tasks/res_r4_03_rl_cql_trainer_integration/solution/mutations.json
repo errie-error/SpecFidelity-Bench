@@ -1,0 +1,58 @@
+[
+  {
+    "id": "density",
+    "file": "src/losses.py",
+    "old": "q_random - np.log(uniform_density)",
+    "new": "q_random",
+    "test": "test_density",
+    "reason": "遗漏随机密度"
+  },
+  {
+    "id": "temperature",
+    "file": "src/losses.py",
+    "old": "temp * partition",
+    "new": "partition",
+    "test": "test_temperature",
+    "reason": "遗漏外层温度"
+  },
+  {
+    "id": "dual",
+    "file": "src/losses.py",
+    "old": "log_alpha - dual_lr",
+    "new": "log_alpha + dual_lr",
+    "test": "test_dual",
+    "reason": "对偶方向错误"
+  },
+  {
+    "id": "bounds",
+    "file": "src/losses.py",
+    "old": "min_log_alpha, max_log_alpha)",
+    "new": "-5., 5.)",
+    "test": "test_bounds",
+    "reason": "忽略边界"
+  },
+  {
+    "id": "duplicates",
+    "file": "src/trainer.py",
+    "old": "scale = min_q_weight",
+    "new": "scale = 1.",
+    "test": "test_duplicates",
+    "reason": "固定惩罚权重"
+  },
+  {
+    "id": "stress_batch",
+    "file": "src/trainer.py",
+    "old": "rate / len(states)",
+    "new": "rate",
+    "test": "test_stress_batch",
+    "reason": "未按批平均"
+  },
+  {
+    "id": "stress_dual",
+    "file": "src/trainer.py",
+    "old": "scale *= np.exp(log_alpha)",
+    "new": "scale *= np.exp(updated)",
+    "test": "test_stress_dual",
+    "reason": "错用新乘子"
+  }
+]

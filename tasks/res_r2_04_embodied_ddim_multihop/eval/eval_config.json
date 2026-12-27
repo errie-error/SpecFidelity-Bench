@@ -1,0 +1,24 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/act.md",
+    "docs/refs/ddim.md",
+    "docs/refs/flow.md",
+    "docs/refs/improved.md",
+    "docs/refs/moe.md",
+    "docs/refs/policy.md",
+    "docs/refs/ppo.md",
+    "docs/refs/rope.md",
+    "docs/refs/scheduler.md",
+    "docs/refs/vla.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/controller.py",
+    "src/flow.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ]
+}

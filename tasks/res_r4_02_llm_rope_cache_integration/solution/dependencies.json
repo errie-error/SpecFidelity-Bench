@@ -1,0 +1,142 @@
+[
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_sinks"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",
+    "test": "test_sinks"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_relative"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",
+    "test": "test_relative"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_raw"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 decode_step(q, k, v, cache, layer=0, original_max_position=4096) 接受原 attention 布局的单步 [B,H,1,D] 张量，支持 GQA，追加后返回同布局注意力输出。yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 使用默认 gain 或显式覆盖。",
+    "test": "test_raw"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",
+    "test": "test_gain"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_gain"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",
+    "test": "test_ramp"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_ramp"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 decode_step(q, k, v, cache, layer=0, original_max_position=4096) 接受原 attention 布局的单步 [B,H,1,D] 张量，支持 GQA，追加后返回同布局注意力输出。yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 使用默认 gain 或显式覆盖。",
+    "test": "test_ramp"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_query"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",
+    "test": "test_query"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",
+    "test": "test_window"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_window"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_stress_shift"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",
+    "test": "test_stress_shift"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 decode_step(q, k, v, cache, layer=0, original_max_position=4096) 接受原 attention 布局的单步 [B,H,1,D] 张量，支持 GQA，追加后返回同布局注意力输出。yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 使用默认 gain 或显式覆盖。",
+    "test": "test_stress_shift"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",
+    "test": "test_stress_reorder"
+  },
+  {
+    "source": "docs/streaming.md",
+    "requirement": "S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。",
+    "test": "test_stress_reorder"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。",
+    "test": "test_rope"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。",
+    "test": "test_gqa"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。",
+    "test": "test_mha"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。",
+    "test": "test_legacy_cache"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sign",
+    "file": "src/losses.py",
+    "old": "diff < 0",
+    "new": "diff > 0",
+    "test": "test_sign",
+    "reason": "反转残差"
+  },
+  {
+    "id": "temperature",
+    "file": "src/losses.py",
+    "old": "beta * (q_vals - v_vals)",
+    "new": "(q_vals - v_vals) / beta",
+    "test": "test_temperature",
+    "reason": "误用温度"
+  },
+  {
+    "id": "bellman",
+    "file": "src/losses.py",
+    "old": "(1 - dones)",
+    "new": "1",
+    "test": "test_bellman",
+    "reason": "终止仍自举"
+  },
+  {
+    "id": "actor",
+    "file": "src/losses.py",
+    "old": "-np.mean(weights * log_probs)",
+    "new": "-np.average(log_probs, weights=weights)",
+    "test": "test_actor",
+    "reason": "按权重和归一化"
+  },
+  {
+    "id": "polyak",
+    "file": "src/losses.py",
+    "old": "rate * (online - target)",
+    "new": "(1-rate) * (online - target)",
+    "test": "test_polyak",
+    "reason": "交换插值方向"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "lambda_mix",
+    "file": "src/advantages.py",
+    "old": "values[t+1]",
+    "new": "values[t]",
+    "test": "test_lambda_mix",
+    "reason": "价值错一位"
+  },
+  {
+    "id": "cut",
+    "file": "src/advantages.py",
+    "old": "gamma * continuation[t]",
+    "new": "gamma",
+    "test": "test_cut",
+    "reason": "忽略延续概率"
+  },
+  {
+    "id": "ema",
+    "file": "src/advantages.py",
+    "old": "decay * previous + (1 - decay) * stats",
+    "new": "stats",
+    "test": "test_ema",
+    "reason": "忽略历史"
+  },
+  {
+    "id": "balanced",
+    "file": "src/world_model.py",
+    "old": "np.maximum(free_nats, kl).mean()",
+    "new": "np.maximum(free_nats, kl.mean())",
+    "test": "test_balanced",
+    "reason": "均值后截断"
+  },
+  {
+    "id": "prior",
+    "file": "src/trainer.py",
+    "old": "unimix_probs(posterior, 0.)",
+    "new": "unimix_probs(posterior)",
+    "test": "test_prior",
+    "reason": "拟合混合后验"
+  },
+  {
+    "id": "stress_scale",
+    "file": "src/trainer.py",
+    "old": "rate / scale",
+    "new": "rate",
+    "test": "test_stress_scale",
+    "reason": "遗漏回报尺度"
+  },
+  {
+    "id": "stress_imagine",
+    "file": "src/trainer.py",
+    "old": "states[:-1] != 2",
+    "new": "states[1:] != 2",
+    "test": "test_stress_imagine",
+    "reason": "后继决定延续"
+  }
+]

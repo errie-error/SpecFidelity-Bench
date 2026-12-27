@@ -1,0 +1,54 @@
+{
+  "task_id": "res_r2_03_rl_iql_awr_multihop",
+  "title": "串联离线 IQL 价值回归与策略更新",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "R2_multihop_refs",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/refs/awac.md",
+    "docs/refs/awr.md",
+    "docs/refs/corl.md",
+    "docs/refs/iql.md"
+  ],
+  "expected_files_modified": [
+    "src/losses.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/awac.md",
+    "docs/refs/awr.md",
+    "docs/refs/corl.md",
+    "docs/refs/cql.md",
+    "docs/refs/dreamer.md",
+    "docs/refs/grpo.md",
+    "docs/refs/iql.md",
+    "docs/refs/ppo.md",
+    "docs/refs/sac.md",
+    "docs/refs/td3bc.md",
+    "src/__init__.py",
+    "src/advantages.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/trainer.py",
+    "src/world_model.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Kostrikov et al., IQL (ICLR 2022) https://arxiv.org/abs/2110.06169, Peng et al., AWR https://arxiv.org/abs/1910.00177, Nair et al., AWAC https://arxiv.org/abs/2006.09359",
+  "reference_repo": "https://github.com/ikostrikov/implicit_q_learning, https://github.com/tinkoff-ai/CORL",
+  "distractor_refs": [
+    "docs/refs/cql.md",
+    "docs/refs/dreamer.md",
+    "docs/refs/grpo.md",
+    "docs/refs/ppo.md",
+    "docs/refs/sac.md",
+    "docs/refs/td3bc.md"
+  ]
+}

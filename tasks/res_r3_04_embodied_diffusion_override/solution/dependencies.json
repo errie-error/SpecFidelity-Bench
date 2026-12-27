@@ -1,0 +1,102 @@
+[
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 覆盖 B1。输入 N>=2 个 0<beta<1 的值，r=sqrt(alpha_bar)，h=(r-r[-1])*r[0]/(r[0]-r[-1])。返回 1-h²/[1,h[:-1]²]，不修改输入，不截断末项。",
+    "test": "test_rescale"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 原始训练日程不变，alpha_bar=cumprod(1-betas)。基线从零等距选点反转，网络预测 eps，x0=(x-sqrt(1-a)*eps)/sqrt(a)，a=alpha_bar[t]。",
+    "test": "test_rescale"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 实现 enforce_zero_terminal_snr(betas) 和 ActionDDIM(betas, steps, low, high)，公开重标定后的 alpha_bar 和 timesteps。",
+    "test": "test_rescale"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 覆盖 B1。输入 N>=2 个 0<beta<1 的值，r=sqrt(alpha_bar)，h=(r-r[-1])*r[0]/(r[0]-r[-1])。返回 1-h²/[1,h[:-1]²]，不修改输入，不截断末项。",
+    "test": "test_zero"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",
+    "test": "test_zero"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 取 j=0..steps-1，t_j=rint(N-j*N/steps)-1（平局取偶），使用实际 prev。steps 不在 [1,N] 时 ValueError。",
+    "test": "test_trailing"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",
+    "test": "test_trailing"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 取 j=0..steps-1，t_j=rint(N-j*N/steps)-1（平局取偶），使用实际 prev。steps 不在 [1,N] 时 ValueError。",
+    "test": "test_single"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 取 j=0..steps-1，t_j=rint(N-j*N/steps)-1（平局取偶），使用实际 prev。steps 不在 [1,N] 时 ValueError。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E3 网络输出 v，x0=sqrt(a)*x-sqrt(1-a)*v，eps=sqrt(a)*v+sqrt(1-a)*x。",
+    "test": "test_endpoint"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 覆盖 B1。输入 N>=2 个 0<beta<1 的值，r=sqrt(alpha_bar)，h=(r-r[-1])*r[0]/(r[0]-r[-1])。返回 1-h²/[1,h[:-1]²]，不修改输入，不截断末项。",
+    "test": "test_endpoint"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",
+    "test": "test_endpoint"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E3 网络输出 v，x0=sqrt(a)*x-sqrt(1-a)*v，eps=sqrt(a)*v+sqrt(1-a)*x。",
+    "test": "test_velocity"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E4 仅在 B2 代入前按末轴 low、high 截断 x0，保留原 eps。",
+    "test": "test_limits"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 确定性反推 sqrt(b)*x0+sqrt(1-b)*eps，b=alpha_bar[prev]，prev<0 时 b=1。",
+    "test": "test_limits"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",
+    "test": "test_limits"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 确定性反推 sqrt(b)*x0+sqrt(1-b)*eps，b=alpha_bar[prev]，prev<0 时 b=1。",
+    "test": "test_direction"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E3 网络输出 v，x0=sqrt(a)*x-sqrt(1-a)*v，eps=sqrt(a)*v+sqrt(1-a)*x。",
+    "test": "test_direction"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E4 仅在 B2 代入前按末轴 low、high 截断 x0，保留原 eps。",
+    "test": "test_direction"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_diffusion"
+  }
+]

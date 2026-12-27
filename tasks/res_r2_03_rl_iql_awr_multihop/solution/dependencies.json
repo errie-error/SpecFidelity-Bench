@@ -1,0 +1,152 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 在 losses 中补齐所有接口，expectile_loss 同时支持 diff 和旧关键字 residual。",
+    "test": "test_sign"
+  },
+  {
+    "source": "docs/refs/iql.md",
+    "requirement": "I1 expectile_loss(diff, tau=.7) 返回 mean(|tau-I(diff<0)| diff²)。价值分支的 diff 取下文 AWAC 的数据动作优势。高分位偏向较好的动作。",
+    "test": "test_sign"
+  },
+  {
+    "source": "docs/refs/awac.md",
+    "requirement": "A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",
+    "test": "test_sign"
+  },
+  {
+    "source": "docs/refs/iql.md",
+    "requirement": "I1 expectile_loss(diff, tau=.7) 返回 mean(|tau-I(diff<0)| diff²)。价值分支的 diff 取下文 AWAC 的数据动作优势。高分位偏向较好的动作。",
+    "test": "test_symmetric"
+  },
+  {
+    "source": "docs/refs/awac.md",
+    "requirement": "A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/refs/awr.md",
+    "requirement": "W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/refs/corl.md",
+    "requirement": "C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/refs/corl.md",
+    "requirement": "C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",
+    "test": "test_overflow"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "docs/refs/iql.md",
+    "requirement": "I1 expectile_loss(diff, tau=.7) 返回 mean(|tau-I(diff<0)| diff²)。价值分支的 diff 取下文 AWAC 的数据动作优势。高分位偏向较好的动作。",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "docs/refs/awac.md",
+    "requirement": "A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "docs/refs/iql.md",
+    "requirement": "I2 Q 分支对数据动作的在线估计做全均方误差回归，目标为 rewards + gamma (1-dones) next_v。",
+    "test": "test_bellman"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_bellman"
+  },
+  {
+    "source": "docs/refs/awr.md",
+    "requirement": "W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。",
+    "test": "test_actor"
+  },
+  {
+    "source": "docs/refs/awac.md",
+    "requirement": "A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",
+    "test": "test_actor"
+  },
+  {
+    "source": "docs/refs/corl.md",
+    "requirement": "C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",
+    "test": "test_actor"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_actor"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 polyak_update(target, online, rate=.005) 将目标向在线值移动 rate 比例。本实验用 q_target 和 q_pred 代表这两个表。",
+    "test": "test_polyak"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_polyak"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_defaults"
+  },
+  {
+    "source": "docs/refs/corl.md",
+    "requirement": "C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",
+    "test": "test_defaults"
+  },
+  {
+    "source": "docs/refs/iql.md",
+    "requirement": "I2 Q 分支对数据动作的在线估计做全均方误差回归，目标为 rewards + gamma (1-dones) next_v。",
+    "test": "test_defaults"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_log_density"
+  },
+  {
+    "source": "docs/refs/awr.md",
+    "requirement": "W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。",
+    "test": "test_log_density"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_keyword"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",
+    "test": "test_heterogeneous"
+  },
+  {
+    "source": "docs/refs/awac.md",
+    "requirement": "A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",
+    "test": "test_heterogeneous"
+  },
+  {
+    "source": "docs/refs/corl.md",
+    "requirement": "C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",
+    "test": "test_heterogeneous"
+  },
+  {
+    "source": "docs/refs/awr.md",
+    "requirement": "W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。",
+    "test": "test_heterogeneous"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_old_value"
+  }
+]

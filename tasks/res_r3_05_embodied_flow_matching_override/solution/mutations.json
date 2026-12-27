@@ -1,0 +1,34 @@
+[
+  {
+    "id": "velocity",
+    "file": "src/flow.py",
+    "old": "velocity(action, noise)",
+    "new": "velocity(noise, action)",
+    "test": "test_path",
+    "reason": "正向速度"
+  },
+  {
+    "id": "uniform",
+    "file": "src/flow.py",
+    "old": "shift*u/((1-u) + shift*u)",
+    "new": "u",
+    "test": "test_shift",
+    "reason": "均匀网格"
+  },
+  {
+    "id": "euler",
+    "file": "src/flow.py",
+    "old": "midpoint_step(field, x, t, end",
+    "new": "euler_step(field, x, t, end",
+    "test": "test_midpoint",
+    "reason": "沿用 Euler"
+  },
+  {
+    "id": "threshold",
+    "file": "src/flow.py",
+    "old": "gripper] >=",
+    "new": "gripper] >",
+    "test": "test_snap",
+    "reason": "遗漏阈值等号"
+  }
+]

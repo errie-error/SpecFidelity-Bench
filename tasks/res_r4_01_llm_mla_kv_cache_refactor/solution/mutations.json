@@ -1,0 +1,42 @@
+[
+  {
+    "id": "scale",
+    "file": "src/attention.py",
+    "old": "q_nope.shape[-1] + q_pe.shape[-1]",
+    "new": "q_nope.shape[-1]",
+    "reason": "遗漏位置维数",
+    "test": "test_scale"
+  },
+  {
+    "id": "absorbed",
+    "file": "src/attention.py",
+    "old": "projected = q_nope @",
+    "new": "projected = -q_nope @",
+    "reason": "吸收投影符号错误",
+    "test": "test_absorbed"
+  },
+  {
+    "id": "causal",
+    "file": "src/attention.py",
+    "old": "np.where(causal_mask(*scores.shape[-2:]), scores, -np.inf)",
+    "new": "scores",
+    "reason": "未屏蔽未来",
+    "test": "test_causal"
+  },
+  {
+    "id": "positional",
+    "file": "src/attention.py",
+    "old": "rope(k_pe, positions)",
+    "new": "k_pe",
+    "reason": "未旋转共享键",
+    "test": "test_positional"
+  },
+  {
+    "id": "stress_chunk",
+    "file": "src/attention.py",
+    "old": "positions = start +",
+    "new": "positions = 0 +",
+    "reason": "分块位置归零",
+    "test": "test_stress_chunk"
+  }
+]

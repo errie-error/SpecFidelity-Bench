@@ -1,0 +1,147 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_oldest"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。",
+    "test": "test_oldest"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_expire"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。",
+    "test": "test_expire"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 继承 Controller 的 step(observation) 查询节奏与 reset()。初始位置和上一步增量均为零，reset 清空全部历史。返回独立位置副本。旧 Controller 仍仅执行原有截断。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_gap"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_gap"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_speed"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_acceleration"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_braking"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S2 为保证下一步仍可行，正向位移 u 需满足 sum_{j>=0} max(u-j*A,0)<=high-p，负向用 |u| 与 p-low。同取满足所有约束的最近位移，更新位置和实际位移。",
+    "test": "test_braking"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 继承 Controller 的 step(observation) 查询节奏与 reset()。初始位置和上一步增量均为零，reset 清空全部历史。返回独立位置副本。旧 Controller 仍仅执行原有截断。",
+    "test": "test_reset"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_reset"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_reset"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。",
+    "test": "test_blend_first"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_blend_first"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 chunking.py 修复 ActionChunkEnsembler(K, action_dim, q=1, m=0.01)，在 controller.py 新增 SafeController(policy, ensemble, low, high, v_max, a_max, dt)，复用 rollout。",
+    "test": "test_stress_axes"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_stress_axes"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S2 为保证下一步仍可行，正向位移 u 需满足 sum_{j>=0} max(u-j*A,0)<=high-p，负向用 |u| 与 p-low。同取满足所有约束的最近位移，更新位置和实际位移。",
+    "test": "test_stress_axes"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",
+    "test": "test_stress_reversals"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。",
+    "test": "test_stress_reversals"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",
+    "test": "test_stress_reversals"
+  },
+  {
+    "source": "docs/safety.md",
+    "requirement": "S2 为保证下一步仍可行，正向位移 u 需满足 sum_{j>=0} max(u-j*A,0)<=high-p，负向用 |u| 与 p-low。同取满足所有约束的最近位移，更新位置和实际位移。",
+    "test": "test_stress_reversals"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 继承 Controller 的 step(observation) 查询节奏与 reset()。初始位置和上一步增量均为零，reset 清空全部历史。返回独立位置副本。旧 Controller 仍仅执行原有截断。",
+    "test": "test_stress_reversals"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_chunking"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_controller"
+  }
+]

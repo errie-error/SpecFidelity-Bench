@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r4_01_llm_mla_kv_cache_refactor",
+  "title": "集成 MLA 压缩缓存与吸收式解码",
+  "track": "research",
+  "domain": "llm",
+  "fidelity_layer": "L4_integration",
+  "sub_dimension": "R4_framework_integration",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/impl_notes.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/attention.py",
+    "src/cache.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/impl_notes.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/alignment.py",
+    "src/decoding.py",
+    "src/routing.py",
+    "src/tensor_ops.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "DeepSeek-V2 §2.1.2 https://arxiv.org/abs/2405.04434",
+  "reference_repo": "https://github.com/deepseek-ai/DeepSeek-V2、https://github.com/huggingface/transformers"
+}

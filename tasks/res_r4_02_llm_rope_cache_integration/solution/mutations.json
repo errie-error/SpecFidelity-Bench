@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sinks",
+    "file": "src/cache.py",
+    "old": "return np.r_[0:self.sink_size, n-self.window_size:n]",
+    "new": "return np.arange(n-self.capacity, n)",
+    "reason": "丢失起始项",
+    "test": "test_sinks"
+  },
+  {
+    "id": "gain",
+    "file": "src/attention.py",
+    "old": "yarn_mscale(scale) if",
+    "new": "1.0 if",
+    "reason": "未校正温度",
+    "test": "test_gain"
+  },
+  {
+    "id": "query",
+    "file": "src/attention.py",
+    "old": "positions[-1:]",
+    "new": "positions[:1]",
+    "reason": "查询位置归零",
+    "test": "test_query"
+  },
+  {
+    "id": "stress_scale",
+    "file": "src/attention.py",
+    "old": "cache.seen[layer] /",
+    "new": "len(positions) /",
+    "reason": "按驻留长度缩放",
+    "test": "test_stress_scale"
+  },
+  {
+    "id": "stress_shift",
+    "file": "src/attention.py",
+    "old": "positions = cache.relative_positions(layer)",
+    "new": "positions = cache.positions(layer)",
+    "reason": "以绝对位置旋转",
+    "test": "test_stress_shift"
+  }
+]

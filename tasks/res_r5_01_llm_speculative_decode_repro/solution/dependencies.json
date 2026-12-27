@@ -1,0 +1,207 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_residual"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_fallback"
+  },
+  {
+    "source": "docs/experiment.md",
+    "requirement": "T2 对二元及三元上下文合成模型，首项和后续条件分布应与纯目标采样一致。固定种子组比较两步联合频率，另用离散枚举核查单步分解。",
+    "test": "test_exact"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_exact"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_exact"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_batch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "test": "test_batch"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_bonus"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。",
+    "test": "test_bonus"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",
+    "test": "test_budget"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "test": "test_budget"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",
+    "test": "test_gamma"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_ratio"
+  },
+  {
+    "source": "docs/experiment.md",
+    "requirement": "T1 单个 np.random.default_rng(seed)，先顺序 choice(V,p=q) 完成草稿，再逐项 random() < 接受率（概率 1 也消耗），替代和奖励均用 choice(V,p=分布)。",
+    "test": "test_ratio"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_reject"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_reject"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K1 cache.KVCache.truncate(length) 将各层回退至绝对长度 length，更新 seen，裁掉末尾 KV，不可恢复已淘汰前缀。微基准容量至少为提示长度加 limit，两份缓存均以第 0 层 K=V=[1,T,1] 存放 token ID。",
+    "test": "test_truncate"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K1 cache.KVCache.truncate(length) 将各层回退至绝对长度 length，更新 seen，裁掉末尾 KV，不可恢复已淘汰前缀。微基准容量至少为提示长度加 limit，两份缓存均以第 0 层 K=V=[1,T,1] 存放 token ID。",
+    "test": "test_stress_calls"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。",
+    "test": "test_stress_calls"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K1 cache.KVCache.truncate(length) 将各层回退至绝对长度 length，更新 seen，裁掉末尾 KV，不可恢复已淘汰前缀。微基准容量至少为提示长度加 limit，两份缓存均以第 0 层 K=V=[1,T,1] 存放 token ID。",
+    "test": "test_stress_rollback"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。",
+    "test": "test_stress_rollback"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "test": "test_stress_rollback"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。",
+    "test": "test_telemetry"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_telemetry"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",
+    "test": "test_stress_eos"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。",
+    "test": "test_stress_eos"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_stress_eos"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",
+    "test": "test_stress_bonus_eos"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。",
+    "test": "test_stress_bonus_eos"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_stress_bonus_eos"
+  },
+  {
+    "source": "docs/cache_contract.md",
+    "requirement": "K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。",
+    "test": "test_stress_rounds"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_stress_rounds"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",
+    "test": "test_stress_rounds"
+  },
+  {
+    "source": "docs/experiment.md",
+    "requirement": "T2 对二元及三元上下文合成模型，首项和后续条件分布应与纯目标采样一致。固定种子组比较两步联合频率，另用离散枚举核查单步分解。",
+    "test": "test_stress_bigram"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_stress_bigram"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_stress_bigram"
+  },
+  {
+    "source": "docs/experiment.md",
+    "requirement": "T2 对二元及三元上下文合成模型，首项和后续条件分布应与纯目标采样一致。固定种子组比较两步联合频率，另用离散枚举核查单步分解。",
+    "test": "test_stress_trigram"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",
+    "test": "test_stress_trigram"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",
+    "test": "test_stress_trigram"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 generate、score、KVCache 行为。仅修改 src/decoding.py、src/cache.py、src/tensor_ops.py。",
+    "test": "test_generate"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 generate、score、KVCache 行为。仅修改 src/decoding.py、src/cache.py、src/tensor_ops.py。",
+    "test": "test_score"
+  }
+]

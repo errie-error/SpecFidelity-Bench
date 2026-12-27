@@ -1,0 +1,34 @@
+[
+  {
+    "id": "extrema",
+    "file": "src/tokenizer.py",
+    "old": "[1, 99]",
+    "new": "[0, 100]",
+    "test": "test_percentiles",
+    "reason": "用极值拟合"
+  },
+  {
+    "id": "offset",
+    "file": "src/tokenizer.py",
+    "old": "1 - idx",
+    "new": "2 - idx",
+    "test": "test_tail",
+    "reason": "尾部错位"
+  },
+  {
+    "id": "threshold",
+    "file": "src/tokenizer.py",
+    "old": ">= self.threshold",
+    "new": "> self.threshold",
+    "test": "test_gripper",
+    "reason": "等号判为关闭"
+  },
+  {
+    "id": "edge",
+    "file": "src/tokenizer.py",
+    "old": "(edges[:-1] + edges[1:]) / 2",
+    "new": "edges[:-1]",
+    "test": "test_centers",
+    "reason": "解码到左端点"
+  }
+]

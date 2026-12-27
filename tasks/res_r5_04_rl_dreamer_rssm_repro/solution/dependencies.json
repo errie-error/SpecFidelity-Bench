@@ -1,0 +1,207 @@
+[
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_lambda_mix"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_cut"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_bootstrap"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I2 advantages.return_scale(returns, previous=None, decay=.9) 对所有元素取线性插值的 [p05,p95]。首批直接初始化，以后按 decay*previous+(1-decay)*当前 更新。返回 (更新后的向量, max(1, 更新后两端之差))。",
+    "test": "test_percentile"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I2 advantages.return_scale(returns, previous=None, decay=.9) 对所有元素取线性插值的 [p05,p95]。首批直接初始化，以后按 decay*previous+(1-decay)*当前 更新。返回 (更新后的向量, max(1, 更新后两端之差))。",
+    "test": "test_ema"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I2 advantages.return_scale(returns, previous=None, decay=.9) 对所有元素取线性插值的 [p05,p95]。首批直接初始化，以后按 decay*previous+(1-decay)*当前 更新。返回 (更新后的向量, max(1, 更新后两端之差))。",
+    "test": "test_floor"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",
+    "test": "test_mix"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",
+    "test": "test_balanced"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",
+    "test": "test_balanced"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",
+    "test": "test_head"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",
+    "test": "test_head"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B3 world_model.twohot_loss(logits, values, support) 取双热标签与末轴 log_softmax 的交叉熵，对样本平均。",
+    "test": "test_head"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_stress_imagine"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I3 trainer.imagine(prior, rewards, values, horizon, rng) 接收转移 logits 和解码后的两个三元向量，返回 [H,3,128] 的默认 lambda_returns。三行分别从 0、1、2 出发，每步用 rng.random((3,128))，选默认 unimix 行累积概率首次严格超过随机数的后继。奖励与 continuation 取当前状态，仅状态 2 的 continuation 为 0，仍继续采样。",
+    "test": "test_stress_imagine"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",
+    "test": "test_stress_imagine"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
+    "test": "test_prior"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C1 三行先验 [3,3]、奖励和价值头 [3,41] 的 logits 初始全零。后验 logits 为 12*eye(3)[[1,2,0]]，真实奖励 [1,2,-1]。两个头均用 bins(41,4.)。",
+    "test": "test_prior"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 更新算子为 log((1-step)*softmax(旧 logits)+step*目标概率)。先验向未混合后验概率、奖励头向真实双热标签移动 rate。想象后按起点平均 R[0] 的 128 列，先平均再编码为价值标签，价值步长 rate/S，S 使用默认 return_scale 跨轮累积。",
+    "test": "test_prior"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
+    "test": "test_fit"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C1 三行先验 [3,3]、奖励和价值头 [3,41] 的 logits 初始全零。后验 logits 为 12*eye(3)[[1,2,0]]，真实奖励 [1,2,-1]。两个头均用 bins(41,4.)。",
+    "test": "test_fit"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B3 world_model.twohot_loss(logits, values, support) 取双热标签与末轴 log_softmax 的交叉熵，对样本平均。",
+    "test": "test_fit"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",
+    "test": "test_fit"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 按 protocol 先拟合转移与奖励，再用新模型和旧价值想象，最后用整条想象批的尺度调整价值学习率。所有轮次共用 default_rng(seed)。",
+    "test": "test_calibration"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_calibration"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 更新算子为 log((1-step)*softmax(旧 logits)+step*目标概率)。先验向未混合后验概率、奖励头向真实双热标签移动 rate。想象后按起点平均 R[0] 的 128 列，先平均再编码为价值标签，价值步长 rate/S，S 使用默认 return_scale 跨轮累积。",
+    "test": "test_calibration"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_rssm(seed=42, rounds=40, horizon=4, rate=.4) 返回 (history, 解码奖励, 解码价值, prior logits, 最后百分位向量)。history 每行是默认平衡 KL 与奖励交叉熵，含初始行和每轮更新后记录。0<rate<1，轮数与步数为正。",
+    "test": "test_stress_seed"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 按 protocol 先拟合转移与奖励，再用新模型和旧价值想象，最后用整条想象批的尺度调整价值学习率。所有轮次共用 default_rng(seed)。",
+    "test": "test_stress_seed"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I3 trainer.imagine(prior, rewards, values, horizon, rng) 接收转移 logits 和解码后的两个三元向量，返回 [H,3,128] 的默认 lambda_returns。三行分别从 0、1、2 出发，每步用 rng.random((3,128))，选默认 unimix 行累积概率首次严格超过随机数的后继。奖励与 continuation 取当前状态，仅状态 2 的 continuation 为 0，仍继续采样。",
+    "test": "test_stress_seed"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 按 protocol 先拟合转移与奖励，再用新模型和旧价值想象，最后用整条想象批的尺度调整价值学习率。所有轮次共用 default_rng(seed)。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C1 三行先验 [3,3]、奖励和价值头 [3,41] 的 logits 初始全零。后验 logits 为 12*eye(3)[[1,2,0]]，真实奖励 [1,2,-1]。两个头均用 bins(41,4.)。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 更新算子为 log((1-step)*softmax(旧 logits)+step*目标概率)。先验向未混合后验概率、奖励头向真实双热标签移动 rate。想象后按起点平均 R[0] 的 128 列，先平均再编码为价值标签，价值步长 rate/S，S 使用默认 return_scale 跨轮累积。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I2 advantages.return_scale(returns, previous=None, decay=.9) 对所有元素取线性插值的 [p05,p95]。首批直接初始化，以后按 decay*previous+(1-decay)*当前 更新。返回 (更新后的向量, max(1, 更新后两端之差))。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I3 trainer.imagine(prior, rewards, values, horizon, rng) 接收转移 logits 和解码后的两个三元向量，返回 [H,3,128] 的默认 lambda_returns。三行分别从 0、1、2 出发，每步用 rng.random((3,128))，选默认 unimix 行累积概率首次严格超过随机数的后继。奖励与 continuation 取当前状态，仅状态 2 的 continuation 为 0，仍继续采样。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",
+    "test": "test_stress_scale"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I1 advantages.lambda_returns(rewards, values, continuation, gamma=.9, lam=.8) 沿首轴逆推 R[t]=r[t]+gamma*c[t]*((1-lam)*v[t+1]+lam*R[t+1])。values 多一个时间步，R[H]=v[H]。",
+    "test": "test_stress_transition"
+  },
+  {
+    "source": "docs/imagination.md",
+    "requirement": "I3 trainer.imagine(prior, rewards, values, horizon, rng) 接收转移 logits 和解码后的两个三元向量，返回 [H,3,128] 的默认 lambda_returns。三行分别从 0、1、2 出发，每步用 rng.random((3,128))，选默认 unimix 行累积概率首次严格超过随机数的后继。奖励与 continuation 取当前状态，仅状态 2 的 continuation 为 0，仍继续采样。",
+    "test": "test_stress_transition"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",
+    "test": "test_stress_transition"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_heads"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_returns"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_train"
+  }
+]

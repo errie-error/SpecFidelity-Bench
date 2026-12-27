@@ -1,0 +1,54 @@
+{
+  "task_id": "res_r2_05_embodied_vla_tokenizer_multihop",
+  "title": "复现机器人动作的词表尾部编码",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "R2_multihop_refs",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/refs/openvla.md",
+    "docs/refs/robot.md",
+    "docs/refs/rt2.md",
+    "docs/refs/stats.md"
+  ],
+  "expected_files_modified": [
+    "src/tokenizer.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/act.md",
+    "docs/refs/dp.md",
+    "docs/refs/flow.md",
+    "docs/refs/moe.md",
+    "docs/refs/openvla.md",
+    "docs/refs/ppo.md",
+    "docs/refs/robot.md",
+    "docs/refs/rope.md",
+    "docs/refs/rt2.md",
+    "docs/refs/stats.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/controller.py",
+    "src/diffusion.py",
+    "src/flow.py",
+    "src/se3.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Kim et al., OpenVLA (CoRL 2024), https://arxiv.org/abs/2406.09246；Brohan et al., RT-2 (2023), https://arxiv.org/abs/2307.15818",
+  "reference_repo": "https://github.com/openvla/openvla, https://github.com/huggingface/lerobot",
+  "distractor_refs": [
+    "docs/refs/dp.md",
+    "docs/refs/act.md",
+    "docs/refs/flow.md",
+    "docs/refs/ppo.md",
+    "docs/refs/moe.md",
+    "docs/refs/rope.md"
+  ]
+}

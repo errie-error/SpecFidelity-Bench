@@ -1,0 +1,38 @@
+{
+  "task_id": "res_r4_04_rl_sac_nstep_buffer_integration",
+  "title": "接通优先级多步回放与 SAC 目标",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L4_integration",
+  "sub_dimension": "R4_framework_integration",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/per.md",
+    "docs/returns.md",
+    "docs/sac.md"
+  ],
+  "expected_files_modified": [
+    "src/buffers.py",
+    "src/losses.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/per.md",
+    "docs/returns.md",
+    "docs/sac.md",
+    "src/__init__.py",
+    "src/advantages.py",
+    "src/envs.py",
+    "src/trainer.py",
+    "src/world_model.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Haarnoja et al., SAC https://arxiv.org/abs/1812.05905, Schaul et al., PER https://arxiv.org/abs/1511.05952, Hessel et al., Rainbow https://arxiv.org/abs/1710.02298",
+  "reference_repo": "https://github.com/vwxyzjn/cleanrl, https://github.com/google-deepmind/reverb"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "length",
+    "file": "src/alignment.py",
+    "old": "total / np.maximum(count, 1)",
+    "new": "total",
+    "reason": "使用序列和",
+    "test": "test_length"
+  },
+  {
+    "id": "gap",
+    "file": "src/alignment.py",
+    "old": "- gamma_beta_ratio)",
+    "new": ") - gamma_beta_ratio",
+    "reason": "遗漏间隔缩放",
+    "test": "test_gap"
+  },
+  {
+    "id": "flip",
+    "file": "src/alignment.py",
+    "old": "np.logaddexp(0, margin)",
+    "new": "np.logaddexp(0, -margin)",
+    "reason": "标签未反转",
+    "test": "test_flip"
+  },
+  {
+    "id": "skip",
+    "file": "src/alignment.py",
+    "old": "valid_a & valid_b",
+    "new": "valid_a + valid_b",
+    "reason": "单侧空行仍参与平均",
+    "test": "test_skip"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "residual",
+    "file": "src/tensor_ops.py",
+    "old": "np.maximum(p - q, 0.)",
+    "new": "np.abs(p - q)",
+    "reason": "误用绝对差",
+    "test": "test_residual"
+  },
+  {
+    "id": "bonus",
+    "file": "src/decoding.py",
+    "old": "draw(batch[-1])",
+    "new": "draw(batch[0])",
+    "reason": "奖励使用首行",
+    "test": "test_bonus"
+  },
+  {
+    "id": "ratio",
+    "file": "src/decoding.py",
+    "old": "p[x] / q[x]",
+    "new": "p[x]",
+    "reason": "忽略提议概率",
+    "test": "test_ratio"
+  },
+  {
+    "id": "stress_rollback",
+    "file": "src/decoding.py",
+    "old": "store.truncate(len(tokens))",
+    "new": "store.truncate(len(tokens) + 1)",
+    "reason": "多保留一个草稿项",
+    "test": "test_stress_rollback"
+  },
+  {
+    "id": "telemetry",
+    "file": "src/decoding.py",
+    "old": "stats[\"proposed\"] += len(proposals)",
+    "new": "stats[\"proposed\"] += 1",
+    "reason": "按轮计数",
+    "test": "test_telemetry"
+  },
+  {
+    "id": "truncate",
+    "file": "src/cache.py",
+    "old": ":keep, :",
+    "new": ":keep+1, :",
+    "reason": "回退切片偏一",
+    "test": "test_truncate"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r4_05_embodied_act_controller_integration",
+  "title": "集成 ACT 动作块与关节安全控制",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L4_integration",
+  "sub_dimension": "R4_framework_integration",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/paper_body.md",
+    "docs/safety.md"
+  ],
+  "expected_files_modified": [
+    "src/chunking.py",
+    "src/controller.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/paper_body.md",
+    "docs/safety.md",
+    "src/__init__.py",
+    "src/diffusion.py",
+    "src/flow.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Zhao et al., Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (RSS 2023), https://arxiv.org/abs/2304.13705",
+  "reference_repo": "https://github.com/tonyzhaozh/act, https://github.com/huggingface/lerobot"
+}

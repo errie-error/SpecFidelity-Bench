@@ -1,0 +1,102 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 fit(actions, vocab_size, gripper=None, threshold=0.5) 为类方法，返回实例。normalize、encode、decode 均保留 (...,D) 形状，不修改输入。",
+    "test": "test_percentiles"
+  },
+  {
+    "source": "docs/refs/stats.md",
+    "requirement": "L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",
+    "test": "test_percentiles"
+  },
+  {
+    "source": "docs/refs/stats.md",
+    "requirement": "L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/refs/stats.md",
+    "requirement": "L2 常量维归一化为 0，解码恒取 q1。",
+    "test": "test_constant"
+  },
+  {
+    "source": "docs/refs/openvla.md",
+    "requirement": "V1 使用 256 个等距边界 linspace(-1,1,256)，bin_idx=digitize(x,edges,right=False)-1，token=vocab_size-1-bin_idx。返回整数数组。",
+    "test": "test_constant"
+  },
+  {
+    "source": "docs/refs/openvla.md",
+    "requirement": "V2 逆映射后取相邻边界的算术中心，再逆归一化。256 个编码对应 255 个中心，索引 255 与 254 共享最后中心。",
+    "test": "test_constant"
+  },
+  {
+    "source": "docs/refs/rt2.md",
+    "requirement": "R1 每个动作分量占一个整数符号，保持通道次序。此配置保留 256 个符号，词表不足 256 或解码 ID 在保留区以外时抛 ValueError。",
+    "test": "test_tail"
+  },
+  {
+    "source": "docs/refs/openvla.md",
+    "requirement": "V1 使用 256 个等距边界 linspace(-1,1,256)，bin_idx=digitize(x,edges,right=False)-1，token=vocab_size-1-bin_idx。返回整数数组。",
+    "test": "test_tail"
+  },
+  {
+    "source": "docs/refs/stats.md",
+    "requirement": "L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",
+    "test": "test_tail"
+  },
+  {
+    "source": "docs/refs/openvla.md",
+    "requirement": "V2 逆映射后取相邻边界的算术中心，再逆归一化。256 个编码对应 255 个中心，索引 255 与 254 共享最后中心。",
+    "test": "test_centers"
+  },
+  {
+    "source": "docs/refs/stats.md",
+    "requirement": "L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",
+    "test": "test_centers"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 用 VLAActionTokenizer(q1, q99, vocab_size, gripper=None, threshold=0.5) 对齐机器人统计量和语言词表。gripper 为可选非负通道索引。",
+    "test": "test_gripper"
+  },
+  {
+    "source": "docs/refs/robot.md",
+    "requirement": "G1 夹爪绕过统计量，原值 >= threshold 时归一化为 +1，否则 -1，沿用连续通道编码。解码时中心非负输出 1.0，否则 0.0。",
+    "test": "test_gripper"
+  },
+  {
+    "source": "docs/refs/openvla.md",
+    "requirement": "V1 使用 256 个等距边界 linspace(-1,1,256)，bin_idx=digitize(x,edges,right=False)-1，token=vocab_size-1-bin_idx。返回整数数组。",
+    "test": "test_gripper"
+  },
+  {
+    "source": "docs/refs/robot.md",
+    "requirement": "G1 夹爪绕过统计量，原值 >= threshold 时归一化为 +1，否则 -1，沿用连续通道编码。解码时中心非负输出 1.0，否则 0.0。",
+    "test": "test_binary"
+  },
+  {
+    "source": "docs/refs/openvla.md",
+    "requirement": "V2 逆映射后取相邻边界的算术中心，再逆归一化。256 个编码对应 255 个中心，索引 255 与 254 共享最后中心。",
+    "test": "test_binary"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 fit(actions, vocab_size, gripper=None, threshold=0.5) 为类方法，返回实例。normalize、encode、decode 均保留 (...,D) 形状，不修改输入。",
+    "test": "test_copy"
+  },
+  {
+    "source": "docs/refs/robot.md",
+    "requirement": "G1 夹爪绕过统计量，原值 >= threshold 时归一化为 +1，否则 -1，沿用连续通道编码。解码时中心非负输出 1.0，否则 0.0。",
+    "test": "test_copy"
+  },
+  {
+    "source": "docs/refs/rt2.md",
+    "requirement": "R1 每个动作分量占一个整数符号，保持通道次序。此配置保留 256 个符号，词表不足 256 或解码 ID 在保留区以外时抛 ValueError。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_tokenizer"
+  }
+]

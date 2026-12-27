@@ -1,0 +1,87 @@
+[
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",
+    "test": "test_bounds"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_bounds"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",
+    "test": "test_clamp"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_clamp"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_blend"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",
+    "test": "test_blend"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 yarn_mscale(scale, factor=0.1) 当 scale<=1 返回 1，否则为 1+factor ln(scale)。gain 默认取该值，显式 mscale 直接覆盖。",
+    "test": "test_gain"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 yarn_mscale(scale, factor=0.1) 当 scale<=1 返回 1，否则为 1+factor ln(scale)。gain 默认取该值，显式 mscale 直接覆盖。",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_temperature"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 返回同形数组，positions 对应倒数第二轴。不得修改输入。奇数宽或 scale<=0 抛 ValueError。L=original_max_position。",
+    "test": "test_override"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 yarn_mscale(scale, factor=0.1) 当 scale<=1 返回 1，否则为 1+factor ln(scale)。gain 默认取该值，显式 mscale 直接覆盖。",
+    "test": "test_override"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 返回同形数组，positions 对应倒数第二轴。不得修改输入。奇数宽或 scale<=0 抛 ValueError。L=original_max_position。",
+    "test": "test_readonly"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。",
+    "test": "test_readonly"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 返回同形数组，positions 对应倒数第二轴。不得修改输入。奇数宽或 scale<=0 抛 ValueError。L=original_max_position。",
+    "test": "test_odd"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 rope、attention 行为。仅修改 src/attention.py。",
+    "test": "test_rope"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 rope、attention 行为。仅修改 src/attention.py。",
+    "test": "test_gqa"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 rope、attention 行为。仅修改 src/attention.py。",
+    "test": "test_mha"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "stride",
+    "file": "src/diffusion.py",
+    "old": "steps // inference_steps",
+    "new": "round(steps / inference_steps)",
+    "test": "test_stride",
+    "reason": "错误四舍五入"
+  },
+  {
+    "id": "terminal",
+    "file": "src/diffusion.py",
+    "old": "1. if prev",
+    "new": "self.alpha_bar[0] if prev",
+    "test": "test_terminal",
+    "reason": "末步残留噪声"
+  },
+  {
+    "id": "clip",
+    "file": "src/diffusion.py",
+    "old": "eps = (x -",
+    "new": "eps = eps + 0 * (x -",
+    "test": "test_clip",
+    "reason": "沿用旧方向"
+  },
+  {
+    "id": "variance",
+    "file": "src/diffusion.py",
+    "old": "sigma = eta",
+    "new": "sigma = eta**2",
+    "test": "test_variance",
+    "reason": "重复缩放随机强度"
+  }
+]

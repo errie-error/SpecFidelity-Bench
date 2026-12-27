@@ -1,0 +1,40 @@
+{
+  "task_id": "res_r5_04_rl_dreamer_rssm_repro",
+  "title": "复现 Dreamer 潜空间想象与价值校准",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "R5_microbench_repro",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/appendix_b.md",
+    "docs/imagination.md",
+    "docs/paper_body.md",
+    "docs/protocol.md"
+  ],
+  "expected_files_modified": [
+    "src/world_model.py",
+    "src/advantages.py",
+    "src/trainer.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/appendix_b.md",
+    "docs/imagination.md",
+    "docs/paper_body.md",
+    "docs/protocol.md",
+    "src/__init__.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/losses.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Hafner et al., DreamerV3 (2023/2025) https://arxiv.org/abs/2301.04104",
+  "reference_repo": "https://github.com/danijar/dreamerv3"
+}

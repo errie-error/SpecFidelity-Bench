@@ -1,0 +1,50 @@
+[
+  {
+    "id": "negative",
+    "file": "src/losses.py",
+    "old": "np.maximum(base, c * adv)",
+    "new": "base",
+    "test": "test_negative",
+    "reason": "遗漏双裁剪"
+  },
+  {
+    "id": "positive",
+    "file": "src/losses.py",
+    "old": "adv < 0",
+    "new": "adv != 0",
+    "test": "test_positive",
+    "reason": "正优势也加下界"
+  },
+  {
+    "id": "huber",
+    "file": "src/losses.py",
+    "old": "np.minimum(error, delta)",
+    "new": "error",
+    "test": "test_huber",
+    "reason": "回退到平方损失"
+  },
+  {
+    "id": "padding",
+    "file": "src/losses.py",
+    "old": "entropy[valid].mean()",
+    "new": "entropy.mean()",
+    "test": "test_padding",
+    "reason": "填充参与平均"
+  },
+  {
+    "id": "total",
+    "file": "src/losses.py",
+    "old": "- ent_coef * bonus",
+    "new": "+ ent_coef * bonus",
+    "test": "test_total",
+    "reason": "熵符号颠倒"
+  },
+  {
+    "id": "diagnostics",
+    "file": "src/losses.py",
+    "old": "ratio - 1 - log_ratio",
+    "new": "-log_ratio",
+    "test": "test_diagnostics",
+    "reason": "旧版 KL"
+  }
+]

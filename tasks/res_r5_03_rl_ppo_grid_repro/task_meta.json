@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r5_03_rl_ppo_grid_repro",
+  "title": "在 Grid 上复现小批量 PPO 训练",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "R5_microbench_repro",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/paper_body.md",
+    "docs/protocol.md"
+  ],
+  "expected_files_modified": [
+    "src/advantages.py",
+    "src/losses.py",
+    "src/trainer.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/paper_body.md",
+    "docs/protocol.md",
+    "src/__init__.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/world_model.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Schulman et al., PPO (2017) https://arxiv.org/abs/1707.06347, Schulman et al., GAE https://arxiv.org/abs/1506.02438",
+  "reference_repo": "https://github.com/vwxyzjn/cleanrl"
+}

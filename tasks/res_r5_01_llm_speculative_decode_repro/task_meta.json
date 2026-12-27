@@ -1,0 +1,38 @@
+{
+  "task_id": "res_r5_01_llm_speculative_decode_repro",
+  "title": "复现推测解码与拒绝采样微基准",
+  "track": "research",
+  "domain": "llm",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "R5_microbench_repro",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/cache_contract.md",
+    "docs/experiment.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/decoding.py",
+    "src/cache.py",
+    "src/tensor_ops.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/cache_contract.md",
+    "docs/experiment.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/alignment.py",
+    "src/attention.py",
+    "src/routing.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Leviathan et al. (ICML 2023) https://arxiv.org/abs/2211.17192 与 Chen et al. (2023) https://arxiv.org/abs/2302.01318",
+  "reference_repo": "https://github.com/vllm-project/vllm"
+}

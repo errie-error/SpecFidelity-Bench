@@ -1,0 +1,152 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",
+    "test": "test_timeout"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",
+    "test": "test_padding"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",
+    "test": "test_tail"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",
+    "test": "test_columns"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",
+    "test": "test_surrogate"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",
+    "test": "test_kl"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",
+    "test": "test_joint"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B3 两个梯度已除以实际批大小，按拼接后的 L2 范数等比缩到至多 max_norm，再按状态汇总。",
+    "test": "test_joint"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C1 Grid(2,3) 的位置编码为 2*x+y。one-hot 线性层 policy[4,4] 为 logits，value[4] 为标量预测，均从零开始。trainer.grid_return(policy) 用三步有限期递推求从原点到达目标的概率，目标吸收。",
+    "test": "test_baseline"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C1 Grid(2,3) 的位置编码为 2*x+y。one-hot 线性层 policy[4,4] 为 logits，value[4] 为标量预测，均从零开始。trainer.grid_return(policy) 用三步有限期递推求从原点到达目标的概率，目标吸收。",
+    "test": "test_improvement"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",
+    "test": "test_improvement"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",
+    "test": "test_improvement"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",
+    "test": "test_stop"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 每批先记 KL，严格大于 target_kl 时跳过该批并结束本轮所有剩余 epoch。否则沿负梯度 SGD，同一状态的梯度相加。下一轮重新采样。",
+    "test": "test_stop"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",
+    "test": "test_stop"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",
+    "test": "test_stress_tail_batch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",
+    "test": "test_stress_tail_batch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 每批先记 KL，严格大于 target_kl 时跳过该批并结束本轮所有剩余 epoch。否则沿负梯度 SGD，同一状态的梯度相加。下一轮重新采样。",
+    "test": "test_stress_tail_batch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",
+    "test": "test_stress_replay"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",
+    "test": "test_stress_replay"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",
+    "test": "test_stress_snapshot"
+  },
+  {
+    "source": "docs/protocol.md",
+    "requirement": "C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",
+    "test": "test_stress_snapshot"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",
+    "test": "test_stress_snapshot"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",
+    "test": "test_stress_snapshot"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B3 两个梯度已除以实际批大小，按拼接后的 L2 范数等比缩到至多 max_norm，再按状态汇总。",
+    "test": "test_stress_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 每批先记 KL，严格大于 target_kl 时跳过该批并结束本轮所有剩余 epoch。否则沿负梯度 SGD，同一状态的梯度相加。下一轮重新采样。",
+    "test": "test_stress_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_returns"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_rollout"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_loss"
+  }
+]

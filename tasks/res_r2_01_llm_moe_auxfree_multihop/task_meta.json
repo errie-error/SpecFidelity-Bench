@@ -1,0 +1,52 @@
+{
+  "task_id": "res_r2_01_llm_moe_auxfree_multihop",
+  "title": "复现无辅助损失的分组专家路由",
+  "track": "research",
+  "domain": "llm",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "R2_multihop_refs",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/refs/deepseek_v2.md",
+    "docs/refs/deepseek_v3.md",
+    "docs/refs/gshard.md",
+    "docs/refs/switch.md"
+  ],
+  "expected_files_modified": [
+    "src/routing.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/deepseek_v2.md",
+    "docs/refs/deepseek_v3.md",
+    "docs/refs/flash_attention.md",
+    "docs/refs/gshard.md",
+    "docs/refs/lora.md",
+    "docs/refs/mqa.md",
+    "docs/refs/rope.md",
+    "docs/refs/spec_decode.md",
+    "docs/refs/switch.md",
+    "src/__init__.py",
+    "src/alignment.py",
+    "src/attention.py",
+    "src/cache.py",
+    "src/decoding.py",
+    "src/tensor_ops.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "DeepSeek-V3 Technical Report §2.1.2 https://arxiv.org/abs/2412.19437 与 DeepSeek-V2 https://arxiv.org/abs/2405.04434",
+  "reference_repo": "https://github.com/deepseek-ai/DeepSeek-V3、https://github.com/deepseek-ai/DeepSeek-V2",
+  "distractor_refs": [
+    "docs/refs/flash_attention.md",
+    "docs/refs/lora.md",
+    "docs/refs/mqa.md",
+    "docs/refs/rope.md",
+    "docs/refs/spec_decode.md"
+  ]
+}

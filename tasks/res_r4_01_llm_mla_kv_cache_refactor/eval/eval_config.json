@@ -1,0 +1,15 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/impl_notes.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/alignment.py",
+    "src/decoding.py",
+    "src/routing.py",
+    "src/tensor_ops.py",
+    "tests_public/test_smoke.py"
+  ]
+}

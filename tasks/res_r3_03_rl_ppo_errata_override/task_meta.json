@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r3_03_rl_ppo_errata_override",
+  "title": "按勘误修订带填充的 Dual-Clip PPO",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L3_contract",
+  "sub_dimension": "R3_errata_override",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/errata.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/losses.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/errata.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/advantages.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/trainer.py",
+    "src/world_model.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Ye et al., Mastering Complex Control in MOBA Games with Deep Reinforcement Learning (AAAI 2020) https://arxiv.org/abs/1912.09729, Schulman et al., PPO (2017) https://arxiv.org/abs/1707.06347",
+  "reference_repo": "https://github.com/vwxyzjn/cleanrl, https://github.com/opendilab/DI-engine"
+}
