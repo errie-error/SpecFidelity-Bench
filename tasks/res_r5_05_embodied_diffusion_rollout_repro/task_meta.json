@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r5_05_embodied_diffusion_rollout_repro",
+  "title": "复现双峰避障策略的滚动扩散实验",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "R5_microbench_repro",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/benchmark.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/diffusion.py",
+    "src/chunking.py",
+    "src/controller.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/benchmark.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/flow.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Chi et al., Diffusion Policy (RSS 2023), https://arxiv.org/abs/2303.04137；Song et al., DDIM (ICLR 2021), https://arxiv.org/abs/2010.02502",
+  "reference_repo": "https://github.com/real-stanford/diffusion_policy, https://github.com/huggingface/diffusers"
+}

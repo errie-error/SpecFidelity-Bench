@@ -1,0 +1,78 @@
+--- a/src/flow.py
++++ b/src/flow.py
+@@ -1,4 +1,6 @@
+ """Straight interpolation paths and explicit ODE solvers."""
++import numbers
++
+ import numpy as np
+ 
+ 
+@@ -27,3 +29,68 @@
+     for i in range(steps):
+         x = method(field, x, i * dt, dt)
+     return x
++
++
++def _validate_steps(steps):
++    if isinstance(steps, (bool, np.bool_)) or not isinstance(steps, (int, np.integer)):
++        raise ValueError("steps must be a positive integer")
++    steps = int(steps)
++    if steps < 1:
++        raise ValueError("steps must be a positive integer")
++    return steps
++
++
++def _validate_shift(shift):
++    if isinstance(shift, (bool, np.bool_)) or not isinstance(shift, numbers.Real):
++        raise ValueError("shift must be finite and positive")
++    value = float(shift)
++    if not np.isfinite(value) or value <= 0:
++        raise ValueError("shift must be finite and positive")
++    return value
++
++
++def training_pair(action, noise, t):
++    """Return the reverse-time path point and velocity at time t.
++
++    Time runs from pure noise at ``t == 1`` to the clean action at ``t == 0``.
++    """
++    action = np.asarray(action)
++    noise = np.asarray(noise)
++    return t * noise + (1 - t) * action, noise - action
++
++
++def time_grid(steps, shift=2.):
++    """Return the descending time grid from noise (1) to action (0)."""
++    steps = _validate_steps(steps)
++    shift = _validate_shift(shift)
++    u = 1.0 - np.arange(steps + 1, dtype=float) / steps
++    scaled = shift * u
++    times = scaled / ((1.0 - u) + scaled)
++    times[0] = 1.0
++    times[-1] = 0.0
++    return times
++
++
++def sample_actions(field, noise, steps, shift=2., gripper=None):
++    """Integrate a reverse-time flow field from noise to an action."""
++    times = time_grid(steps, shift)
++    x = np.array(noise, dtype=float, copy=True)
++
++    if gripper is not None:
++        if isinstance(gripper, (bool, np.bool_)) or not isinstance(gripper, (int, np.integer)):
++            raise ValueError("gripper must be an index into the last axis")
++        gripper = int(gripper)
++        if x.ndim < 1 or not -x.shape[-1] <= gripper < x.shape[-1]:
++            raise ValueError("gripper must be an index into the last axis")
++
++    for i in range(len(times) - 1):
++        t = times[i]
++        dt = times[i + 1] - t
++        k = field(x, t)
++        x = x + dt * field(x + dt * k / 2, t + dt / 2)
++
++    if gripper is not None:
++        channel = x[..., gripper]
++        x[..., gripper] = np.where(channel >= 0.5, 1.0, 0.0)
++
++    return x

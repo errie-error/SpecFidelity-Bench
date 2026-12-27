@@ -1,0 +1,75 @@
+{
+  "task_id": "res_r2_05_embodied_vla_tokenizer_multihop",
+  "passed": true,
+  "started": "2026-12-26T08:16:17.736118+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 215.737,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "items": {
+    "tests_public/test_smoke.py::test_smoke": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_percentiles": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_clip": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_constant": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_tail": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_centers": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_gripper": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_binary": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_copy": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_invalid": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_legacy_tokenizer": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 20,
+  "prompt_tokens": 687524,
+  "completion_tokens": 59957,
+  "reasoning_tokens": 48693,
+  "seconds": 215.919
+}

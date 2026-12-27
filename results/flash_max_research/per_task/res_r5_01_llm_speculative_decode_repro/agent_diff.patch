@@ -1,0 +1,243 @@
+--- a/src/cache.py
++++ b/src/cache.py
+@@ -15,7 +15,11 @@
+ 
+     def positions(self, layer):
+         end = self.seen.get(layer, 0)
+-        return np.arange(max(0, end - self.capacity), end)
++        if layer in self.layers:
++            held = self.layers[layer][0].shape[-2]
++        else:
++            held = min(end, self.capacity)
++        return np.arange(end - held, end)
+ 
+     def append(self, layer, keys, values):
+         if keys.shape[:-1] != values.shape[:-1]:
+@@ -28,6 +32,32 @@
+         self.seen[layer] = self.seen.get(layer, 0) + keys.shape[-2]
+         return self.read(layer)
+ 
++    def truncate(self, length):
++        """Roll every layer back to the absolute sequence length ``length``.
++
++        Only KV entries that are still retained can survive a truncation.  In
++        particular, prefixes that have already fallen out of the bounded cache
++        are never reconstructed.  Lengths beyond a layer's current end are
++        ignored, since truncation never extends a cache.
++        """
++        if isinstance(length, bool) or not isinstance(length, (int, np.integer)):
++            raise ValueError("length must be an integer")
++        length = int(length)
++        if length < 0:
++            raise ValueError("invalid length")
++
++        for layer, pair in list(self.layers.items()):
++            end = self.seen.get(layer, 0)
++            if length >= end:
++                continue
++            held = pair[0].shape[-2]
++            start = end - held
++            keep = min(held, max(0, length - start))
++            self.layers[layer] = tuple(
++                x[..., :keep, :].copy() for x in pair
++            )
++            self.seen[layer] = length
++
+     def read(self, layer):
+         return tuple(x.copy() for x in self.layers[layer])
+ 
+--- a/src/decoding.py
++++ b/src/decoding.py
+@@ -1,7 +1,8 @@
+ """Decode one sequence with a caller-supplied next-token model."""
+ import numpy as np
+ 
+-from .tensor_ops import log_softmax, softmax
++from .cache import KVCache
++from .tensor_ops import log_softmax, residual_probs, softmax
+ 
+ 
+ def greedy(logits):
+@@ -37,3 +38,159 @@
+         scores.append(log_softmax(model(tuple(tokens)))[token])
+         tokens.append(token)
+     return np.array(scores)
++
++
++def _positive_int(value):
++    return (not isinstance(value, bool)
++            and isinstance(value, (int, np.integer))
++            and value > 0)
++
++
++def _nonnegative_int(value):
++    return (not isinstance(value, bool)
++            and isinstance(value, (int, np.integer))
++            and value >= 0)
++
++
++def _write_token_ids(cache, tokens):
++    """Store token IDs as layer-0 K=V with shape [1, T, 1]."""
++    arr = np.asarray(tokens, dtype=np.int64).reshape(1, -1, 1)
++    cache.append(0, arr, arr.copy())
++
++
++def speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42):
++    """Autoregressive speculative decoding with rejection sampling.
++
++    ``target`` is called once per round with ``m + 1`` prefixes and returns a
++    probability array of shape ``[m + 1, V]``.  ``draft`` is called once per
++    proposed token and returns a probability vector of shape ``[V]``.  The
++    returned caches mirror the generated token IDs in layer 0.
++    """
++    if not _positive_int(gamma):
++        raise ValueError("gamma must be a positive integer")
++    if not _nonnegative_int(limit):
++        raise ValueError("limit must be a non-negative integer")
++    gamma = int(gamma)
++    limit = int(limit)
++
++    rng = np.random.default_rng(seed)
++    tokens = list(prompt)
++    prompt_length = len(tokens)
++
++    cache_capacity = max(1, prompt_length + limit)
++    target_cache = KVCache(cache_capacity)
++    draft_cache = KVCache(cache_capacity)
++    _write_token_ids(target_cache, tokens)
++    _write_token_ids(draft_cache, tokens)
++
++    proposed = 0
++    accepted = 0
++    target_calls = 0
++
++    while len(tokens) - prompt_length < limit:
++        remaining = limit - (len(tokens) - prompt_length)
++        block_size = min(gamma, remaining)
++
++        # Propose the complete block first.  Always snapshot draft
++        # probabilities because the draft model may reuse its output buffer.
++        draft_tokens = []
++        draft_snapshots = []
++        proposal_context = list(tokens)
++        for _ in range(block_size):
++            q = np.array(draft(tuple(proposal_context)), dtype=float, copy=True)
++            token = int(rng.choice(q.shape[-1], p=q))
++            draft_tokens.append(token)
++            draft_snapshots.append(q)
++            proposal_context.append(token)
++
++        proposed += block_size
++
++        # Both caches first receive the full draft block.
++        _write_token_ids(target_cache, draft_tokens)
++        _write_token_ids(draft_cache, draft_tokens)
++
++        # A single batched target call verifies the committed prefix through
++        # the end of the entire draft block.
++        prefixes = []
++        verify_context = list(tokens)
++        prefixes.append(tuple(verify_context))
++        for token in draft_tokens:
++            verify_context.append(token)
++            prefixes.append(tuple(verify_context))
++        target_probs = np.array(target(prefixes), dtype=float, copy=True)
++        target_calls += 1
++
++        committed_before = len(tokens)
++        accepted_in_block = 0
++        rejected = False
++        accepted_eos = False
++
++        for index in range(block_size):
++            p = target_probs[index]
++            q = draft_snapshots[index]
++            token = draft_tokens[index]
++            p_token = float(p[token])
++            q_token = float(q[token])
++            if q_token > 0.0:
++                acceptance_prob = min(1.0, p_token / q_token)
++            else:
++                acceptance_prob = 1.0 if p_token > 0.0 else 0.0
++
++            # Always consume a uniform draw for every item inspected,
++            # including when the acceptance probability is exactly one.
++            if rng.random() < acceptance_prob:
++                accepted_in_block += 1
++                accepted += 1
++                if eos is not None and token == eos:
++                    accepted_eos = True
++                    break
++            else:
++                rejected = True
++                break
++
++        if accepted_eos:
++            tokens.extend(draft_tokens[:accepted_in_block])
++            # Discard any unaccepted suffix from the already-written block.
++            if committed_before + block_size > len(tokens):
++                target_cache.truncate(len(tokens))
++                draft_cache.truncate(len(tokens))
++            break
++
++        if rejected:
++            # Keep the accepted prefix of the block, roll both caches back to
++            # it, then write the residual replacement token to both sides.
++            tokens.extend(draft_tokens[:accepted_in_block])
++            target_cache.truncate(len(tokens))
++            draft_cache.truncate(len(tokens))
++
++            p = target_probs[accepted_in_block]
++            q = draft_snapshots[accepted_in_block]
++            replacement_dist = residual_probs(p, q)
++            replacement = int(rng.choice(replacement_dist.shape[-1],
++                                         p=replacement_dist))
++            tokens.append(replacement)
++            _write_token_ids(target_cache, [replacement])
++            _write_token_ids(draft_cache, [replacement])
++            if eos is not None and replacement == eos:
++                break
++            continue
++
++        # The entire block was accepted and did not contain an accepted EOS.
++        tokens.extend(draft_tokens)
++        # Caches already match the accepted tokens.
++        if len(tokens) - prompt_length < limit:
++            bonus_dist = target_probs[block_size]
++            bonus = int(rng.choice(bonus_dist.shape[-1], p=bonus_dist))
++            tokens.append(bonus)
++            _write_token_ids(target_cache, [bonus])
++            _write_token_ids(draft_cache, [bonus])
++            if eos is not None and bonus == eos:
++                break
++
++    stats = {
++        "proposed": proposed,
++        "accepted": accepted,
++        "target_calls": target_calls,
++        "acceptance_rate": accepted / proposed if proposed else 0,
++    }
++    return tokens, stats, target_cache, draft_cache
+--- a/src/tensor_ops.py
++++ b/src/tensor_ops.py
+@@ -29,3 +29,20 @@
+ def swiglu(x, gate, up, down):
+     hidden = linear(x, gate)
+     return linear(hidden * sigmoid(hidden) * linear(x, up), down)
++
++
++def residual_probs(p, q, axis=-1):
++    """Return the normalized positive part of ``p - q``.
++
++    If the residual has zero mass (for example when ``p`` and ``q`` are the
++    same distribution), fall back to ``p``.  Normalization is performed along
++    ``axis`` so batched distributions are handled as well.
++    """
++    p = np.asarray(p, dtype=float)
++    q = np.asarray(q, dtype=float)
++    residual = np.maximum(0.0, p - q)
++    total = residual.sum(axis=axis, keepdims=True)
++    positive = total > 0.0
++    safe_total = np.where(positive, total, 1.0)
++    normalized = residual / safe_total
++    return np.where(positive, normalized, p)

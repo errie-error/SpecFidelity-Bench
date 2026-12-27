@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bounds",
+    "file": "src/attention.py",
+    "old": "np.floor(boundary",
+    "new": "np.ceil(boundary",
+    "reason": "下界向上取整",
+    "test": "test_bounds"
+  },
+  {
+    "id": "clamp",
+    "file": "src/attention.py",
+    "old": "max(0, np.floor(boundary(beta_fast)))",
+    "new": "np.floor(boundary(beta_fast))",
+    "reason": "漏掉下界截断",
+    "test": "test_clamp"
+  },
+  {
+    "id": "blend",
+    "file": "src/attention.py",
+    "old": "gamma * freq)",
+    "new": "gamma * freq / scale)",
+    "reason": "全频段插值",
+    "test": "test_blend"
+  },
+  {
+    "id": "temperature",
+    "file": "src/attention.py",
+    "old": "yarn_mscale(scale) if",
+    "new": "1.0 if",
+    "reason": "忽略温度",
+    "test": "test_temperature"
+  }
+]

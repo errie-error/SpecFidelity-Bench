@@ -1,0 +1,253 @@
+{
+  "task_id": "res_r4_01_llm_mla_kv_cache_refactor",
+  "passed": false,
+  "started": "2026-12-26T09:29:32.434887+00:00",
+  "stop": "RepeatedFormatError",
+  "agent_seconds": 386.149,
+  "violations": [],
+  "pytest_exit": 1,
+  "hidden_passed": 5,
+  "hidden_total": 29,
+  "items": {
+    "tests_public/test_smoke.py::test_legacy": {
+      "hidden": false,
+      "label": null,
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_scale": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_absorbed": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_causal": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_positional": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_latent": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp3_stability",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_decode_context": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp3_stability",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_layers": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_copy": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp1_contract",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_clear": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp1_contract",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_stress_chunk": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp4_coupled",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_stress_beams": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp4_coupled",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_stress_decode": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp4_coupled",
+      "exception": "AssertionError"
+    },
+    "eval/test_eval.py::test_rope": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_gqa": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_mha": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_legacy_cache": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_limits": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp1_contract",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_shapes": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp1_contract",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_heads": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_ownership": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp1_contract",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_ramp": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_temperature": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_sinks": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp2_fidelity",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_snapshot": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp3_stability",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_resume": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp4_coupled",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_window_oracle": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp4_coupled",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_random_stream": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "failed",
+      "checkpoint": "cp5_stress",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_bytes": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp5_stress",
+      "exception": "AttributeError"
+    },
+    "eval/test_eval.py::test_speed": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "checkpoint": "cp5_stress",
+      "exception": "AttributeError"
+    }
+  },
+  "errors": [],
+  "warning_violations": [],
+  "rng_violations": [],
+  "checkpoints": {
+    "cp1_contract": {
+      "passed": 5,
+      "total": 10,
+      "rate": 0.5
+    },
+    "cp2_fidelity": {
+      "passed": 0,
+      "total": 8,
+      "rate": 0.0
+    },
+    "cp3_stability": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "cp4_coupled": {
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "cp5_stress": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0
+    }
+  },
+  "checkpoint_level": 0,
+  "turns": 6,
+  "tools": 8,
+  "prompt_tokens": 176909,
+  "completion_tokens": 98843,
+  "reasoning_tokens": 98398,
+  "seconds": 386.522
+}

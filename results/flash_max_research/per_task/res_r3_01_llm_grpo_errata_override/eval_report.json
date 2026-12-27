@@ -1,0 +1,85 @@
+{
+  "task_id": "res_r3_01_llm_grpo_errata_override",
+  "passed": true,
+  "started": "2026-12-26T08:16:56.931632+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 190.846,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 12,
+  "hidden_total": 12,
+  "items": {
+    "tests_public/test_smoke.py::test_legacy": {
+      "hidden": false,
+      "label": null,
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_center": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_higher": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_lower": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_unfavorable": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_global_mean": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_empty_row": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_kone": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_empty": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_invalid_groups": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_invalid_mask": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_finite": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_dpo": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 19,
+  "tools": 20,
+  "prompt_tokens": 710577,
+  "completion_tokens": 60019,
+  "reasoning_tokens": 42227,
+  "seconds": 191.084
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "scale",
+    "file": "src/attention.py",
+    "old": "np.sqrt(d + r)",
+    "new": "np.sqrt(d)",
+    "test": "test_scale",
+    "reason": "漏计位置维度"
+  },
+  {
+    "id": "projection",
+    "file": "src/attention.py",
+    "old": "projected = q_nope @",
+    "new": "projected = -q_nope @",
+    "test": "test_absorbed",
+    "reason": "投影符号反转"
+  },
+  {
+    "id": "temperature",
+    "file": "src/attention.py",
+    "old": "mscale_factor)**2",
+    "new": "mscale_factor)",
+    "test": "test_temperature",
+    "reason": "温度遗漏平方"
+  },
+  {
+    "id": "ramp",
+    "file": "src/attention.py",
+    "old": "1 - ramp + ramp / scale",
+    "new": "1 - ramp + ramp / scale**2",
+    "test": "test_ramp",
+    "reason": "过度压缩低频"
+  },
+  {
+    "id": "rebase",
+    "file": "src/attention.py",
+    "old": "pos = start + np.arange(t)",
+    "new": "pos = start + 1 + np.arange(t)",
+    "test": "test_positional",
+    "reason": "插入相位偏移"
+  },
+  {
+    "id": "tail",
+    "file": "src/cache.py",
+    "old": "k = self.sink_size",
+    "new": "k = 0",
+    "test": "test_sinks",
+    "reason": "忽略常驻前缀"
+  },
+  {
+    "id": "alias",
+    "file": "src/cache.py",
+    "old": "seen=self.seen.copy()",
+    "new": "seen=self.seen",
+    "test": "test_snapshot",
+    "reason": "导出共享计数"
+  },
+  {
+    "id": "restore",
+    "file": "src/cache.py",
+    "old": "obj = cls(state[\"capacity\"], state[\"sink_size\"])",
+    "new": "obj = cls(state[\"capacity\"])",
+    "test": "test_resume",
+    "reason": "恢复丢失常驻参数"
+  },
+  {
+    "id": "decode_only",
+    "file": "src/attention.py",
+    "test": "test_decode_context",
+    "old": "if absorbed:",
+    "new": "if absorbed and t == 1 and yarn_scale == 1:",
+    "reason": "只在未缩放的单步解码使用吸收路径"
+  }
+]

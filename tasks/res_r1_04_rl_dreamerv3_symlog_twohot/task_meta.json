@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r1_04_rl_dreamerv3_symlog_twohot",
+  "title": "补齐 DreamerV3 标量预测与潜变量损失",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "R1_body_appendix",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/appendix_b.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/world_model.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/appendix_b.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/advantages.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/losses.py",
+    "src/trainer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Hafner et al., DreamerV3 v1 (2023, symlog 空间 255 个等距支撑点) https://arxiv.org/abs/2301.04104v1",
+  "reference_repo": "https://github.com/danijar/dreamerv3"
+}

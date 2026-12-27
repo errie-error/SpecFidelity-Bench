@@ -1,0 +1,7 @@
+{
+  "res_r1_01_llm_grpo_group_norm": "d9eedf938644fdfef2ec77318fc52b5d37fff9cee9583a27ffde4437dd601fe2",
+  "res_r2_04_embodied_ddim_multihop": "af60f26aa7acc63323fb96223484abcadf4fb09756e5841d50c20e2921d1902c",
+  "res_r3_03_rl_ppo_errata_override": "7ca7d66892646e760c29d96dcc4e81609f6dcd7357434b12b0576514eb386b1e",
+  "res_r4_01_llm_mla_kv_cache_refactor": "7abfb4256ffe8b7bc4983bacc436c6bf521e8347e3274438546a443445ee1724",
+  "res_r5_04_rl_dreamer_rssm_repro": "87c887e9fe93830dfd6383e0c8be20c4789a5e1c242d108c622a5c135bc7516f"
+}

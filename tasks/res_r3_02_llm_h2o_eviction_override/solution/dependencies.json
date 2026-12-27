@@ -1,0 +1,92 @@
+[
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",
+    "test": "test_sink"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。",
+    "test": "test_sink"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。",
+    "test": "test_oldest"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",
+    "test": "test_oldest"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 H2O 以历史注意力累加值衡量重要性。追加后保护最新 recent_size 项，超容量时淘汰其余项中得分最低的一项。",
+    "test": "test_recent"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。",
+    "test": "test_recent"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 新项旧分为 0。淘汰前所有项同步更新 score=decay*score+attn_step，包含受保护项。",
+    "test": "test_decay"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",
+    "test": "test_decay"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
+    "test": "test_order"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。",
+    "test": "test_order"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 新项旧分为 0。淘汰前所有项同步更新 score=decay*score+attn_step，包含受保护项。",
+    "test": "test_aligned"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
+    "test": "test_aligned"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
+    "test": "test_copies"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 H2O 以历史注意力累加值衡量重要性。追加后保护最新 recent_size 项，超容量时淘汰其余项中得分最低的一项。",
+    "test": "test_no_recent"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 新项旧分为 0。淘汰前所有项同步更新 score=decay*score+attn_step，包含受保护项。",
+    "test": "test_no_recent"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",
+    "test": "test_budget"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",
+    "test": "test_shape"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 KVCache 行为。仅修改 src/cache.py。",
+    "test": "test_legacy_cache"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 两端先单位化，dot<0 翻转后一端。对 alpha∈[0,1] 取最短弧，θ=acos(dot)，正弦权重 sin((1-alpha)θ)、sin(alpha*θ) 除以 sinθ。对齐后 dot>0.9995 改用单位化线性插值。",
+    "test": "test_hemisphere"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 se3.py 实现 slerp(q0,q1,alpha)、so3_exp(w)、so3_log(R)、se3_error(current_pose,target_pose)。沿用 wxyz 四元数、列向量和 4×4 齐次位姿，输入保持不变。",
+    "test": "test_hemisphere"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 两端先单位化，dot<0 翻转后一端。对 alpha∈[0,1] 取最短弧，θ=acos(dot)，正弦权重 sin((1-alpha)θ)、sin(alpha*θ) 除以 sinθ。对齐后 dot>0.9995 改用单位化线性插值。",
+    "test": "test_small"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",
+    "test": "test_tiny"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",
+    "test": "test_pi"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B3 令 [R,p] 为 inverse(current_pose)@target_pose。返回拼接的 (J⁻¹p,w)，w=log(R)，J⁻¹=I-W/2+cW²，c=(1-θ/2*cot(θ/2))/θ²，零角极限 1/12。",
+    "test": "test_body"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 se3.py 实现 slerp(q0,q1,alpha)、so3_exp(w)、so3_log(R)、se3_error(current_pose,target_pose)。沿用 wxyz 四元数、列向量和 4×4 齐次位姿，输入保持不变。",
+    "test": "test_body"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",
+    "test": "test_twist"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B3 令 [R,p] 为 inverse(current_pose)@target_pose。返回拼接的 (J⁻¹p,w)，w=log(R)，J⁻¹=I-W/2+cW²，c=(1-θ/2*cot(θ/2))/θ²，零角极限 1/12。",
+    "test": "test_twist"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S1 low、high 为包含原点的三维盒边界。先按轴截断目标位置，再将 xy 径向缩至半径 radius 的 z 轴圆柱内，z 不变，姿态不变。",
+    "test": "test_projection"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 在 controller.py 实现 CartesianTracker(low,high,radius,v_max,w_max,dt)，提供 project(point)、step(current,target)、track(initial,waypoints,max_steps=1000)。初态可行，限速与 dt 为正。",
+    "test": "test_projection"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",
+    "test": "test_limits"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",
+    "test": "test_short"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 se3.py 实现 slerp(q0,q1,alpha)、so3_exp(w)、so3_log(R)、se3_error(current_pose,target_pose)。沿用 wxyz 四元数、列向量和 4×4 齐次位姿，输入保持不变。",
+    "test": "test_short"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",
+    "test": "test_budget"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",
+    "test": "test_repeated"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",
+    "test": "test_repeated"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S1 low、high 为包含原点的三维盒边界。先按轴截断目标位置，再将 xy 径向缩至半径 radius 的 z 轴圆柱内，z 不变，姿态不变。",
+    "test": "test_stress_route"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",
+    "test": "test_stress_route"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S3 回放用半径 1、盒 [-1,1]³、dt=0.1、速度 0.5 和 1，依次经过 [2,2,0.3]、[-0.6,0.2,0] 和原点，交替大角度旋转。其他参数遵循同一协议。",
+    "test": "test_stress_route"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",
+    "test": "test_stress_route"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",
+    "test": "test_stress_route"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",
+    "test": "test_stress_rotations"
+  },
+  {
+    "source": "docs/benchmark.md",
+    "requirement": "S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",
+    "test": "test_stress_rotations"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",
+    "test": "test_stress_rotations"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_se3"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_controller"
+  }
+]

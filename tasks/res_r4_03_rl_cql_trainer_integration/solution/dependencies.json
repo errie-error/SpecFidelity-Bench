@@ -1,0 +1,122 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",
+    "test": "test_density"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",
+    "test": "test_stable"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.) 返回 (alpha_loss, 新 log_alpha)。alpha_loss=-exp(log_alpha)*(diff-target_action_gap)，对 log_alpha 梯度下降后裁至给定区间。",
+    "test": "test_dual"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.) 返回 (alpha_loss, 新 log_alpha)。alpha_loss=-exp(log_alpha)*(diff-target_action_gap)，对 log_alpha 梯度下降后裁至给定区间。",
+    "test": "test_bounds"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 trainer 中实现 cql_step(table, states, actions, targets, random_actions, policy_actions, log_pi, uniform_density, rate=.1, min_q_weight=1., temp=1., log_alpha=None, target_action_gap=0., dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.)。返回更新前的 (diff, alpha_loss) 和新 log_alpha 组成的三元组。关闭双变量时后两项为 0 和 None。",
+    "test": "test_disabled"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",
+    "test": "test_duplicates"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。",
+    "test": "test_duplicates"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。",
+    "test": "test_bellman"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 trainer 中实现 cql_step(table, states, actions, targets, random_actions, policy_actions, log_pi, uniform_density, rate=.1, min_q_weight=1., temp=1., log_alpha=None, target_action_gap=0., dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.)。返回更新前的 (diff, alpha_loss) 和新 log_alpha 组成的三元组。关闭双变量时后两项为 0 和 None。",
+    "test": "test_stress_dual"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。",
+    "test": "test_stress_dual"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",
+    "test": "test_stress_dual"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 losses.cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.) 返回 (alpha_loss, 新 log_alpha)。alpha_loss=-exp(log_alpha)*(diff-target_action_gap)，对 log_alpha 梯度下降后裁至给定区间。",
+    "test": "test_stress_dual"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",
+    "test": "test_stress_batch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。",
+    "test": "test_stress_batch"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",
+    "test": "test_stress_batch"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。",
+    "test": "test_stress_fit"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",
+    "test": "test_stress_fit"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",
+    "test": "test_stress_candidates"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",
+    "test": "test_stress_candidates"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。",
+    "test": "test_stress_candidates"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_update"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_train"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_loss"
+  }
+]

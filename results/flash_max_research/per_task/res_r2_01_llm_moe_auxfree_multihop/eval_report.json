@@ -1,0 +1,80 @@
+{
+  "task_id": "res_r2_01_llm_moe_auxfree_multihop",
+  "passed": true,
+  "started": "2026-12-26T08:14:31.867810+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 105.616,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 11,
+  "hidden_total": 11,
+  "items": {
+    "tests_public/test_smoke.py::test_legacy": {
+      "hidden": false,
+      "label": null,
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_group_sum": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_selection": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_unbiased": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_scale": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_ties": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_negative": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_batch": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_controller": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_invalid": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_alias": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_route": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 16,
+  "tools": 17,
+  "prompt_tokens": 346082,
+  "completion_tokens": 32522,
+  "reasoning_tokens": 25206,
+  "seconds": 105.853
+}

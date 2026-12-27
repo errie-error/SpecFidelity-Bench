@@ -1,0 +1,84 @@
+--- a/src/losses.py
++++ b/src/losses.py
+@@ -27,9 +27,78 @@
+     return -np.take_along_axis(logs, actions[..., None], axis=-1).mean()
+ 
+ 
+-def expectile_loss(residual, tau=.7):
+-    weight = np.where(residual > 0, tau, 1 - tau)
+-    return np.mean(weight * residual**2)
++def expectile_loss(diff=None, tau=.7, residual=None):
++    """Expectile regression loss.
++
++    The inverse-temperature expectile weight is ``tau`` on positive
++    residuals and ``1 - tau`` on negative ones.  Both the new ``diff``
++    argument and the legacy ``residual`` keyword are accepted.
++    """
++    if diff is None:
++        if residual is None:
++            raise TypeError("expectile_loss() requires diff or residual")
++        diff = residual
++    elif residual is not None:
++        raise TypeError("expectile_loss() got both diff and residual")
++    diff = np.asarray(diff, dtype=float)
++    weight = np.where(diff < 0, 1. - tau, tau)
++    return np.mean(weight * diff**2)
++
++
++def awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.):
++    """Per-sample AWR weights from the data-action advantage.
++
++    ``beta`` is the inverse temperature.  The exponent is clipped before
++    exponentiation so that large advantages cannot overflow and weights
++    stay bounded above by ``max_weight``.
++    """
++    q_vals = np.asarray(q_vals, dtype=float)
++    v_vals = np.asarray(v_vals, dtype=float)
++    advantage = q_vals - v_vals
++    log_cap = np.log(max_weight)
++    return np.exp(np.minimum(beta * advantage, log_cap))
++
++
++def polyak_update(target, online, rate=.005):
++    """Move ``target`` toward ``online`` by ``rate`` without mutating inputs."""
++    target = np.asarray(target, dtype=float)
++    online = np.asarray(online, dtype=float)
++    return target + rate * (online - target)
++
++
++def iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs,
++                    gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005):
++    """Compute one offline IQL/AWR batch update.
++
++    Returns ``(v_loss, q_loss, policy_loss, updated_q_target)``.  All three
++    losses use the pre-update snapshots; the updated target is returned as
++    a new vector and none of the input arrays are modified.
++    """
++    q_target = np.asarray(q_target, dtype=float)
++    v = np.asarray(v, dtype=float)
++    q_pred = np.asarray(q_pred, dtype=float)
++    rewards = np.asarray(rewards, dtype=float)
++    next_v = np.asarray(next_v, dtype=float)
++    dones = np.asarray(dones, dtype=float)
++    log_probs = np.asarray(log_probs, dtype=float)
++
++    inputs = (q_target, v, q_pred, rewards, next_v, dones, log_probs)
++    if any(item.shape != q_target.shape for item in inputs[1:]):
++        raise ValueError("iql_step_losses inputs must have equal length")
++
++    # IQL value regression uses the data-action advantage q_target - v.
++    v_loss = expectile_loss(q_target - v, tau=tau)
++
++    # Q regression toward the Bellman target built from next_v.
++    q_backup = rewards + gamma * (1. - dones) * next_v
++    q_loss = np.mean((q_pred - q_backup)**2)
++
++    # AWR policy update weighted by exp(beta * (q_target - v)).
++    weights = awr_actor_weights(q_target, v, beta=beta, max_weight=max_weight)
++    policy_loss = -np.mean(weights * log_probs)
++
++    updated_target = polyak_update(q_target, q_pred, rate=rate)
++    return v_loss, q_loss, policy_loss, updated_target
+ 
+ 
+ def conservative_loss(q, actions):

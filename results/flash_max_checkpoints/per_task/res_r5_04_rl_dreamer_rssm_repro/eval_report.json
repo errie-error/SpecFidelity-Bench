@@ -1,0 +1,200 @@
+{
+  "task_id": "res_r5_04_rl_dreamer_rssm_repro",
+  "passed": false,
+  "started": "2026-12-26T09:29:32.415356+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 373.67,
+  "violations": [],
+  "pytest_exit": 1,
+  "hidden_passed": 23,
+  "hidden_total": 24,
+  "items": {
+    "tests_public/test_smoke.py::test_compatibility": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_api": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_schema": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_legacy": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_copy": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    },
+    "eval/test_eval.py::test_encode": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_decode": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_mix": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_balanced": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_lambda": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_scale": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_decay": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp2_fidelity"
+    },
+    "eval/test_eval.py::test_kl_fd": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp3_stability"
+    },
+    "eval/test_eval.py::test_deadzone": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp3_stability"
+    },
+    "eval/test_eval.py::test_head_fd": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp3_stability"
+    },
+    "eval/test_eval.py::test_extreme": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "failed",
+      "checkpoint": "cp3_stability",
+      "exception": "RuntimeWarning"
+    },
+    "eval/test_eval.py::test_resume": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed",
+      "checkpoint": "cp4_coupled"
+    },
+    "eval/test_eval.py::test_slow": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp4_coupled"
+    },
+    "eval/test_eval.py::test_actor": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp4_coupled"
+    },
+    "eval/test_eval.py::test_stream": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed",
+      "checkpoint": "cp4_coupled"
+    },
+    "eval/test_eval.py::test_trajectory": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp4_coupled"
+    },
+    "eval/test_eval.py::test_seeds": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp5_stress"
+    },
+    "eval/test_eval.py::test_fuzz": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed",
+      "checkpoint": "cp5_stress"
+    },
+    "eval/test_eval.py::test_speed": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp5_stress"
+    },
+    "eval/test_eval.py::test_legacy_imagine": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed",
+      "checkpoint": "cp1_contract"
+    }
+  },
+  "errors": [],
+  "warning_violations": [],
+  "rng_violations": [],
+  "checkpoints": {
+    "cp1_contract": {
+      "passed": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "cp2_fidelity": {
+      "passed": 7,
+      "total": 7,
+      "rate": 1.0
+    },
+    "cp3_stability": {
+      "passed": 3,
+      "total": 4,
+      "rate": 0.75
+    },
+    "cp4_coupled": {
+      "passed": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "cp5_stress": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1.0
+    }
+  },
+  "checkpoint_level": 2,
+  "turns": 20,
+  "tools": 22,
+  "prompt_tokens": 1573293,
+  "completion_tokens": 99773,
+  "reasoning_tokens": 85428,
+  "seconds": 374.047
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r3_04_embodied_diffusion_override",
+  "title": "按勘误修复末端信噪比与动作反推",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L3_contract",
+  "sub_dimension": "R3_errata_override",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/errata.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/diffusion.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/errata.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/controller.py",
+    "src/flow.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Chi et al., Diffusion Policy (RSS 2023), https://arxiv.org/abs/2303.04137；Lin et al., Common Diffusion Noise Schedules and Sample Steps Are Flawed (WACV 2024), https://arxiv.org/abs/2305.08891",
+  "reference_repo": "https://github.com/real-stanford/diffusion_policy, https://github.com/huggingface/diffusers"
+}

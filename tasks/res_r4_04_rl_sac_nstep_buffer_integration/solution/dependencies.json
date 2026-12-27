@@ -1,0 +1,147 @@
+[
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_timeout"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "test": "test_timeout"
+  },
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_pending"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "test": "test_clear"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/per.md",
+    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",
+    "test": "test_floor"
+  },
+  {
+    "source": "docs/per.md",
+    "requirement": "R2 P 正比于 priorities**alpha。独立 default_rng(seed).choice 按 P 有放回采样。IS=(N P)^(-beta)，除以整个有效表的最大 IS。",
+    "test": "test_sampling"
+  },
+  {
+    "source": "docs/per.md",
+    "requirement": "R2 P 正比于 priorities**alpha。独立 default_rng(seed).choice 按 P 有放回采样。IS=(N P)^(-beta)，除以整个有效表的最大 IS。",
+    "test": "test_global"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "test": "test_global"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",
+    "test": "test_stress_ring"
+  },
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_stress_ring"
+  },
+  {
+    "source": "docs/per.md",
+    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",
+    "test": "test_stress_ring"
+  },
+  {
+    "source": "docs/sac.md",
+    "requirement": "S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",
+    "test": "test_target"
+  },
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_target"
+  },
+  {
+    "source": "docs/sac.md",
+    "requirement": "S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",
+    "test": "test_weighted"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",
+    "test": "test_weighted"
+  },
+  {
+    "source": "docs/sac.md",
+    "requirement": "S2 自动调温使用当前动作，返回 -log_alpha*mean(log_pi+target_entropy)，不乘 IS。",
+    "test": "test_entropy"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",
+    "test": "test_entropy"
+  },
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_stress_terminal"
+  },
+  {
+    "source": "docs/sac.md",
+    "requirement": "S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",
+    "test": "test_stress_terminal"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",
+    "test": "test_stress_terminal"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",
+    "test": "test_stress_sampled_loss"
+  },
+  {
+    "source": "docs/per.md",
+    "requirement": "R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",
+    "test": "test_stress_sampled_loss"
+  },
+  {
+    "source": "docs/per.md",
+    "requirement": "R2 P 正比于 priorities**alpha。独立 default_rng(seed).choice 按 P 有放回采样。IS=(N P)^(-beta)，除以整个有效表的最大 IS。",
+    "test": "test_stress_sampled_loss"
+  },
+  {
+    "source": "docs/returns.md",
+    "requirement": "N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。",
+    "test": "test_stress_sampled_loss"
+  },
+  {
+    "source": "docs/sac.md",
+    "requirement": "S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",
+    "test": "test_stress_sampled_loss"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_buffer"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy_loss"
+  }
+]

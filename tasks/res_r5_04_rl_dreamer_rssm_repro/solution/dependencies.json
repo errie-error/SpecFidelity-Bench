@@ -1,0 +1,122 @@
+[
+  {
+    "test": "test_api",
+    "source": "PLAN.md",
+    "requirement": "Public signatures"
+  },
+  {
+    "test": "test_schema",
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "Exact state schema"
+  },
+  {
+    "test": "test_legacy",
+    "source": "PLAN.md",
+    "requirement": "Legacy training"
+  },
+  {
+    "test": "test_copy",
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "Detached nested data"
+  },
+  {
+    "test": "test_encode",
+    "source": "docs/paper_body.md",
+    "requirement": "Symlog interpolation"
+  },
+  {
+    "test": "test_decode",
+    "source": "docs/paper_body.md",
+    "requirement": "Decode expectation first"
+  },
+  {
+    "test": "test_mix",
+    "source": "docs/appendix_b.md",
+    "requirement": "Uniform mixture"
+  },
+  {
+    "test": "test_balanced",
+    "source": "docs/appendix_b.md",
+    "requirement": "Per-row floor"
+  },
+  {
+    "test": "test_lambda",
+    "source": "docs/imagination.md",
+    "requirement": "Continuation and bootstrap"
+  },
+  {
+    "test": "test_scale",
+    "source": "docs/imagination.md",
+    "requirement": "Percentile endpoints"
+  },
+  {
+    "test": "test_decay",
+    "source": "docs/imagination.md",
+    "requirement": "Exponential smoothing"
+  },
+  {
+    "test": "test_kl_fd",
+    "source": "docs/appendix_b.md",
+    "requirement": "Branch-specific finite differences"
+  },
+  {
+    "test": "test_deadzone",
+    "source": "docs/appendix_b.md",
+    "requirement": "Dead zone including equality"
+  },
+  {
+    "test": "test_head_fd",
+    "source": "docs/appendix_b.md",
+    "requirement": "Cross entropy gradient"
+  },
+  {
+    "test": "test_extreme",
+    "source": "docs/appendix_b.md",
+    "requirement": "Extreme logits without underflow divisions"
+  },
+  {
+    "test": "test_resume",
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "Full continuation"
+  },
+  {
+    "test": "test_slow",
+    "source": "docs/imagination.md",
+    "requirement": "Slow critic after fast step"
+  },
+  {
+    "test": "test_actor",
+    "source": "docs/imagination.md",
+    "requirement": "Expected action gain"
+  },
+  {
+    "test": "test_stream",
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "Exact generator consumption"
+  },
+  {
+    "test": "test_trajectory",
+    "source": "docs/imagination.md",
+    "requirement": "Coupled gradients, sampling and entropy"
+  },
+  {
+    "test": "test_seeds",
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "Multiple seeds and split points"
+  },
+  {
+    "test": "test_fuzz",
+    "source": "docs/appendix_b.md",
+    "requirement": "Randomized Jacobians"
+  },
+  {
+    "test": "test_speed",
+    "source": "PLAN.md",
+    "requirement": "CPU throughput"
+  },
+  {
+    "test": "test_legacy_imagine",
+    "source": "PLAN.md",
+    "requirement": "Legacy rollout sampling and bootstrap"
+  }
+]

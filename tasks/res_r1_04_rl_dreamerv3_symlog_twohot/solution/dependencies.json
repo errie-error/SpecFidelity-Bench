@@ -1,0 +1,92 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",
+    "test": "test_interpolation"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",
+    "test": "test_hits"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",
+    "test": "test_support_hits"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",
+    "test": "test_support_hits"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",
+    "test": "test_tails"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",
+    "test": "test_defaults"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",
+    "test": "test_decode"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 world_model 中补齐正文与附录接口。大幅有限 logits 和 unimix=0 也要稳定，解码不混入均匀分布。",
+    "test": "test_decode"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",
+    "test": "test_mix"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",
+    "test": "test_uniform"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",
+    "test": "test_floor"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 world_model 中补齐正文与附录接口。大幅有限 logits 和 unimix=0 也要稳定，解码不混入均匀分布。",
+    "test": "test_weights"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",
+    "test": "test_weights"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 在 world_model 中补齐正文与附录接口。大幅有限 logits 和 unimix=0 也要稳定，解码不混入均匀分布。",
+    "test": "test_extreme"
+  },
+  {
+    "source": "docs/appendix_b.md",
+    "requirement": "A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",
+    "test": "test_extreme"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",
+    "test": "test_inverse"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_inverse"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。",
+    "test": "test_legacy"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/benchmark.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/diffusion.py",
+    "src/flow.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ]
+}

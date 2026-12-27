@@ -1,0 +1,58 @@
+[
+  {
+    "id": "variance",
+    "file": "src/diffusion.py",
+    "old": "a*variance + (1-a)",
+    "new": "variance + (1-a)",
+    "test": "test_variance",
+    "reason": "忽略信号衰减"
+  },
+  {
+    "id": "uniform",
+    "file": "src/diffusion.py",
+    "old": "np.log(weights)",
+    "new": "np.zeros(2)",
+    "test": "test_responsibility",
+    "reason": "遗漏先验"
+  },
+  {
+    "id": "terminal",
+    "file": "src/diffusion.py",
+    "old": "if t else 1.",
+    "new": "if t else power[0]",
+    "test": "test_loop",
+    "reason": "末步保留噪声"
+  },
+  {
+    "id": "slice",
+    "file": "src/chunking.py",
+    "old": "start = To - 1",
+    "new": "start = To",
+    "test": "test_slice",
+    "reason": "执行段错位"
+  },
+  {
+    "id": "blend",
+    "file": "src/controller.py",
+    "old": ".25*old + .75*overlap",
+    "new": "0*old + overlap",
+    "test": "test_blend",
+    "reason": "忽略旧预测"
+  },
+  {
+    "id": "history",
+    "file": "src/controller.py",
+    "old": "history[:, 1].mean()",
+    "new": "history[-1, 1]",
+    "test": "test_prior",
+    "reason": "只取末帧"
+  },
+  {
+    "id": "switch_side",
+    "file": "src/controller.py",
+    "old": "future_y[:] = self.side * np.abs(future_y)",
+    "new": "future_y[:] = future_y",
+    "test": "test_route_commitment",
+    "reason": "重规划未锁定绕行方向"
+  }
+]

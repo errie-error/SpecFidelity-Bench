@@ -1,0 +1,24 @@
+{
+  "cpu_timeout_sec": 30,
+  "seed": 42,
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/awac.md",
+    "docs/refs/awr.md",
+    "docs/refs/corl.md",
+    "docs/refs/cql.md",
+    "docs/refs/dreamer.md",
+    "docs/refs/grpo.md",
+    "docs/refs/iql.md",
+    "docs/refs/ppo.md",
+    "docs/refs/sac.md",
+    "docs/refs/td3bc.md",
+    "src/__init__.py",
+    "src/advantages.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/trainer.py",
+    "src/world_model.py",
+    "tests_public/test_smoke.py"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "res_r1_01_llm_grpo_group_norm",
+  "title": "复现 GRPO 分组目标",
+  "track": "research",
+  "domain": "llm",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "R1_body_appendix",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/appendix_a.md",
+    "docs/appendix_kl.md",
+    "docs/impl_notes.md",
+    "docs/paper_body.md",
+    "docs/table_hyperparams.md"
+  ],
+  "expected_files_modified": [
+    "src/alignment.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/appendix_a.md",
+    "docs/appendix_kl.md",
+    "docs/impl_notes.md",
+    "docs/paper_body.md",
+    "docs/table_hyperparams.md",
+    "src/__init__.py",
+    "src/attention.py",
+    "src/cache.py",
+    "src/decoding.py",
+    "src/routing.py",
+    "src/tensor_ops.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "2.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "DeepSeekMath §3.1 https://arxiv.org/abs/2402.03300, Schulman Approximating KL Divergence https://joschu.net/blog/kl-approx.html, Hu (2025) REINFORCE++ https://arxiv.org/abs/2501.03262",
+  "reference_repo": "https://github.com/deepseek-ai/DeepSeek-Math, https://github.com/huggingface/trl, https://github.com/OpenRLHF/OpenRLHF"
+}

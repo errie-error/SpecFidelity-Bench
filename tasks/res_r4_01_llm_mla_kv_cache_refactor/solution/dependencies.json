@@ -1,0 +1,252 @@
+[
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "联合维度缩放",
+    "test": "test_scale"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "联合维度缩放",
+    "test": "test_scale"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "吸收路径对照显式公式",
+    "test": "test_absorbed"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "首行不可见未来",
+    "test": "test_causal"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "首行不可见未来",
+    "test": "test_causal"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "插入时旋转共享键",
+    "test": "test_positional"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "插入时旋转共享键",
+    "test": "test_positional"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "三种存储精度与路径一致性",
+    "test": "test_latent"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "三种存储精度与路径一致性",
+    "test": "test_latent"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "三种存储精度与路径一致性",
+    "test": "test_latent"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "内核实参及返回值消费",
+    "test": "test_decode_context"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "层间逻辑时钟隔离",
+    "test": "test_layers"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "读取副本",
+    "test": "test_copy"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "清空后重置时钟",
+    "test": "test_clear"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "分块因果对齐",
+    "test": "test_stress_chunk"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "分块因果对齐",
+    "test": "test_stress_chunk"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "重复父束解码",
+    "test": "test_stress_beams"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "重复父束解码",
+    "test": "test_stress_beams"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "按步切换计算路径",
+    "test": "test_stress_decode"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "按步切换计算路径",
+    "test": "test_stress_decode"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "旧旋转方向",
+    "test": "test_rope"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "旧分组查询",
+    "test": "test_gqa"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "非因果多头接口",
+    "test": "test_mha"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "旧滑动窗口",
+    "test": "test_legacy_cache"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "容量及常驻数范围",
+    "test": "test_limits"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "写入前拒绝错配",
+    "test": "test_shapes"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "写入前拒绝错配",
+    "test": "test_shapes"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "头轴布局与因果矩阵",
+    "test": "test_heads"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "只读输入和追加副本",
+    "test": "test_ownership"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "只读输入和追加副本",
+    "test": "test_ownership"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "频率分段与奇数宽度",
+    "test": "test_ramp"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "幅值平方缩放内容分数",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "幅值平方缩放内容分数",
+    "test": "test_temperature"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "首部常驻与尾部逻辑位置",
+    "test": "test_sinks"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "导出及恢复均深复制",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "导出及恢复均深复制",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "淘汰重排后逐字节续算",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "淘汰重排后逐字节续算",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "淘汰重排后逐字节续算",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "逐查询可见集合独立对照",
+    "test": "test_window_oracle"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "逐查询可见集合独立对照",
+    "test": "test_window_oracle"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "逐查询可见集合独立对照",
+    "test": "test_window_oracle"
+  },
+  {
+    "source": "docs/mla_paper.md",
+    "requirement": "随机多步跨精度等价",
+    "test": "test_random_stream"
+  },
+  {
+    "source": "docs/yarn_mscale.md",
+    "requirement": "随机多步跨精度等价",
+    "test": "test_random_stream"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "随机多步跨精度等价",
+    "test": "test_random_stream"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "随机多步跨精度等价",
+    "test": "test_random_stream"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "压缩存储占比",
+    "test": "test_bytes"
+  },
+  {
+    "source": "docs/checkpoint_protocol.md",
+    "requirement": "吸收预填充时限",
+    "test": "test_speed"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "混合精度独立保存",
+    "test": "test_ownership"
+  },
+  {
+    "source": "docs/streaming_sinks.md",
+    "requirement": "淘汰后容量不变",
+    "test": "test_bytes"
+  }
+]

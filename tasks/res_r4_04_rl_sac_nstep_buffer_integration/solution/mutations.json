@@ -1,0 +1,58 @@
+[
+  {
+    "id": "timeout",
+    "file": "src/buffers.py",
+    "old": "float(not last.terminated)",
+    "new": "float(not boundary)",
+    "test": "test_timeout",
+    "reason": "超时不自举"
+  },
+  {
+    "id": "pending",
+    "file": "src/buffers.py",
+    "old": "self.gamma**k",
+    "new": "self.gamma**(k+1)",
+    "test": "test_pending",
+    "reason": "首项多折扣一次"
+  },
+  {
+    "id": "sampling",
+    "file": "src/buffers.py",
+    "old": "**self.alpha",
+    "new": "**1",
+    "test": "test_sampling",
+    "reason": "忽略采样指数"
+  },
+  {
+    "id": "global",
+    "file": "src/buffers.py",
+    "old": "weights.max()",
+    "new": "weights[indices].max()",
+    "test": "test_global",
+    "reason": "仅按样本归一化"
+  },
+  {
+    "id": "target",
+    "file": "src/losses.py",
+    "old": "np.minimum(next_q1, next_q2)",
+    "new": "np.maximum(next_q1, next_q2)",
+    "test": "test_target",
+    "reason": "高估双 Q"
+  },
+  {
+    "id": "weighted",
+    "file": "src/losses.py",
+    "old": "weights * ((q1",
+    "new": "1 * ((q1",
+    "test": "test_weighted",
+    "reason": "遗漏重要性修正"
+  },
+  {
+    "id": "entropy",
+    "file": "src/losses.py",
+    "old": "np.mean(log_pi + target_entropy)",
+    "new": "np.mean(next_log_pi + target_entropy)",
+    "test": "test_entropy",
+    "reason": "用下一步调温"
+  }
+]

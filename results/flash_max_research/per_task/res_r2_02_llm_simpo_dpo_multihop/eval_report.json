@@ -1,0 +1,75 @@
+{
+  "task_id": "res_r2_02_llm_simpo_dpo_multihop",
+  "passed": true,
+  "started": "2026-12-26T08:14:51.018464+00:00",
+  "stop": "Submitted",
+  "agent_seconds": 55.904,
+  "violations": [],
+  "pytest_exit": 0,
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "items": {
+    "tests_public/test_smoke.py::test_legacy": {
+      "hidden": false,
+      "label": null,
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_length": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_gap": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_flip": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_padding": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_skip": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_empty": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stable": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_mean": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_noise": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_dpo": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 11,
+  "tools": 12,
+  "prompt_tokens": 133944,
+  "completion_tokens": 15700,
+  "reasoning_tokens": 11998,
+  "seconds": 56.079
+}

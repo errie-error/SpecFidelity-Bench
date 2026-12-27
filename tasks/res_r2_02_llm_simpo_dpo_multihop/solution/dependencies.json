@@ -1,0 +1,92 @@
+[
+  {
+    "source": "docs/refs/simpo.md",
+    "requirement": "S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。",
+    "test": "test_length"
+  },
+  {
+    "source": "docs/refs/collator.md",
+    "requirement": "M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",
+    "test": "test_length"
+  },
+  {
+    "source": "docs/refs/dpo.md",
+    "requirement": "D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",
+    "test": "test_length"
+  },
+  {
+    "source": "docs/refs/simpo.md",
+    "requirement": "S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。",
+    "test": "test_gap"
+  },
+  {
+    "source": "docs/refs/dpo.md",
+    "requirement": "D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",
+    "test": "test_gap"
+  },
+  {
+    "source": "docs/refs/cdpo.md",
+    "requirement": "C1 cDPO 假设标签翻转概率为 label_smoothing。取正标签损失与交换分类标签后的损失的期望。翻转对整个 logit 取负。",
+    "test": "test_flip"
+  },
+  {
+    "source": "docs/refs/dpo.md",
+    "requirement": "D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",
+    "test": "test_flip"
+  },
+  {
+    "source": "docs/refs/collator.md",
+    "requirement": "M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",
+    "test": "test_padding"
+  },
+  {
+    "source": "docs/refs/simpo.md",
+    "requirement": "S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。",
+    "test": "test_padding"
+  },
+  {
+    "source": "docs/refs/collator.md",
+    "requirement": "M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",
+    "test": "test_skip"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 compute_simpo_loss(chosen_logp, rejected_logp, chosen_mask, rejected_mask, beta=2.0, gamma_beta_ratio=0.5, label_smoothing=0.0) 返回标量。将无参考奖励接入保守成对分类，按实验记录处理缺失。平滑系数须在 [0,1]，否则抛 ValueError。",
+    "test": "test_skip"
+  },
+  {
+    "source": "docs/refs/collator.md",
+    "requirement": "M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",
+    "test": "test_empty"
+  },
+  {
+    "source": "docs/refs/dpo.md",
+    "requirement": "D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",
+    "test": "test_stable"
+  },
+  {
+    "source": "docs/refs/cdpo.md",
+    "requirement": "C1 cDPO 假设标签翻转概率为 label_smoothing。取正标签损失与交换分类标签后的损失的期望。翻转对整个 logit 取负。",
+    "test": "test_stable"
+  },
+  {
+    "source": "docs/refs/dpo.md",
+    "requirement": "D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",
+    "test": "test_mean"
+  },
+  {
+    "source": "docs/refs/simpo.md",
+    "requirement": "S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。",
+    "test": "test_mean"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 compute_simpo_loss(chosen_logp, rejected_logp, chosen_mask, rejected_mask, beta=2.0, gamma_beta_ratio=0.5, label_smoothing=0.0) 返回标量。将无参考奖励接入保守成对分类，按实验记录处理缺失。平滑系数须在 [0,1]，否则抛 ValueError。",
+    "test": "test_noise"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 compute_dpo_loss 行为。仅修改 src/alignment.py。",
+    "test": "test_dpo"
+  }
+]

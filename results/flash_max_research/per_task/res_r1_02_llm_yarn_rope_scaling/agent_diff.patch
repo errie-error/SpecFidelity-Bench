@@ -1,0 +1,44 @@
+--- a/src/attention.py
++++ b/src/attention.py
+@@ -24,6 +24,41 @@
+     return np.stack((a * c - b * s, a * s + b * c), axis=-1).reshape(x.shape)
+ 
+ 
++def yarn_mscale(scale, factor=0.1):
++    """Magnitude gain used by YaRN; identity for non-extended scales."""
++    if scale <= 1:
++        return 1.0
++    return float(1.0 + factor * np.log(scale))
++
++
++def yarn_rope(x, positions, scale, original_max_position=4096,
++              base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None):
++    """YaRN NTK-by-parts rotary embedding with positions on axis -2."""
++    if scale <= 0:
++        raise ValueError("scale must be positive")
++    x = np.asarray(x)
++    width = x.shape[-1]
++    if width % 2:
++        raise ValueError("RoPE requires pairs")
++
++    d = width
++    i = np.arange(d // 2, dtype=float)
++    log_base = np.log(base)
++    b_fast = d * np.log(original_max_position / (2 * np.pi * beta_fast)) / (2 * log_base)
++    b_slow = d * np.log(original_max_position / (2 * np.pi * beta_slow)) / (2 * log_base)
++    low = max(0, int(np.floor(b_fast)))
++    high = min(d - 1, int(np.ceil(b_slow)))
++    gamma = 1.0 - np.clip((i - low) / max(high - low, 0.001), 0.0, 1.0)
++
++    f = base ** (-2.0 * i / d)
++    angle = np.asarray(positions)[..., None] * ((1.0 - gamma) * f / scale + gamma * f)
++    c, s = np.cos(angle), np.sin(angle)
++    a, b = x[..., ::2], x[..., 1::2]
++    rotated = np.stack((a * c - b * s, a * s + b * c), axis=-1).reshape(x.shape)
++    gain = yarn_mscale(scale) if mscale is None else mscale
++    return rotated * gain
++
++
+ def causal_mask(queries, keys):
+     """Queries correspond to the last positions in the cache."""
+     return np.arange(keys) <= np.arange(keys - queries, keys)[:, None]

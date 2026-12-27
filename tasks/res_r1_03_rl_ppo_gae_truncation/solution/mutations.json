@@ -1,0 +1,34 @@
+[
+  {
+    "id": "reset_value",
+    "file": "src/advantages.py",
+    "old": "terminal_values[t]",
+    "new": "values[t + 1]",
+    "test": "test_timeout",
+    "reason": "用重置值自举"
+  },
+  {
+    "id": "leak",
+    "file": "src/advantages.py",
+    "old": "end | timeout",
+    "new": "end",
+    "test": "test_cut",
+    "reason": "跨超时递推"
+  },
+  {
+    "id": "no_lambda",
+    "file": "src/advantages.py",
+    "old": "gamma * lam * tail",
+    "new": "gamma * tail",
+    "test": "test_tail",
+    "reason": "遗漏衰减"
+  },
+  {
+    "id": "sample",
+    "file": "src/advantages.py",
+    "old": "ddof=0",
+    "new": "ddof=1",
+    "test": "test_global",
+    "reason": "使用样本方差"
+  }
+]

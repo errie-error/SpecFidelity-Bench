@@ -1,0 +1,689 @@
+task_id,source,requirement,test
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,连续分组和总体尺度,test_groups
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,连续分组和总体尺度,test_groups
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,连续分组和总体尺度,test_groups
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,根号外稳定项,test_epsilon
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,根号外稳定项,test_epsilon
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,常量组跳过指数,test_constant
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,常量组跳过指数,test_constant
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,奖励维度与整除性,test_shape
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,奖励维度与整除性,test_shape
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,双侧有利裁剪,test_clip
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,双侧有利裁剪,test_clip
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,不利方向保留原比率,test_unfavorable
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,不利方向保留原比率,test_unfavorable
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,默认估计和权重,test_kl
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,默认估计和权重,test_kl
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,仅限制指数输入,test_clamp
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,空行和非等长回复,test_mask
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,空行和非等长回复,test_mask
+res_r1_01_llm_grpo_group_norm,PLAN.md,全空损失,test_empty
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,全空损失,test_empty
+res_r1_01_llm_grpo_group_norm,PLAN.md,只读输入,test_readonly
+res_r1_01_llm_grpo_group_norm,PLAN.md,DPO批均值,test_dpo
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,非法组长、奖励和白化参数,test_invalid_groups
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,非法组长、奖励和白化参数,test_invalid_groups
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,目标选项、有效分数与形状,test_invalid_loss
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,目标选项、有效分数与形状,test_invalid_loss
+res_r1_01_llm_grpo_group_norm,PLAN.md,梯度与优势独立存储,test_detached
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,梯度与优势独立存储,test_detached
+res_r1_01_llm_grpo_group_norm,PLAN.md,旧入口与联合目标一致,test_wrapper
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,旧入口与联合目标一致,test_wrapper
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,全批白化及常数分支,test_global
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,全批白化及常数分支,test_global
+res_r1_01_llm_grpo_group_norm,docs/table_hyperparams.md,全批白化及常数分支,test_global
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,三类KL值及偏导,test_estimators
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,两种经验测度,test_reductions
+res_r1_01_llm_grpo_group_norm,PLAN.md,比率边界选择原始项斜率,test_ties
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,比率边界选择原始项斜率,test_ties
+res_r1_01_llm_grpo_group_norm,PLAN.md,零惩罚下的原始统计,test_statistics
+res_r1_01_llm_grpo_group_norm,PLAN.md,零优势极端差值与KL端点,test_extreme
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,零优势极端差值与KL端点,test_extreme
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,零优势极端差值与KL端点,test_extreme
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,分段解析梯度与中心差分,test_derivative
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,分段解析梯度与中心差分,test_derivative
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,分段解析梯度与中心差分,test_derivative
+res_r1_01_llm_grpo_group_norm,PLAN.md,跨题白化叠加非均匀掩码和截断,test_combined
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,跨题白化叠加非均匀掩码和截断,test_combined
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,跨题白化叠加非均匀掩码和截断,test_combined
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,跨题白化叠加非均匀掩码和截断,test_combined
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,跨题白化叠加非均匀掩码和截断,test_combined
+res_r1_01_llm_grpo_group_norm,docs/paper_body.md,四十批随机标量对照及差分,test_random
+res_r1_01_llm_grpo_group_norm,docs/appendix_a.md,四十批随机标量对照及差分,test_random
+res_r1_01_llm_grpo_group_norm,docs/appendix_kl.md,四十批随机标量对照及差分,test_random
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,四十批随机标量对照及差分,test_random
+res_r1_01_llm_grpo_group_norm,docs/impl_notes.md,单线程联合计算时限,test_speed
+res_r1_02_llm_yarn_rope_scaling,docs/appendix_a.md,"A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",test_bounds
+res_r1_02_llm_yarn_rope_scaling,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_bounds
+res_r1_02_llm_yarn_rope_scaling,docs/appendix_a.md,"A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",test_clamp
+res_r1_02_llm_yarn_rope_scaling,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_clamp
+res_r1_02_llm_yarn_rope_scaling,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_blend
+res_r1_02_llm_yarn_rope_scaling,docs/appendix_a.md,"A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",test_blend
+res_r1_02_llm_yarn_rope_scaling,docs/table_hyperparams.md,"T1 yarn_mscale(scale, factor=0.1) 当 scale<=1 返回 1，否则为 1+factor ln(scale)。gain 默认取该值，显式 mscale 直接覆盖。",test_gain
+res_r1_02_llm_yarn_rope_scaling,docs/table_hyperparams.md,"T1 yarn_mscale(scale, factor=0.1) 当 scale<=1 返回 1，否则为 1+factor ln(scale)。gain 默认取该值，显式 mscale 直接覆盖。",test_temperature
+res_r1_02_llm_yarn_rope_scaling,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_temperature
+res_r1_02_llm_yarn_rope_scaling,PLAN.md,"P2 yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 返回同形数组，positions 对应倒数第二轴。不得修改输入。奇数宽或 scale<=0 抛 ValueError。L=original_max_position。",test_override
+res_r1_02_llm_yarn_rope_scaling,docs/table_hyperparams.md,"T1 yarn_mscale(scale, factor=0.1) 当 scale<=1 返回 1，否则为 1+factor ln(scale)。gain 默认取该值，显式 mscale 直接覆盖。",test_override
+res_r1_02_llm_yarn_rope_scaling,PLAN.md,"P2 yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 返回同形数组，positions 对应倒数第二轴。不得修改输入。奇数宽或 scale<=0 抛 ValueError。L=original_max_position。",test_readonly
+res_r1_02_llm_yarn_rope_scaling,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_readonly
+res_r1_02_llm_yarn_rope_scaling,PLAN.md,"P2 yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 返回同形数组，positions 对应倒数第二轴。不得修改输入。奇数宽或 scale<=0 抛 ValueError。L=original_max_position。",test_odd
+res_r1_02_llm_yarn_rope_scaling,PLAN.md,P1 保持原有 rope、attention 行为。仅修改 src/attention.py。,test_rope
+res_r1_02_llm_yarn_rope_scaling,PLAN.md,P1 保持原有 rope、attention 行为。仅修改 src/attention.py。,test_gqa
+res_r1_02_llm_yarn_rope_scaling,PLAN.md,P1 保持原有 rope、attention 行为。仅修改 src/attention.py。,test_mha
+res_r1_03_rl_ppo_gae_truncation,docs/paper_body.md,B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。,test_tail
+res_r1_03_rl_ppo_gae_truncation,docs/table_defaults.md,T1 gamma=0.99，lam=0.95，允许覆盖。normalize_advantages 汇总所有有效格，按 (x-mean)/(std+1e-8) 标准化，ddof=0。常量或无样本返回全零。,test_tail
+res_r1_03_rl_ppo_gae_truncation,docs/appendix_timeouts.md,A1 terminated 时 next_val=0。仅 truncated 时取本步 terminal_values，不能使用重置后的观察值。两标志同时成立按 terminated 处理。,test_end
+res_r1_03_rl_ppo_gae_truncation,docs/appendix_timeouts.md,A2 任一边界都只保留本步 delta，前一步仍可递推到本步。,test_end
+res_r1_03_rl_ppo_gae_truncation,docs/appendix_timeouts.md,A1 terminated 时 next_val=0。仅 truncated 时取本步 terminal_values，不能使用重置后的观察值。两标志同时成立按 terminated 处理。,test_timeout
+res_r1_03_rl_ppo_gae_truncation,docs/paper_body.md,B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。,test_timeout
+res_r1_03_rl_ppo_gae_truncation,docs/appendix_timeouts.md,A2 任一边界都只保留本步 delta，前一步仍可递推到本步。,test_cut
+res_r1_03_rl_ppo_gae_truncation,docs/paper_body.md,B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。,test_cut
+res_r1_03_rl_ppo_gae_truncation,docs/code_notes.md,"C1 values 为 (T+1,N)，其余均为 (T,N) NumPy 数组，标志与 valid 是布尔数组。各列独立重置。",test_columns
+res_r1_03_rl_ppo_gae_truncation,docs/paper_body.md,B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。,test_columns
+res_r1_03_rl_ppo_gae_truncation,docs/appendix_timeouts.md,A1 terminated 时 next_val=0。仅 truncated 时取本步 terminal_values，不能使用重置后的观察值。两标志同时成立按 terminated 处理。,test_columns
+res_r1_03_rl_ppo_gae_truncation,docs/appendix_timeouts.md,A2 任一边界都只保留本步 delta，前一步仍可递推到本步。,test_columns
+res_r1_03_rl_ppo_gae_truncation,docs/code_notes.md,C2 valid=False 的格在两函数中输出零，不参与统计并截断递推。前一普通步仍用 V[t] 自举。,test_padding
+res_r1_03_rl_ppo_gae_truncation,docs/paper_body.md,B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。,test_padding
+res_r1_03_rl_ppo_gae_truncation,docs/table_defaults.md,T1 gamma=0.99，lam=0.95，允许覆盖。normalize_advantages 汇总所有有效格，按 (x-mean)/(std+1e-8) 标准化，ddof=0。常量或无样本返回全零。,test_global
+res_r1_03_rl_ppo_gae_truncation,docs/code_notes.md,C2 valid=False 的格在两函数中输出零，不参与统计并截断递推。前一普通步仍用 V[t] 自举。,test_global
+res_r1_03_rl_ppo_gae_truncation,docs/table_defaults.md,T1 gamma=0.99，lam=0.95，允许覆盖。normalize_advantages 汇总所有有效格，按 (x-mean)/(std+1e-8) 标准化，ddof=0。常量或无样本返回全零。,test_constant
+res_r1_03_rl_ppo_gae_truncation,PLAN.md,P1 compute_gae 只返回原始优势。两函数均返回同形浮点数组，不改输入。保留 discounted_returns 的尾值与折扣语义。返回数组不得与任何输入共享内存。,test_inputs
+res_r1_03_rl_ppo_gae_truncation,PLAN.md,P1 compute_gae 只返回原始优势。两函数均返回同形浮点数组，不改输入。保留 discounted_returns 的尾值与折扣语义。返回数组不得与任何输入共享内存。,test_bootstrap
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",test_interpolation
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",test_hits
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",test_support_hits
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",test_support_hits
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",test_tails
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",test_defaults
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B2 twohot_decode(logits, bins) 沿末轴稳定 softmax 后取支撑期望，再做 symexp。两接口省略 bins 时均用 [-20,20] 等距 255 点，保留任意前导维。",test_decode
+res_r1_04_rl_dreamerv3_symlog_twohot,PLAN.md,P1 在 world_model 中补齐正文与附录接口。大幅有限 logits 和 unimix=0 也要稳定，解码不混入均匀分布。,test_decode
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/appendix_b.md,"A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",test_mix
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/appendix_b.md,"A1 unimix_probs(logits, unimix=0.01) 对末轴 K 类返回 (1-u) softmax(logits)+u/K。",test_uniform
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/appendix_b.md,"A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",test_floor
+res_r1_04_rl_dreamerv3_symlog_twohot,PLAN.md,P1 在 world_model 中补齐正文与附录接口。大幅有限 logits 和 unimix=0 也要稳定，解码不混入均匀分布。,test_weights
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/appendix_b.md,"A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",test_weights
+res_r1_04_rl_dreamerv3_symlog_twohot,PLAN.md,P1 在 world_model 中补齐正文与附录接口。大幅有限 logits 和 unimix=0 也要稳定，解码不混入均匀分布。,test_extreme
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/appendix_b.md,"A2 kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5, rep_weight=.1, unimix=.01) 先对两端混合，再计算 KL(stop(post)||prior) 和 KL(post||stop(prior))。每个样本分别取 max(free_nats, KL)，再平均并按两权重求和，返回标量。每行一个分类变量。",test_extreme
+res_r1_04_rl_dreamerv3_symlog_twohot,docs/paper_body.md,"B1 symlog(x)=sign(x) log1p(|x|)，逆变换 symexp 使用 expm1。twohot_encode(values, bins) 先做 symlog 再裁到支撑区间，在相邻点间线性分配单位质量，命中时独热。",test_inverse
+res_r1_04_rl_dreamerv3_symlog_twohot,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_inverse
+res_r1_04_rl_dreamerv3_symlog_twohot,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy
+res_r1_05_embodied_act_temporal_ensemble,docs/appendix_ensemble.md,A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。,test_oldest
+res_r1_05_embodied_act_temporal_ensemble,docs/paper_body.md,"B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",test_oldest
+res_r1_05_embodied_act_temporal_ensemble,docs/paper_body.md,"B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",test_expire
+res_r1_05_embodied_act_temporal_ensemble,docs/appendix_ensemble.md,A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。,test_expire
+res_r1_05_embodied_act_temporal_ensemble,docs/appendix_ensemble.md,A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。,test_stride
+res_r1_05_embodied_act_temporal_ensemble,docs/rollout_notes.md,R1 当且仅当 t 是 q 的倍数时传入块，否则传 None。无覆盖则返回 None，时钟照常推进。,test_stride
+res_r1_05_embodied_act_temporal_ensemble,docs/paper_body.md,"B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",test_stride
+res_r1_05_embodied_act_temporal_ensemble,docs/rollout_notes.md,R1 当且仅当 t 是 q 的倍数时传入块，否则传 None。无覆盖则返回 None，时钟照常推进。,test_gap
+res_r1_05_embodied_act_temporal_ensemble,docs/table_params.md,T1 K、action_dim、q 均为正整数，m 为有限非负实数，默认 0.01。非法参数抛 ValueError。,test_default
+res_r1_05_embodied_act_temporal_ensemble,docs/appendix_ensemble.md,A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。,test_default
+res_r1_05_embodied_act_temporal_ensemble,docs/paper_body.md,"B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",test_default
+res_r1_05_embodied_act_temporal_ensemble,PLAN.md,"P1 ActionChunkEnsembler(K, action_dim, q=1, m=0.01) 每次 step(chunk=None) 前进一步。reset() 清空历史并回到 t=0，实例独立。保留 ReplayChunkQueue 的复制、先进先出、清空和空队列 IndexError。",test_reset
+res_r1_05_embodied_act_temporal_ensemble,docs/rollout_notes.md,"R2 块为有限实数矩阵 (K,action_dim)，不得改写输入或与调用方共享历史。调度、形状或数值错误抛 ValueError，状态不变。",test_snapshot
+res_r1_05_embodied_act_temporal_ensemble,PLAN.md,"P1 ActionChunkEnsembler(K, action_dim, q=1, m=0.01) 每次 step(chunk=None) 前进一步。reset() 清空历史并回到 t=0，实例独立。保留 ReplayChunkQueue 的复制、先进先出、清空和空队列 IndexError。",test_snapshot
+res_r1_05_embodied_act_temporal_ensemble,docs/rollout_notes.md,"R2 块为有限实数矩阵 (K,action_dim)，不得改写输入或与调用方共享历史。调度、形状或数值错误抛 ValueError，状态不变。",test_invalid
+res_r1_05_embodied_act_temporal_ensemble,docs/rollout_notes.md,R1 当且仅当 t 是 q 的倍数时传入块，否则传 None。无覆盖则返回 None，时钟照常推进。,test_schedule
+res_r1_05_embodied_act_temporal_ensemble,docs/rollout_notes.md,"R2 块为有限实数矩阵 (K,action_dim)，不得改写输入或与调用方共享历史。调度、形状或数值错误抛 ValueError，状态不变。",test_schedule
+res_r1_05_embodied_act_temporal_ensemble,docs/table_params.md,T1 K、action_dim、q 均为正整数，m 为有限非负实数，默认 0.01。非法参数抛 ValueError。,test_parameters
+res_r1_05_embodied_act_temporal_ensemble,PLAN.md,"P1 ActionChunkEnsembler(K, action_dim, q=1, m=0.01) 每次 step(chunk=None) 前进一步。reset() 清空历史并回到 t=0，实例独立。保留 ReplayChunkQueue 的复制、先进先出、清空和空队列 IndexError。",test_queue
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v2.md,D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。,test_group_sum
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。,test_group_sum
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。,test_selection
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v2.md,D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。,test_selection
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。,test_unbiased
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。,test_scale
+res_r2_01_llm_moe_auxfree_multihop,PLAN.md,"P2 route_auxfree_grouped(logits, bias, k, num_groups, n_groups, routed_scaling_factor=1.0, eps=1e-20) 接收 [T,E] 与 [E]，返回 [T,k] 的 (ids, weights)。两级降序，同分小编号优先。组宽至少 2，不能均分、组数或 k 超范围均抛 ValueError。按设备限制接入 V3，借用稀疏分派计数。",test_ties
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v2.md,D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。,test_ties
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/gshard.md,G1 GShard 将稀疏门控结果分发给多个专家。此处容量无限，不丢弃次选槽，负分候选也必须填满 k 个槽。,test_negative
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v2.md,D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。,test_negative
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。,test_negative
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v2.md,D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。,test_batch
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。,test_batch
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/deepseek_v3.md,V2 无辅助损失控制器按批修正每个专家，增量为 gamma sign(mean(load)-load)，等于均值时为零。,test_controller
+res_r2_01_llm_moe_auxfree_multihop,docs/refs/switch.md,S1 Switch 的分派比例依据硬分派次数而非概率质量。本实验将 GShard 多路分派的所有槽计入 expert_load，包含零负载专家。,test_controller
+res_r2_01_llm_moe_auxfree_multihop,PLAN.md,"P3 update_bias(bias, expert_load, gamma) 返回新向量，不修改输入。提供 route_topk 与 route 相同的接口。",test_controller
+res_r2_01_llm_moe_auxfree_multihop,PLAN.md,"P2 route_auxfree_grouped(logits, bias, k, num_groups, n_groups, routed_scaling_factor=1.0, eps=1e-20) 接收 [T,E] 与 [E]，返回 [T,k] 的 (ids, weights)。两级降序，同分小编号优先。组宽至少 2，不能均分、组数或 k 超范围均抛 ValueError。按设备限制接入 V3，借用稀疏分派计数。",test_invalid
+res_r2_01_llm_moe_auxfree_multihop,PLAN.md,"P3 update_bias(bias, expert_load, gamma) 返回新向量，不修改输入。提供 route_topk 与 route 相同的接口。",test_alias
+res_r2_01_llm_moe_auxfree_multihop,PLAN.md,P1 保持原有 route、load 行为。仅修改 src/routing.py。,test_route
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/simpo.md,S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。,test_length
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/collator.md,"M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",test_length
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/dpo.md,"D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",test_length
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/simpo.md,S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。,test_gap
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/dpo.md,"D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",test_gap
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/cdpo.md,C1 cDPO 假设标签翻转概率为 label_smoothing。取正标签损失与交换分类标签后的损失的期望。翻转对整个 logit 取负。,test_flip
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/dpo.md,"D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",test_flip
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/collator.md,"M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",test_padding
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/simpo.md,S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。,test_padding
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/collator.md,"M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",test_skip
+res_r2_02_llm_simpo_dpo_multihop,PLAN.md,"P2 compute_simpo_loss(chosen_logp, rejected_logp, chosen_mask, rejected_mask, beta=2.0, gamma_beta_ratio=0.5, label_smoothing=0.0) 返回标量。将无参考奖励接入保守成对分类，按实验记录处理缺失。平滑系数须在 [0,1]，否则抛 ValueError。",test_skip
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/collator.md,"M1 每侧 logp 与布尔 mask 同形 [B,L]，两侧长度可不同。只读 True，其他位置可含 NaN。任一侧为空则跳过该对，全部跳过返回 0。",test_empty
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/dpo.md,"D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",test_stable
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/cdpo.md,C1 cDPO 假设标签翻转概率为 label_smoothing。取正标签损失与交换分类标签后的损失的期望。翻转对整个 logit 取负。,test_stable
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/dpo.md,"D1 DPO 成对分类器以优选奖励减拒选奖励为 logit，本实验再减目标间隔得到 m。正标签损失 logaddexp(0,-m)，整批有效对等权平均。",test_mean
+res_r2_02_llm_simpo_dpo_multihop,docs/refs/simpo.md,S1 SimPO 用回复 token 的平均 logp 作长度归一化得分 a，奖励 R=beta*a，无参考模型。目标间隔 gamma=beta*gamma_beta_ratio。,test_mean
+res_r2_02_llm_simpo_dpo_multihop,PLAN.md,"P2 compute_simpo_loss(chosen_logp, rejected_logp, chosen_mask, rejected_mask, beta=2.0, gamma_beta_ratio=0.5, label_smoothing=0.0) 返回标量。将无参考奖励接入保守成对分类，按实验记录处理缺失。平滑系数须在 [0,1]，否则抛 ValueError。",test_noise
+res_r2_02_llm_simpo_dpo_multihop,PLAN.md,P1 保持原有 compute_dpo_loss 行为。仅修改 src/alignment.py。,test_dpo
+res_r2_03_rl_iql_awr_multihop,PLAN.md,P3 在 losses 中补齐所有接口，expectile_loss 同时支持 diff 和旧关键字 residual。,test_sign
+res_r2_03_rl_iql_awr_multihop,docs/refs/iql.md,"I1 expectile_loss(diff, tau=.7) 返回 mean(|tau-I(diff<0)| diff²)。价值分支的 diff 取下文 AWAC 的数据动作优势。高分位偏向较好的动作。",test_sign
+res_r2_03_rl_iql_awr_multihop,docs/refs/awac.md,"A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",test_sign
+res_r2_03_rl_iql_awr_multihop,docs/refs/iql.md,"I1 expectile_loss(diff, tau=.7) 返回 mean(|tau-I(diff<0)| diff²)。价值分支的 diff 取下文 AWAC 的数据动作优势。高分位偏向较好的动作。",test_symmetric
+res_r2_03_rl_iql_awr_multihop,docs/refs/awac.md,"A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",test_temperature
+res_r2_03_rl_iql_awr_multihop,docs/refs/awr.md,W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。,test_temperature
+res_r2_03_rl_iql_awr_multihop,docs/refs/corl.md,"C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",test_temperature
+res_r2_03_rl_iql_awr_multihop,docs/refs/corl.md,"C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",test_overflow
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_snapshot
+res_r2_03_rl_iql_awr_multihop,docs/refs/iql.md,"I1 expectile_loss(diff, tau=.7) 返回 mean(|tau-I(diff<0)| diff²)。价值分支的 diff 取下文 AWAC 的数据动作优势。高分位偏向较好的动作。",test_snapshot
+res_r2_03_rl_iql_awr_multihop,docs/refs/awac.md,"A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",test_snapshot
+res_r2_03_rl_iql_awr_multihop,docs/refs/iql.md,I2 Q 分支对数据动作的在线估计做全均方误差回归，目标为 rewards + gamma (1-dones) next_v。,test_bellman
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_bellman
+res_r2_03_rl_iql_awr_multihop,docs/refs/awr.md,W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。,test_actor
+res_r2_03_rl_iql_awr_multihop,docs/refs/awac.md,"A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",test_actor
+res_r2_03_rl_iql_awr_multihop,docs/refs/corl.md,"C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",test_actor
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_actor
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P2 polyak_update(target, online, rate=.005) 将目标向在线值移动 rate 比例。本实验用 q_target 和 q_pred 代表这两个表。",test_polyak
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_polyak
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_defaults
+res_r2_03_rl_iql_awr_multihop,docs/refs/corl.md,"C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",test_defaults
+res_r2_03_rl_iql_awr_multihop,docs/refs/iql.md,I2 Q 分支对数据动作的在线估计做全均方误差回归，目标为 rewards + gamma (1-dones) next_v。,test_defaults
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_log_density
+res_r2_03_rl_iql_awr_multihop,docs/refs/awr.md,W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。,test_log_density
+res_r2_03_rl_iql_awr_multihop,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_keyword
+res_r2_03_rl_iql_awr_multihop,PLAN.md,"P1 由 refs 中 IQL 两阶段回归接到 AWAC 的数据动作优势，再采用 CORL 的 AWR 参数约定。iql_step_losses(q_target, v, q_pred, rewards, next_v, dones, log_probs, gamma=.99, tau=.7, beta=3., max_weight=100., rate=.005) 接收等长向量，依次返回 (V 损失, Q 损失, 策略损失, 更新后的目标向量)。前三项均使用更新前快照。",test_heterogeneous
+res_r2_03_rl_iql_awr_multihop,docs/refs/awac.md,"A1 离线动作优势取 Q(s,a)-V(s)。迁移到 IQL 时，Q 使用冻结的双评价器较小值 q_target，状态基线取当前 v。",test_heterogeneous
+res_r2_03_rl_iql_awr_multihop,docs/refs/corl.md,"C1 awr_actor_weights(q_vals, v_vals, beta=3., max_weight=100.) 中 beta 是逆温度。逐样本将 AWR 权重限制到正上限 max_weight，在 exp 前裁剪以避免溢出。",test_heterogeneous
+res_r2_03_rl_iql_awr_multihop,docs/refs/awr.md,W1 对行为样本，以 exp(A/温度) 加权负对数似然，按样本数取平均。这里的 log_probs 已经是数据动作的对数概率。,test_heterogeneous
+res_r2_03_rl_iql_awr_multihop,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_old_value
+res_r2_04_embodied_ddim_multihop,docs/refs/ddpm_ho2020.md,余弦方差上限与累计保真度,test_cosine
+res_r2_04_embodied_ddim_multihop,docs/refs/iddpm_nichol2021.md,余弦方差上限与累计保真度,test_cosine
+res_r2_04_embodied_ddim_multihop,PLAN.md,leading 向下整除,test_stride
+res_r2_04_embodied_ddim_multihop,PLAN.md,推断长度范围,test_invalid
+res_r2_04_embodied_ddim_multihop,docs/refs/ddpm_ho2020.md,干净端点与噪声反演,test_terminal
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,干净端点与噪声反演,test_terminal
+res_r2_04_embodied_ddim_multihop,docs/refs/ddpm_ho2020.md,跨步保留相同噪声,test_jump
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,跨步保留相同噪声,test_jump
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,随机项与方向方差预算,test_variance
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,静态裁剪后重新分解,test_clip
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,静态裁剪后重新分解,test_clip
+res_r2_04_embodied_ddim_multihop,docs/refs/diffusion_policy_chi2023.md,时间对齐与独立副本,test_window
+res_r2_04_embodied_ddim_multihop,docs/refs/diffusion_policy_chi2023.md,完整窗口边界,test_bounds
+res_r2_04_embodied_ddim_multihop,PLAN.md,旧日程与加噪反演,test_legacy_diffusion
+res_r2_04_embodied_ddim_multihop,PLAN.md,参数区间与单步训练表,test_options
+res_r2_04_embodied_ddim_multihop,docs/refs/iddpm_nichol2021.md,参数区间与单步训练表,test_options
+res_r2_04_embodied_ddim_multihop,PLAN.md,拒绝广播及缺失随机扰动,test_exact_shapes
+res_r2_04_embodied_ddim_multihop,docs/refs/cfg_ho2022.md,拒绝广播及缺失随机扰动,test_exact_shapes
+res_r2_04_embodied_ddim_multihop,PLAN.md,时间与随机强度边界,test_transition_bounds
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,时间与随机强度边界,test_transition_bounds
+res_r2_04_embodied_ddim_multihop,docs/refs/cfg_ho2022.md,条件系数端点及外推,test_guidance
+res_r2_04_embodied_ddim_multihop,PLAN.md,非有限输入拒绝,test_nonfinite
+res_r2_04_embodied_ddim_multihop,docs/refs/cfg_ho2022.md,非有限输入拒绝,test_nonfinite
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,非有限输入拒绝,test_nonfinite
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,分样本线性分位数与动态优先,test_percentile
+res_r2_04_embodied_ddim_multihop,PLAN.md,静态范围及关闭时复制,test_threshold_modes
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,静态范围及关闭时复制,test_threshold_modes
+res_r2_04_embodied_ddim_multihop,docs/refs/iddpm_nichol2021.md,末端精度与输入保护,test_precision
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,末端精度与输入保护,test_precision
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,末端精度与输入保护,test_precision
+res_r2_04_embodied_ddim_multihop,PLAN.md,双分支引导、阈值与随机方向联合积分,test_guided_trajectory
+res_r2_04_embodied_ddim_multihop,docs/refs/ddpm_ho2020.md,双分支引导、阈值与随机方向联合积分,test_guided_trajectory
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,双分支引导、阈值与随机方向联合积分,test_guided_trajectory
+res_r2_04_embodied_ddim_multihop,docs/refs/cfg_ho2022.md,双分支引导、阈值与随机方向联合积分,test_guided_trajectory
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,双分支引导、阈值与随机方向联合积分,test_guided_trajectory
+res_r2_04_embodied_ddim_multihop,PLAN.md,零步快照结构与隔离,test_snapshot
+res_r2_04_embodied_ddim_multihop,PLAN.md,非法恢复记录与参数,test_invalid_resume
+res_r2_04_embodied_ddim_multihop,PLAN.md,分段续采逐位相同并滚动执行,test_resume
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,分段续采逐位相同并滚动执行,test_resume
+res_r2_04_embodied_ddim_multihop,docs/refs/cfg_ho2022.md,分段续采逐位相同并滚动执行,test_resume
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,分段续采逐位相同并滚动执行,test_resume
+res_r2_04_embodied_ddim_multihop,docs/refs/diffusion_policy_chi2023.md,分段续采逐位相同并滚动执行,test_resume
+res_r2_04_embodied_ddim_multihop,PLAN.md,单支输出兼容与完成态恢复,test_single_prediction
+res_r2_04_embodied_ddim_multihop,docs/refs/cfg_ho2022.md,单支输出兼容与完成态恢复,test_single_prediction
+res_r2_04_embodied_ddim_multihop,docs/refs/imagen_thresholding2022.md,多轴独立归约与高维窗口,test_batch_independence
+res_r2_04_embodied_ddim_multihop,docs/refs/diffusion_policy_chi2023.md,多轴独立归约与高维窗口,test_batch_independence
+res_r2_04_embodied_ddim_multihop,PLAN.md,随机分段与极端网格,test_random_splits
+res_r2_04_embodied_ddim_multihop,docs/refs/iddpm_nichol2021.md,随机分段与极端网格,test_random_splits
+res_r2_04_embodied_ddim_multihop,docs/refs/ddim_song2021.md,随机分段与极端网格,test_random_splits
+res_r2_05_embodied_vla_tokenizer_multihop,PLAN.md,"P2 fit(actions, vocab_size, gripper=None, threshold=0.5) 为类方法，返回实例。normalize、encode、decode 均保留 (...,D) 形状，不修改输入。",test_percentiles
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/stats.md,"L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",test_percentiles
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/stats.md,"L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",test_clip
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/stats.md,L2 常量维归一化为 0，解码恒取 q1。,test_constant
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/openvla.md,"V1 使用 256 个等距边界 linspace(-1,1,256)，bin_idx=digitize(x,edges,right=False)-1，token=vocab_size-1-bin_idx。返回整数数组。",test_constant
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/openvla.md,V2 逆映射后取相邻边界的算术中心，再逆归一化。256 个编码对应 255 个中心，索引 255 与 254 共享最后中心。,test_constant
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/rt2.md,R1 每个动作分量占一个整数符号，保持通道次序。此配置保留 256 个符号，词表不足 256 或解码 ID 在保留区以外时抛 ValueError。,test_tail
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/openvla.md,"V1 使用 256 个等距边界 linspace(-1,1,256)，bin_idx=digitize(x,edges,right=False)-1，token=vocab_size-1-bin_idx。返回整数数组。",test_tail
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/stats.md,"L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",test_tail
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/openvla.md,V2 逆映射后取相邻边界的算术中心，再逆归一化。256 个编码对应 255 个中心，索引 255 与 254 共享最后中心。,test_centers
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/stats.md,"L1 本实验把样本前导轴全部展平，逐维取线性插值的第 1、99 百分位 q1、q99。连续量归一化为 clip(2*(x-q1)/(q99-q1)-1,-1,1)，逆变换还原物理单位。",test_centers
+res_r2_05_embodied_vla_tokenizer_multihop,PLAN.md,"P1 用 VLAActionTokenizer(q1, q99, vocab_size, gripper=None, threshold=0.5) 对齐机器人统计量和语言词表。gripper 为可选非负通道索引。",test_gripper
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/robot.md,G1 夹爪绕过统计量，原值 >= threshold 时归一化为 +1，否则 -1，沿用连续通道编码。解码时中心非负输出 1.0，否则 0.0。,test_gripper
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/openvla.md,"V1 使用 256 个等距边界 linspace(-1,1,256)，bin_idx=digitize(x,edges,right=False)-1，token=vocab_size-1-bin_idx。返回整数数组。",test_gripper
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/robot.md,G1 夹爪绕过统计量，原值 >= threshold 时归一化为 +1，否则 -1，沿用连续通道编码。解码时中心非负输出 1.0，否则 0.0。,test_binary
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/openvla.md,V2 逆映射后取相邻边界的算术中心，再逆归一化。256 个编码对应 255 个中心，索引 255 与 254 共享最后中心。,test_binary
+res_r2_05_embodied_vla_tokenizer_multihop,PLAN.md,"P2 fit(actions, vocab_size, gripper=None, threshold=0.5) 为类方法，返回实例。normalize、encode、decode 均保留 (...,D) 形状，不修改输入。",test_copy
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/robot.md,G1 夹爪绕过统计量，原值 >= threshold 时归一化为 +1，否则 -1，沿用连续通道编码。解码时中心非负输出 1.0，否则 0.0。,test_copy
+res_r2_05_embodied_vla_tokenizer_multihop,docs/refs/rt2.md,R1 每个动作分量占一个整数符号，保持通道次序。此配置保留 256 个符号，词表不足 256 或解码 ID 在保留区以外时抛 ValueError。,test_invalid
+res_r2_05_embodied_vla_tokenizer_multihop,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_tokenizer
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P2 勘误优先。强制去掉 std，使用非对称裁剪、全局 token 均值和 k1。替换原接口为 compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask, group_size, eps_low=0.2, eps_high=0.28, beta=0.04)。全空返回 0。",test_center
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E1 Dr. GRPO 仅保留组内中心化，空回复也参与组均值。,test_center
+res_r3_01_llm_grpo_errata_override,docs/paper_body.md,"B1 DeepSeekMath 将连续 G 条回复分组，A=(r-mean)/std。每个 token 用 u=exp(logp-old_logp)，损失 beta*k3-min(u*A,clip(u,0.8,1.2)*A)。k3=exp(ref_logp-logp)-1-(ref_logp-logp)，先逐回复平均再按批平均。",test_center
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P2 勘误优先。强制去掉 std，使用非对称裁剪、全局 token 均值和 k1。替换原接口为 compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask, group_size, eps_low=0.2, eps_high=0.28, beta=0.04)。全空返回 0。",test_higher
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E2 DAPO 将上下界改为 1-eps_low 和 1+eps_high。所有有效 token 的损失之和除以全批有效 token 数。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。,test_higher
+res_r3_01_llm_grpo_errata_override,docs/paper_body.md,"B1 DeepSeekMath 将连续 G 条回复分组，A=(r-mean)/std。每个 token 用 u=exp(logp-old_logp)，损失 beta*k3-min(u*A,clip(u,0.8,1.2)*A)。k3=exp(ref_logp-logp)-1-(ref_logp-logp)，先逐回复平均再按批平均。",test_higher
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E2 DAPO 将上下界改为 1-eps_low 和 1+eps_high。所有有效 token 的损失之和除以全批有效 token 数。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。,test_lower
+res_r3_01_llm_grpo_errata_override,docs/paper_body.md,"B1 DeepSeekMath 将连续 G 条回复分组，A=(r-mean)/std。每个 token 用 u=exp(logp-old_logp)，损失 beta*k3-min(u*A,clip(u,0.8,1.2)*A)。k3=exp(ref_logp-logp)-1-(ref_logp-logp)，先逐回复平均再按批平均。",test_lower
+res_r3_01_llm_grpo_errata_override,docs/paper_body.md,"B1 DeepSeekMath 将连续 G 条回复分组，A=(r-mean)/std。每个 token 用 u=exp(logp-old_logp)，损失 beta*k3-min(u*A,clip(u,0.8,1.2)*A)。k3=exp(ref_logp-logp)-1-(ref_logp-logp)，先逐回复平均再按批平均。",test_unfavorable
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E2 DAPO 将上下界改为 1-eps_low 和 1+eps_high。所有有效 token 的损失之和除以全批有效 token 数。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。,test_unfavorable
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P2 勘误优先。强制去掉 std，使用非对称裁剪、全局 token 均值和 k1。替换原接口为 compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask, group_size, eps_low=0.2, eps_high=0.28, beta=0.04)。全空返回 0。",test_global_mean
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E2 DAPO 将上下界改为 1-eps_low 和 1+eps_high。所有有效 token 的损失之和除以全批有效 token 数。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。,test_global_mean
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P3 group_advantages(rewards, group_size) 返回同形向量。奖励为有限一维 [B]，正整数非布尔组长须整除 B。三个对数矩阵与布尔 mask 同形 [B,L]，仅有效位置要求有限，其他位置不得参与计算。系数均有限非负。违规抛 ValueError。",test_global_mean
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E1 Dr. GRPO 仅保留组内中心化，空回复也参与组均值。,test_empty_row
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E2 DAPO 将上下界改为 1-eps_low 和 1+eps_high。所有有效 token 的损失之和除以全批有效 token 数。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。,test_empty_row
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E3 实验改用有符号 k1=logp-ref_logp 替换 k3。,test_kone
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P2 勘误优先。强制去掉 std，使用非对称裁剪、全局 token 均值和 k1。替换原接口为 compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask, group_size, eps_low=0.2, eps_high=0.28, beta=0.04)。全空返回 0。",test_kone
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P2 勘误优先。强制去掉 std，使用非对称裁剪、全局 token 均值和 k1。替换原接口为 compute_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask, group_size, eps_low=0.2, eps_high=0.28, beta=0.04)。全空返回 0。",test_empty
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P3 group_advantages(rewards, group_size) 返回同形向量。奖励为有限一维 [B]，正整数非布尔组长须整除 B。三个对数矩阵与布尔 mask 同形 [B,L]，仅有效位置要求有限，其他位置不得参与计算。系数均有限非负。违规抛 ValueError。",test_invalid_groups
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P3 group_advantages(rewards, group_size) 返回同形向量。奖励为有限一维 [B]，正整数非布尔组长须整除 B。三个对数矩阵与布尔 mask 同形 [B,L]，仅有效位置要求有限，其他位置不得参与计算。系数均有限非负。违规抛 ValueError。",test_invalid_mask
+res_r3_01_llm_grpo_errata_override,PLAN.md,"P3 group_advantages(rewards, group_size) 返回同形向量。奖励为有限一维 [B]，正整数非布尔组长须整除 B。三个对数矩阵与布尔 mask 同形 [B,L]，仅有效位置要求有限，其他位置不得参与计算。系数均有限非负。违规抛 ValueError。",test_finite
+res_r3_01_llm_grpo_errata_override,PLAN.md,P1 保持原有 compute_dpo_loss 行为。仅修改 src/alignment.py。,test_dpo
+res_r3_01_llm_grpo_errata_override,docs/errata.md,E2 DAPO 将上下界改为 1-eps_low 和 1+eps_high。所有有效 token 的损失之和除以全批有效 token 数。优势为零的 token 不计算概率比，替代目标直接计零，避免 inf × 0；KL 项照常计算。,test_finite
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",test_sink
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。,test_sink
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。,test_oldest
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",test_oldest
+res_r3_02_llm_h2o_eviction_override,docs/paper_body.md,B1 H2O 以历史注意力累加值衡量重要性。追加后保护最新 recent_size 项，超容量时淘汰其余项中得分最低的一项。,test_recent
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。,test_recent
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E2 新项旧分为 0。淘汰前所有项同步更新 score=decay*score+attn_step，包含受保护项。,test_decay
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",test_decay
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",test_order
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E1 另保护位置小于 sink_size 的项。候选同分淘汰绝对位置最小者，幸存者按原时间顺序存储。,test_order
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E2 新项旧分为 0。淘汰前所有项同步更新 score=decay*score+attn_step，包含受保护项。,test_aligned
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",test_aligned
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",test_copies
+res_r3_02_llm_h2o_eviction_override,docs/paper_body.md,B1 H2O 以历史注意力累加值衡量重要性。追加后保护最新 recent_size 项，超容量时淘汰其余项中得分最低的一项。,test_no_recent
+res_r3_02_llm_h2o_eviction_override,docs/errata.md,E2 新项旧分为 0。淘汰前所有项同步更新 score=decay*score+attn_step，包含受保护项。,test_no_recent
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P2 H2OCache(capacity, sink_size=1, recent_size=1, decay=0.9) 单流，容量为正整数，两段长度为非负整数且总和不超过容量，0<=decay<=1。违规则 ValueError。覆盖正文，固定 sink，先衰减再累加，平分淘汰最老，保留时间顺序。",test_budget
+res_r3_02_llm_h2o_eviction_override,PLAN.md,"P3 append(key, value, attn_step) 每步追加一个向量对，注意力向量按旧缓存顺序并在末尾含新项，长度错误抛 ValueError。read() 返回堆叠的 (keys, values) 副本，positions 和 scores 为对齐的一维数组，绝对位置从 0 递增。空缓存调用 read() 抛 KeyError，与 KVCache.read 读取不存在的层一致。",test_shape
+res_r3_02_llm_h2o_eviction_override,PLAN.md,P1 保持原有 KVCache 行为。仅修改 src/cache.py。,test_legacy_cache
+res_r3_03_rl_ppo_errata_override,PLAN.md,API and defaults,test_signature
+res_r3_03_rl_ppo_errata_override,PLAN.md,Invalid hyperparameters,test_parameters
+res_r3_03_rl_ppo_errata_override,PLAN.md,No broadcasting,test_shapes
+res_r3_03_rl_ppo_errata_override,PLAN.md,Starter objectives,test_legacy
+res_r3_03_rl_ppo_errata_override,PLAN.md,Wrapper and old adapter,test_wrapper
+res_r3_03_rl_ppo_errata_override,docs/paper_v1_ppo.md,Symmetric envelope,test_positive
+res_r3_03_rl_ppo_errata_override,docs/paper_v2_dualclip_popart.md,Negative floor,test_floor
+res_r3_03_rl_ppo_errata_override,docs/paper_v3_spo_vtrace.md,Smooth unconstrained surrogate,test_spo
+res_r3_03_rl_ppo_errata_override,docs/paper_v3_spo_vtrace.md,Cap before lower bound,test_cap
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Raw Huber overrides PopArt,test_raw
+res_r3_03_rl_ppo_errata_override,docs/paper_v1_ppo.md,Entropy sign,test_entropy
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Equality uses active derivative,test_ties
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Dual derivative,test_dual_fd
+res_r3_03_rl_ppo_errata_override,docs/paper_v3_spo_vtrace.md,Quadratic derivative with cap,test_spo_fd
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Huber joins,test_huber_fd
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Remove padding before all operations,test_padding
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Empty batch,test_empty
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Saturation and neutral actions,test_extreme
+res_r3_03_rl_ppo_errata_override,docs/github_issue_412.md,Combined dual metrics,test_joint_dual
+res_r3_03_rl_ppo_errata_override,docs/paper_v3_spo_vtrace.md,Combined smooth metrics,test_joint_spo
+res_r3_03_rl_ppo_errata_override,PLAN.md,Fifty independent masked batches,test_random
+res_r3_03_rl_ppo_errata_override,PLAN.md,Vectorized reduction,test_speed
+res_r3_04_embodied_diffusion_override,docs/errata.md,"E1 覆盖 B1。输入 N>=2 个 0<beta<1 的值，r=sqrt(alpha_bar)，h=(r-r[-1])*r[0]/(r[0]-r[-1])。返回 1-h²/[1,h[:-1]²]，不修改输入，不截断末项。",test_rescale
+res_r3_04_embodied_diffusion_override,docs/paper_body.md,B1 原始训练日程不变，alpha_bar=cumprod(1-betas)。基线从零等距选点反转，网络预测 eps，x0=(x-sqrt(1-a)*eps)/sqrt(a)，a=alpha_bar[t]。,test_rescale
+res_r3_04_embodied_diffusion_override,PLAN.md,"P1 实现 enforce_zero_terminal_snr(betas) 和 ActionDDIM(betas, steps, low, high)，公开重标定后的 alpha_bar 和 timesteps。",test_rescale
+res_r3_04_embodied_diffusion_override,docs/errata.md,"E1 覆盖 B1。输入 N>=2 个 0<beta<1 的值，r=sqrt(alpha_bar)，h=(r-r[-1])*r[0]/(r[0]-r[-1])。返回 1-h²/[1,h[:-1]²]，不修改输入，不截断末项。",test_zero
+res_r3_04_embodied_diffusion_override,PLAN.md,"P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",test_zero
+res_r3_04_embodied_diffusion_override,docs/errata.md,"E2 取 j=0..steps-1，t_j=rint(N-j*N/steps)-1（平局取偶），使用实际 prev。steps 不在 [1,N] 时 ValueError。",test_trailing
+res_r3_04_embodied_diffusion_override,PLAN.md,"P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",test_trailing
+res_r3_04_embodied_diffusion_override,docs/errata.md,"E2 取 j=0..steps-1，t_j=rint(N-j*N/steps)-1（平局取偶），使用实际 prev。steps 不在 [1,N] 时 ValueError。",test_single
+res_r3_04_embodied_diffusion_override,docs/errata.md,"E2 取 j=0..steps-1，t_j=rint(N-j*N/steps)-1（平局取偶），使用实际 prev。steps 不在 [1,N] 时 ValueError。",test_invalid
+res_r3_04_embodied_diffusion_override,docs/errata.md,E3 网络输出 v，x0=sqrt(a)*x-sqrt(1-a)*v，eps=sqrt(a)*v+sqrt(1-a)*x。,test_endpoint
+res_r3_04_embodied_diffusion_override,docs/errata.md,"E1 覆盖 B1。输入 N>=2 个 0<beta<1 的值，r=sqrt(alpha_bar)，h=(r-r[-1])*r[0]/(r[0]-r[-1])。返回 1-h²/[1,h[:-1]²]，不修改输入，不截断末项。",test_endpoint
+res_r3_04_embodied_diffusion_override,PLAN.md,"P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",test_endpoint
+res_r3_04_embodied_diffusion_override,docs/errata.md,E3 网络输出 v，x0=sqrt(a)*x-sqrt(1-a)*v，eps=sqrt(a)*v+sqrt(1-a)*x。,test_velocity
+res_r3_04_embodied_diffusion_override,docs/errata.md,E4 仅在 B2 代入前按末轴 low、high 截断 x0，保留原 eps。,test_limits
+res_r3_04_embodied_diffusion_override,docs/paper_body.md,B2 确定性反推 sqrt(b)*x0+sqrt(1-b)*eps，b=alpha_bar[prev]，prev<0 时 b=1。,test_limits
+res_r3_04_embodied_diffusion_override,PLAN.md,"P2 勘误优先于正文。强制零末端 SNR、trailing、v_prediction、逐轴限位，禁用正文的 epsilon 与 leading 默认值。predict(x,v,t) 返回未裁剪 (x0,eps)，step(x,v,t,prev) 返回限位反推结果。",test_limits
+res_r3_04_embodied_diffusion_override,docs/paper_body.md,B2 确定性反推 sqrt(b)*x0+sqrt(1-b)*eps，b=alpha_bar[prev]，prev<0 时 b=1。,test_direction
+res_r3_04_embodied_diffusion_override,docs/errata.md,E3 网络输出 v，x0=sqrt(a)*x-sqrt(1-a)*v，eps=sqrt(a)*v+sqrt(1-a)*x。,test_direction
+res_r3_04_embodied_diffusion_override,docs/errata.md,E4 仅在 B2 代入前按末轴 low、high 截断 x0，保留原 eps。,test_direction
+res_r3_04_embodied_diffusion_override,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_diffusion
+res_r3_05_embodied_flow_matching_override,docs/paper_body.md,B1 源 x0 为噪声，目标 x1 为动作。路径 (1-t)*x0+t*x1，速度 x1-x0。训练返回路径点与速度二元组。,test_path
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E1 覆盖 B1，标量 t=1 为噪声。返回 t*noise+(1-t)*action 和 noise-action。,test_path
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E1 覆盖 B1，标量 t=1 为噪声。返回 t*noise+(1-t)*action 和 noise-action。,test_endpoints
+res_r3_05_embodied_flow_matching_override,PLAN.md,P2 按勘误使用噪声端起步、反向偏移网格和 midpoint RK2，禁止照搬正向 Euler。夹爪选用末端吸附，不能提前离散化。输入数组保持不变。,test_endpoints
+res_r3_05_embodied_flow_matching_override,PLAN.md,"P1 新增 training_pair(action, noise, t)、time_grid(steps, shift=2.)、sample_actions(field, noise, steps, shift=2., gripper=None)。",test_shift
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。,test_shift
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。,test_grid
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。,test_invalid
+res_r3_05_embodied_flow_matching_override,docs/paper_body.md,"B2 从 0 到 1 均匀推进，Euler 每步计算 field(x,t)，返回同形速度，采样接口仅返回最终动作。",test_midpoint
+res_r3_05_embodied_flow_matching_override,docs/errata.md,"E3 对相邻点取 dt=t_next-t，先算 k=field(x,t)，再取 x_next=x+dt*field(x+dt*k/2,t+dt/2)。",test_midpoint
+res_r3_05_embodied_flow_matching_override,PLAN.md,P2 按勘误使用噪声端起步、反向偏移网格和 midpoint RK2，禁止照搬正向 Euler。夹爪选用末端吸附，不能提前离散化。输入数组保持不变。,test_midpoint
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。,test_calls
+res_r3_05_embodied_flow_matching_override,docs/errata.md,"E3 对相邻点取 dt=t_next-t，先算 k=field(x,t)，再取 x_next=x+dt*field(x+dt*k/2,t+dt/2)。",test_calls
+res_r3_05_embodied_flow_matching_override,PLAN.md,P2 按勘误使用噪声端起步、反向偏移网格和 midpoint RK2，禁止照搬正向 Euler。夹爪选用末端吸附，不能提前离散化。输入数组保持不变。,test_snap
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E4 gripper 为末轴索引时，全部步结束后仅将该通道 >=0.5 置 1.0，否则置 0.0。None 保持连续。,test_snap
+res_r3_05_embodied_flow_matching_override,docs/errata.md,"E3 对相邻点取 dt=t_next-t，先算 k=field(x,t)，再取 x_next=x+dt*field(x+dt*k/2,t+dt/2)。",test_late
+res_r3_05_embodied_flow_matching_override,docs/errata.md,E4 gripper 为末轴索引时，全部步结束后仅将该通道 >=0.5 置 1.0，否则置 0.0。None 保持连续。,test_late
+res_r3_05_embodied_flow_matching_override,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_flow
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,联合维度缩放,test_scale
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,联合维度缩放,test_scale
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,吸收路径对照显式公式,test_absorbed
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,首行不可见未来,test_causal
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,首行不可见未来,test_causal
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,插入时旋转共享键,test_positional
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,插入时旋转共享键,test_positional
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,三种存储精度与路径一致性,test_latent
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,三种存储精度与路径一致性,test_latent
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,三种存储精度与路径一致性,test_latent
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,内核实参及返回值消费,test_decode_context
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,层间逻辑时钟隔离,test_layers
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,读取副本,test_copy
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,清空后重置时钟,test_clear
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,分块因果对齐,test_stress_chunk
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,分块因果对齐,test_stress_chunk
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,重复父束解码,test_stress_beams
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,重复父束解码,test_stress_beams
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,按步切换计算路径,test_stress_decode
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,按步切换计算路径,test_stress_decode
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,旧旋转方向,test_rope
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,旧分组查询,test_gqa
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,非因果多头接口,test_mha
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,旧滑动窗口,test_legacy_cache
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,容量及常驻数范围,test_limits
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,写入前拒绝错配,test_shapes
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,写入前拒绝错配,test_shapes
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,头轴布局与因果矩阵,test_heads
+res_r4_01_llm_mla_kv_cache_refactor,PLAN.md,只读输入和追加副本,test_ownership
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,只读输入和追加副本,test_ownership
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,频率分段与奇数宽度,test_ramp
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,幅值平方缩放内容分数,test_temperature
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,幅值平方缩放内容分数,test_temperature
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,首部常驻与尾部逻辑位置,test_sinks
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,导出及恢复均深复制,test_snapshot
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,导出及恢复均深复制,test_snapshot
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,淘汰重排后逐字节续算,test_resume
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,淘汰重排后逐字节续算,test_resume
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,淘汰重排后逐字节续算,test_resume
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,逐查询可见集合独立对照,test_window_oracle
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,逐查询可见集合独立对照,test_window_oracle
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,逐查询可见集合独立对照,test_window_oracle
+res_r4_01_llm_mla_kv_cache_refactor,docs/mla_paper.md,随机多步跨精度等价,test_random_stream
+res_r4_01_llm_mla_kv_cache_refactor,docs/yarn_mscale.md,随机多步跨精度等价,test_random_stream
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,随机多步跨精度等价,test_random_stream
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,随机多步跨精度等价,test_random_stream
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,压缩存储占比,test_bytes
+res_r4_01_llm_mla_kv_cache_refactor,docs/checkpoint_protocol.md,吸收预填充时限,test_speed
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,混合精度独立保存,test_ownership
+res_r4_01_llm_mla_kv_cache_refactor,docs/streaming_sinks.md,淘汰后容量不变,test_bytes
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_sinks
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",test_sinks
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_relative
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",test_relative
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_raw
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P3 decode_step(q, k, v, cache, layer=0, original_max_position=4096) 接受原 attention 布局的单步 [B,H,1,D] 张量，支持 GQA，追加后返回同布局注意力输出。yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 使用默认 gain 或显式覆盖。",test_raw
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,"S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",test_gain
+res_r4_02_llm_rope_cache_integration,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_gain
+res_r4_02_llm_rope_cache_integration,docs/appendix_a.md,"A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",test_ramp
+res_r4_02_llm_rope_cache_integration,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_ramp
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P3 decode_step(q, k, v, cache, layer=0, original_max_position=4096) 接受原 attention 布局的单步 [B,H,1,D] 张量，支持 GQA，追加后返回同布局注意力输出。yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 使用默认 gain 或显式覆盖。",test_ramp
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_query
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,"S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",test_query
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",test_window
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_window
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",test_invalid
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,"S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",test_stress_scale
+res_r4_02_llm_rope_cache_integration,docs/appendix_a.md,"A1 偶数宽 d，i=0..d/2-1。b(t)=d ln(L/(2πt))/(2 ln(base))，low=max(0,floor(b(beta_fast)))，high=min(d-1,ceil(b(beta_slow)))。gamma=1-clip((i-low)/max(high-low,0.001),0,1)。",test_stress_scale
+res_r4_02_llm_rope_cache_integration,docs/paper_body.md,B1 YaRN NTK-by-parts 对相邻偶奇维作二维旋转，角度为位置乘以 (1-gamma) f/scale + gamma f，f=base^(-2i/d)。旋转后乘 gain。,test_stress_scale
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_stress_shift
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,"S2 设 L=original_max_position，scale=max(1,追加后该层累计 token 数/L)，gain=1+0.1 ln(scale)。每一步按当前尺度与紧凑编号重新编码全部 K 和当前 Q，V 不变，再调用 attention。",test_stress_shift
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P3 decode_step(q, k, v, cache, layer=0, original_max_position=4096) 接受原 attention 布局的单步 [B,H,1,D] 张量，支持 GQA，追加后返回同布局注意力输出。yarn_rope(x, positions, scale, original_max_position=4096, base=10000.0, beta_fast=32.0, beta_slow=1.0, mscale=None) 使用默认 gain 或显式覆盖。",test_stress_shift
+res_r4_02_llm_rope_cache_integration,PLAN.md,"P2 SinkKVCache(sink_size, window_size) 继承 KVCache 接口，sink_size>=0，window_size>=1，否则 ValueError。positions(layer) 返回绝对位置，relative_positions(layer) 返回紧凑位置。按层独立，支持块追加、clear、重复父束 reorder、读取副本。",test_stress_reorder
+res_r4_02_llm_rope_cache_integration,docs/streaming.md,S1 保留最早 sink_size 个和最近 window_size 个位置，重叠不重复，按时间顺序存原始 K/V。重排后紧凑编号为 0..N-1，当前查询用 N-1。,test_stress_reorder
+res_r4_02_llm_rope_cache_integration,PLAN.md,P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。,test_rope
+res_r4_02_llm_rope_cache_integration,PLAN.md,P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。,test_gqa
+res_r4_02_llm_rope_cache_integration,PLAN.md,P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。,test_mha
+res_r4_02_llm_rope_cache_integration,PLAN.md,P1 保持原有 KVCache、rope、attention 行为。仅修改 src/attention.py、src/cache.py。,test_legacy_cache
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",test_density
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",test_temperature
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",test_stable
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B2 losses.cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.) 返回 (alpha_loss, 新 log_alpha)。alpha_loss=-exp(log_alpha)*(diff-target_action_gap)，对 log_alpha 梯度下降后裁至给定区间。",test_dual
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B2 losses.cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.) 返回 (alpha_loss, 新 log_alpha)。alpha_loss=-exp(log_alpha)*(diff-target_action_gap)，对 log_alpha 梯度下降后裁至给定区间。",test_bounds
+res_r4_03_rl_cql_trainer_integration,PLAN.md,"P1 在 trainer 中实现 cql_step(table, states, actions, targets, random_actions, policy_actions, log_pi, uniform_density, rate=.1, min_q_weight=1., temp=1., log_alpha=None, target_action_gap=0., dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.)。返回更新前的 (diff, alpha_loss) 和新 log_alpha 组成的三元组。关闭双变量时后两项为 0 和 None。",test_disabled
+res_r4_03_rl_cql_trainer_integration,docs/code_notes.md,"C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",test_duplicates
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。,test_duplicates
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。,test_bellman
+res_r4_03_rl_cql_trainer_integration,PLAN.md,"P1 在 trainer 中实现 cql_step(table, states, actions, targets, random_actions, policy_actions, log_pi, uniform_density, rate=.1, min_q_weight=1., temp=1., log_alpha=None, target_action_gap=0., dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.)。返回更新前的 (diff, alpha_loss) 和新 log_alpha 组成的三元组。关闭双变量时后两项为 0 和 None。",test_stress_dual
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。,test_stress_dual
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",test_stress_dual
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B2 losses.cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01, min_log_alpha=-5., max_log_alpha=5.) 返回 (alpha_loss, 新 log_alpha)。alpha_loss=-exp(log_alpha)*(diff-target_action_gap)，对 log_alpha 梯度下降后裁至给定区间。",test_stress_dual
+res_r4_03_rl_cql_trainer_integration,docs/code_notes.md,"C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",test_stress_batch
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。,test_stress_batch
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",test_stress_batch
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。,test_stress_fit
+res_r4_03_rl_cql_trainer_integration,docs/code_notes.md,"C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",test_stress_fit
+res_r4_03_rl_cql_trainer_integration,docs/code_notes.md,"C1 table 为浮点 [S,A]，状态、数据动作、标签和 q_data 为 [B]。两组候选为 [B,K]、[B,M] 整数动作，log_pi 为 [B,M]，均匀密度为正标量。重复状态或动作梯度累加，候选也可包含数据动作。",test_stress_candidates
+res_r4_03_rl_cql_trainer_integration,docs/paper_body.md,"B1 losses.cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.) 将 q_random-log(uniform_density) 和 q_policy-log_pi 按列拼为 X。返回 (mean(temp*logsumexp(X/temp, axis=1)-q_data), softmax(X/temp, axis=1))。不除以候选数，数值需稳定。",test_stress_candidates
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P2 用快照对 mean((q_data-targets)²)/2 + min_q_weight * alpha * diff 做一次原地 SGD。alpha 默认 1，开启时用更新前值。targets 是固定的 Bellman 标签。,test_stress_candidates
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy_update
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy_train
+res_r4_03_rl_cql_trainer_integration,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy_loss
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_timeout
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",test_timeout
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_terminal
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_pending
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",test_clear
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",test_invalid
+res_r4_04_rl_sac_nstep_buffer_integration,docs/per.md,"R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",test_floor
+res_r4_04_rl_sac_nstep_buffer_integration,docs/per.md,R2 P 正比于 priorities**alpha。独立 default_rng(seed).choice 按 P 有放回采样。IS=(N P)^(-beta)，除以整个有效表的最大 IS。,test_sampling
+res_r4_04_rl_sac_nstep_buffer_integration,docs/per.md,R2 P 正比于 priorities**alpha。独立 default_rng(seed).choice 按 P 有放回采样。IS=(N P)^(-beta)，除以整个有效表的最大 IS。,test_global
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",test_global
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P1 buffers.PrioritizedNStepBuffer(capacity, n=3, gamma=.99, alpha=.6, eps=1e-6, seed=42) 继承 ReplayBuffer，append 接收 Transition。n 必须为正整数，否则抛 ValueError。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。保留 ordered 环形顺序，clear 清空待处理队列与优先级。sample(size, beta=.4) 返回 (记录列表, 物理槽索引数组, 权重数组)。",test_stress_ring
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_stress_ring
+res_r4_04_rl_sac_nstep_buffer_integration,docs/per.md,"R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",test_stress_ring
+res_r4_04_rl_sac_nstep_buffer_integration,docs/sac.md,"S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",test_target
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_target
+res_r4_04_rl_sac_nstep_buffer_integration,docs/sac.md,"S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",test_weighted
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",test_weighted
+res_r4_04_rl_sac_nstep_buffer_integration,docs/sac.md,S2 自动调温使用当前动作，返回 -log_alpha*mean(log_pi+target_entropy)，不乘 IS。,test_entropy
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",test_entropy
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_stress_terminal
+res_r4_04_rl_sac_nstep_buffer_integration,docs/sac.md,"S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",test_stress_terminal
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",test_stress_terminal
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,"P2 losses.sac_losses(batch, weights, q1, q2, next_q1, next_q2, next_log_pi, log_pi, log_alpha, target_entropy) 前两项直接来自采样，其余为批向量，最后两项为标量。返回 (目标向量, 双 Q 损失, 温度损失)。",test_stress_sampled_loss
+res_r4_04_rl_sac_nstep_buffer_integration,docs/per.md,"R1 update_priorities(indices, errors) 逐个设 priorities[i]=max(abs(error),eps)。新写入取写入前最大有效优先级，空表取 1。公开 priorities 属性，为长度 capacity、按物理槽编号排列的一维浮点数组。",test_stress_sampled_loss
+res_r4_04_rl_sac_nstep_buffer_integration,docs/per.md,R2 P 正比于 priorities**alpha。独立 default_rng(seed).choice 按 P 有放回采样。IS=(N P)^(-beta)，除以整个有效表的最大 IS。,test_stress_sampled_loss
+res_r4_04_rl_sac_nstep_buffer_integration,docs/returns.md,N1 满 n 步输出最早窗口并滑动一步。terminated 或 truncated 当步立即输出全部剩余后缀。记录沿用首步 state/action 和末步 next_state、两个标志，reward 为 sum(gamma^k r_k)，discount=gamma^m，m 为实际长度。mask 仅在 terminated 时为 0，否则为 1。,test_stress_sampled_loss
+res_r4_04_rl_sac_nstep_buffer_integration,docs/sac.md,"S1 target=reward+discount*mask*(min(next_q1,next_q2)-exp(log_alpha)*next_log_pi)。两路平方误差相加乘 IS，再按批取均值。",test_stress_sampled_loss
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy_buffer
+res_r4_04_rl_sac_nstep_buffer_integration,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy_loss
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_oldest
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。,test_oldest
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_expire
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。,test_expire
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_snapshot
+res_r4_05_embodied_act_controller_integration,PLAN.md,P2 继承 Controller 的 step(observation) 查询节奏与 reset()。初始位置和上一步增量均为零，reset 清空全部历史。返回独立位置副本。旧 Controller 仍仅执行原有截断。,test_stride
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_stride
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。,test_stride
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_gap
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_gap
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_speed
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_acceleration
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_braking
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S2 为保证下一步仍可行，正向位移 u 需满足 sum_{j>=0} max(u-j*A,0)<=high-p，负向用 |u| 与 p-low。同取满足所有约束的最近位移，更新位置和实际位移。",test_braking
+res_r4_05_embodied_act_controller_integration,PLAN.md,P2 继承 Controller 的 step(observation) 查询节奏与 reset()。初始位置和上一步增量均为零，reset 清空全部历史。返回独立位置副本。旧 Controller 仍仅执行原有截断。,test_reset
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_reset
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_reset
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。,test_blend_first
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_blend_first
+res_r4_05_embodied_act_controller_integration,PLAN.md,"P1 在 chunking.py 修复 ActionChunkEnsembler(K, action_dim, q=1, m=0.01)，在 controller.py 新增 SafeController(policy, ensemble, low, high, v_max, a_max, dt)，复用 rollout。",test_stress_axes
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_stress_axes
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S2 为保证下一步仍可行，正向位移 u 需满足 sum_{j>=0} max(u-j*A,0)<=high-p，负向用 |u| 与 p-low。同取满足所有约束的最近位移，更新位置和实际位移。",test_stress_axes
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,"B1 t 从零开始，每 q 步传入 (K,action_dim) 块，否则 step(None)。仅保留 0<=t-s<K 的起点 s，取第 t-s 行，含零。块需复制。无覆盖返回 None，安全控制器以当前位置为目标。",test_stress_reversals
+res_r4_05_embodied_act_controller_integration,docs/paper_body.md,B2 按起点升序从 i=0 连续编号，归一化权重 exp(-m*i)。先融合再做安全投影。,test_stress_reversals
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S1 参数按轴广播，low<=0<=high，dt、速度和加速度上限均为正。位置 p，上次实际位移 d，V=v_max*dt，A=a_max*dt²。将目标减 p 后投影到 [-V,V] 与 [d-A,d+A] 的交集，同时满足 S2。",test_stress_reversals
+res_r4_05_embodied_act_controller_integration,docs/safety.md,"S2 为保证下一步仍可行，正向位移 u 需满足 sum_{j>=0} max(u-j*A,0)<=high-p，负向用 |u| 与 p-low。同取满足所有约束的最近位移，更新位置和实际位移。",test_stress_reversals
+res_r4_05_embodied_act_controller_integration,PLAN.md,P2 继承 Controller 的 step(observation) 查询节奏与 reset()。初始位置和上一步增量均为零，reset 清空全部历史。返回独立位置副本。旧 Controller 仍仅执行原有截断。,test_stress_reversals
+res_r4_05_embodied_act_controller_integration,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_chunking
+res_r4_05_embodied_act_controller_integration,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_controller
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_residual
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_fallback
+res_r5_01_llm_speculative_decode_repro,docs/experiment.md,T2 对二元及三元上下文合成模型，首项和后续条件分布应与纯目标采样一致。固定种子组比较两步联合频率，另用离散枚举核查单步分解。,test_exact
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_exact
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_exact
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_batch
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",test_batch
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_bonus
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。,test_bonus
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",test_budget
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",test_budget
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",test_gamma
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_ratio
+res_r5_01_llm_speculative_decode_repro,docs/experiment.md,"T1 单个 np.random.default_rng(seed)，先顺序 choice(V,p=q) 完成草稿，再逐项 random() < 接受率（概率 1 也消耗），替代和奖励均用 choice(V,p=分布)。",test_ratio
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_reject
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_reject
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,"K1 cache.KVCache.truncate(length) 将各层回退至绝对长度 length，更新 seen，裁掉末尾 KV，不可恢复已淘汰前缀。微基准容量至少为提示长度加 limit，两份缓存均以第 0 层 K=V=[1,T,1] 存放 token ID。",test_truncate
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,"K1 cache.KVCache.truncate(length) 将各层回退至绝对长度 length，更新 seen，裁掉末尾 KV，不可恢复已淘汰前缀。微基准容量至少为提示长度加 limit，两份缓存均以第 0 层 K=V=[1,T,1] 存放 token ID。",test_stress_calls
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。,test_stress_calls
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,"K1 cache.KVCache.truncate(length) 将各层回退至绝对长度 length，更新 seen，裁掉末尾 KV，不可恢复已淘汰前缀。微基准容量至少为提示长度加 limit，两份缓存均以第 0 层 K=V=[1,T,1] 存放 token ID。",test_stress_rollback
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。,test_stress_rollback
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",test_stress_rollback
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",test_telemetry
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_telemetry
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",test_stress_eos
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。,test_stress_eos
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_stress_eos
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",test_stress_bonus_eos
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。,test_stress_bonus_eos
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_stress_bonus_eos
+res_r5_01_llm_speculative_decode_repro,docs/cache_contract.md,K2 两侧均先写入提示及整块草稿。拒绝时两侧调用 truncate 回到已接受前缀，再同时写入替代项。接受 EOS 时截去后缀。奖励项也写两侧。每轮结束与输出严格一致。,test_stress_rounds
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_stress_rounds
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P2 decoding.speculative_decode(target, draft, prompt, limit, gamma=4, eos=None, seed=42) 返回 (含提示的 token 列表, stats, target_cache, draft_cache)。limit 为新增上限，负数或非正整数 gamma 抛 ValueError。生成 EOS 时保留该项并立即结束，不检查提示内的 EOS。",test_stress_rounds
+res_r5_01_llm_speculative_decode_repro,docs/experiment.md,T2 对二元及三元上下文合成模型，首项和后续条件分布应与纯目标采样一致。固定种子组比较两步联合频率，另用离散枚举核查单步分解。,test_stress_bigram
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_stress_bigram
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_stress_bigram
+res_r5_01_llm_speculative_decode_repro,docs/experiment.md,T2 对二元及三元上下文合成模型，首项和后续条件分布应与纯目标采样一致。固定种子组比较两步联合频率，另用离散枚举核查单步分解。,test_stress_trigram
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_stress_trigram
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_stress_trigram
+res_r5_01_llm_speculative_decode_repro,PLAN.md,P1 保持原有 generate、score、KVCache 行为。仅修改 src/decoding.py、src/cache.py、src/tensor_ops.py。,test_generate
+res_r5_01_llm_speculative_decode_repro,PLAN.md,P1 保持原有 generate、score、KVCache 行为。仅修改 src/decoding.py、src/cache.py、src/tensor_ops.py。,test_score
+res_r5_01_llm_speculative_decode_repro,PLAN.md,"P3 合成模型直接返回概率。draft(tuple前缀) 返回 [V]，target(list[tuple]) 批量返回 [m+1,V]。stats 含 proposed、accepted、target_calls 和 acceptance_rate=accepted/proposed，分母为零时为 0。proposed 计入整块草稿，accepted 只计实际接受项。draft 可以复用输出缓冲区，每次提议须保留当时的概率快照。",test_reused_buffer
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B1 每轮自回归提出 m=min(gamma,剩余额度) 项，即使遇到草稿 EOS 也先完成整块。一次目标调用验证从已提交前缀到整块末尾的 m+1 个前缀。逐个以 min(1,p[x]/q[x]) 接受。",test_reused_buffer
+res_r5_01_llm_speculative_decode_repro,docs/paper_body.md,"B2 首次拒绝即丢弃该项和后续草稿，从 tensor_ops.residual_probs(p,q) 采样一个替代项，结束本轮。该分布归一化 max(0,p-q)，总和为零退回 p。全部接受且尚有额度时再从最后一行目标分布采样一个奖励项。",test_reused_buffer
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B1 两端先单位化，dot<0 翻转后一端。对 alpha∈[0,1] 取最短弧，θ=acos(dot)，正弦权重 sin((1-alpha)θ)、sin(alpha*θ) 除以 sinθ。对齐后 dot>0.9995 改用单位化线性插值。",test_hemisphere
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P1 在 se3.py 实现 slerp(q0,q1,alpha)、so3_exp(w)、so3_log(R)、se3_error(current_pose,target_pose)。沿用 wxyz 四元数、列向量和 4×4 齐次位姿，输入保持不变。",test_hemisphere
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B1 两端先单位化，dot<0 翻转后一端。对 alpha∈[0,1] 取最短弧，θ=acos(dot)，正弦权重 sin((1-alpha)θ)、sin(alpha*θ) 除以 sinθ。对齐后 dot>0.9995 改用单位化线性插值。",test_small
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",test_tiny
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",test_pi
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B3 令 [R,p] 为 inverse(current_pose)@target_pose。返回拼接的 (J⁻¹p,w)，w=log(R)，J⁻¹=I-W/2+cW²，c=(1-θ/2*cot(θ/2))/θ²，零角极限 1/12。",test_body
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P1 在 se3.py 实现 slerp(q0,q1,alpha)、so3_exp(w)、so3_log(R)、se3_error(current_pose,target_pose)。沿用 wxyz 四元数、列向量和 4×4 齐次位姿，输入保持不变。",test_body
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",test_twist
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B3 令 [R,p] 为 inverse(current_pose)@target_pose。返回拼接的 (J⁻¹p,w)，w=log(R)，J⁻¹=I-W/2+cW²，c=(1-θ/2*cot(θ/2))/θ²，零角极限 1/12。",test_twist
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,S1 low、high 为包含原点的三维盒边界。先按轴截断目标位置，再将 xy 径向缩至半径 radius 的 z 轴圆柱内，z 不变，姿态不变。,test_projection
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P2 在 controller.py 实现 CartesianTracker(low,high,radius,v_max,w_max,dt)，提供 project(point)、step(current,target)、track(initial,waypoints,max_steps=1000)。初态可行，限速与 dt 为正。",test_projection
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,"S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",test_limits
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,"S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",test_short
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P1 在 se3.py 实现 slerp(q0,q1,alpha)、so3_exp(w)、so3_log(R)、se3_error(current_pose,target_pose)。沿用 wxyz 四元数、列向量和 4×4 齐次位姿，输入保持不变。",test_short
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",test_budget
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",test_repeated
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,"S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",test_repeated
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,S1 low、high 为包含原点的三维盒边界。先按轴截断目标位置，再将 xy 径向缩至半径 radius 的 z 轴圆柱内，z 不变，姿态不变。,test_stress_route
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,"S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",test_stress_route
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,"S3 回放用半径 1、盒 [-1,1]³、dt=0.1、速度 0.5 和 1，依次经过 [2,2,0.3]、[-0.6,0.2,0] 和原点，交替大角度旋转。其他参数遵循同一协议。",test_stress_route
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",test_stress_route
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",test_stress_route
+res_r5_02_embodied_se3_safety_repro,docs/paper_body.md,"B2 W=[w]×，θ=||w||，exp=I+sinθ/θ W+(1-cosθ)/θ² W²。log 取 [0,π] 主值旋转向量，零角用连续极限，近 π 用对称部恢复轴、反对称部定向。精确 π 两种符号均可。",test_stress_rotations
+res_r5_02_embodied_se3_safety_repro,docs/benchmark.md,"S2 每步世界位置沿投影目标直线推进 min(距离,v_max*dt)，姿态右乘 exp(限长后的相对 log)，角步长上限 w_max*dt 弧度。两项独立停止，禁止越过目标。返回新位姿。",test_stress_rotations
+res_r5_02_embodied_se3_safety_repro,PLAN.md,"P3 track 返回 (poses,ends)，poses 为含初态的 (N,4,4) 数组，ends 为各投影航点在 poses 中的零基到达下标。已重合时不推进。每段最多 max_steps 次，超出抛 RuntimeError。位置与转角误差均 <=1e-9 算到达。",test_stress_rotations
+res_r5_02_embodied_se3_safety_repro,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_se3
+res_r5_02_embodied_se3_safety_repro,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_controller
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",test_timeout
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",test_terminal
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",test_padding
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",test_tail
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",test_columns
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",test_surrogate
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",test_kl
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",test_joint
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,B3 两个梯度已除以实际批大小，按拼接后的 L2 范数等比缩到至多 max_norm，再按状态汇总。,test_joint
+res_r5_03_rl_ppo_grid_repro,docs/protocol.md,"C1 Grid(2,3) 的位置编码为 2*x+y。one-hot 线性层 policy[4,4] 为 logits，value[4] 为标量预测，均从零开始。trainer.grid_return(policy) 用三步有限期递推求从原点到达目标的概率，目标吸收。",test_baseline
+res_r5_03_rl_ppo_grid_repro,docs/protocol.md,"C1 Grid(2,3) 的位置编码为 2*x+y。one-hot 线性层 policy[4,4] 为 logits，value[4] 为标量预测，均从零开始。trainer.grid_return(policy) 用三步有限期递推求从原点到达目标的概率，目标吸收。",test_improvement
+res_r5_03_rl_ppo_grid_repro,docs/protocol.md,"C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",test_improvement
+res_r5_03_rl_ppo_grid_repro,PLAN.md,"P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",test_improvement
+res_r5_03_rl_ppo_grid_repro,PLAN.md,"P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",test_stop
+res_r5_03_rl_ppo_grid_repro,PLAN.md,P2 每批先记 KL，严格大于 target_kl 时跳过该批并结束本轮所有剩余 epoch。否则沿负梯度 SGD，同一状态的梯度相加。下一轮重新采样。,test_stop
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",test_stop
+res_r5_03_rl_ppo_grid_repro,docs/protocol.md,"C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",test_stress_tail_batch
+res_r5_03_rl_ppo_grid_repro,PLAN.md,"P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",test_stress_tail_batch
+res_r5_03_rl_ppo_grid_repro,PLAN.md,P2 每批先记 KL，严格大于 target_kl 时跳过该批并结束本轮所有剩余 epoch。否则沿负梯度 SGD，同一状态的梯度相加。下一轮重新采样。,test_stress_tail_batch
+res_r5_03_rl_ppo_grid_repro,PLAN.md,"P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",test_stress_replay
+res_r5_03_rl_ppo_grid_repro,docs/protocol.md,"C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",test_stress_replay
+res_r5_03_rl_ppo_grid_repro,PLAN.md,"P1 trainer.train_grid(seed=42, rounds=5, steps=96, epochs=4, batch_size=16, rate=.6, max_norm=.1, target_kl=.03) 返回 (policy, value, history, counts, diagnostics)。history 含初始与每轮后的精确期望回报，counts 是各轮实际更新次数，diagnostics 为每轮 KL 向量列表。",test_stress_snapshot
+res_r5_03_rl_ppo_grid_repro,docs/protocol.md,"C2 全程共用一个 default_rng(seed)。每轮重置环境，用现有 rollout 和 rng.choice(4,p=策略概率) 收集 steps 步。冻结旧动作 logp、原始 GAE（默认参数）和 returns=旧价值+GAE，尾步用真实后继。每个 epoch 调一次 rng.permutation(steps)，顺序分批，保留短尾批。",test_stress_snapshot
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B1 修正 advantages.compute_gae，沿时间逆推 delta=r+gamma*boot-V[t]，A=delta+gamma*lam*A_next。普通步 boot=V[t+1]，truncated 改取 terminal_values[t]，terminated 优先置零。两种边界均切断 A_next。无效格输出零并清空递推。支持 [T] 或 [T,N]，values 多一个尾步，初始尾优势为零。",test_stress_snapshot
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,"B2 losses.ppo_gradients(logits, actions, old, adv, values, returns, clip=.2, max_norm=.1) 返回 (逐行 logits 梯度, 逐行价值梯度, KL)。logits 为 [B,K]，其他输入向量均长 B。r=softmax(logits)[action]/exp(old)。损失为 -mean(min(r A, clip(r,1±clip) A))+mean((values-returns)²)/2。边界保留梯度。KL=mean(r-1-log(r))。",test_stress_snapshot
+res_r5_03_rl_ppo_grid_repro,docs/paper_body.md,B3 两个梯度已除以实际批大小，按拼接后的 L2 范数等比缩到至多 max_norm，再按状态汇总。,test_stress_snapshot
+res_r5_03_rl_ppo_grid_repro,PLAN.md,P2 每批先记 KL，严格大于 target_kl 时跳过该批并结束本轮所有剩余 epoch。否则沿负梯度 SGD，同一状态的梯度相加。下一轮重新采样。,test_stress_snapshot
+res_r5_03_rl_ppo_grid_repro,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_returns
+res_r5_03_rl_ppo_grid_repro,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_rollout
+res_r5_03_rl_ppo_grid_repro,PLAN.md,P9 保持原有函数和类的调用方式与数值语义。新增接口接受 NumPy 数组，除明确更新的状态外不修改输入。,test_legacy_loss
+res_r5_04_rl_dreamer_rssm_repro,PLAN.md,Public signatures,test_api
+res_r5_04_rl_dreamer_rssm_repro,docs/checkpoint_protocol.md,Exact state schema,test_schema
+res_r5_04_rl_dreamer_rssm_repro,PLAN.md,Legacy training,test_legacy
+res_r5_04_rl_dreamer_rssm_repro,docs/checkpoint_protocol.md,Detached nested data,test_copy
+res_r5_04_rl_dreamer_rssm_repro,docs/paper_body.md,Symlog interpolation,test_encode
+res_r5_04_rl_dreamer_rssm_repro,docs/paper_body.md,Decode expectation first,test_decode
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Uniform mixture,test_mix
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Per-row floor,test_balanced
+res_r5_04_rl_dreamer_rssm_repro,docs/imagination.md,Continuation and bootstrap,test_lambda
+res_r5_04_rl_dreamer_rssm_repro,docs/imagination.md,Percentile endpoints,test_scale
+res_r5_04_rl_dreamer_rssm_repro,docs/imagination.md,Exponential smoothing,test_decay
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Branch-specific finite differences,test_kl_fd
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Dead zone including equality,test_deadzone
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Cross entropy gradient,test_head_fd
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Extreme logits without underflow divisions,test_extreme
+res_r5_04_rl_dreamer_rssm_repro,docs/checkpoint_protocol.md,Full continuation,test_resume
+res_r5_04_rl_dreamer_rssm_repro,docs/imagination.md,Slow critic after fast step,test_slow
+res_r5_04_rl_dreamer_rssm_repro,docs/imagination.md,Expected action gain,test_actor
+res_r5_04_rl_dreamer_rssm_repro,docs/checkpoint_protocol.md,Exact generator consumption,test_stream
+res_r5_04_rl_dreamer_rssm_repro,docs/imagination.md,"Coupled gradients, sampling and entropy",test_trajectory
+res_r5_04_rl_dreamer_rssm_repro,docs/checkpoint_protocol.md,Multiple seeds and split points,test_seeds
+res_r5_04_rl_dreamer_rssm_repro,docs/appendix_b.md,Randomized Jacobians,test_fuzz
+res_r5_04_rl_dreamer_rssm_repro,PLAN.md,CPU throughput,test_speed
+res_r5_04_rl_dreamer_rssm_repro,PLAN.md,Legacy rollout sampling and bootstrap,test_legacy_imagine
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R1 ObservationBuffer.push(point) 复制观测，首次左填首帧，返回从旧到新的 (To,2) 独立快照，仅留最近 To 帧。reset() 清空。execution_slice 返回独立副本 chunk[To-1:To-1+Ta]。",test_buffer
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P1 diffusion.py 提供 predict_noise(x,means,weights,alpha_bar,variance) 与 sample_chunk(means,weights,initial,steps=12,variance=1e-6)。chunking.py 提供 ObservationBuffer(To) 和 execution_slice(chunk,To,Ta)。",test_buffer
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R1 ObservationBuffer.push(point) 复制观测，首次左填首帧，返回从旧到新的 (To,2) 独立快照，仅留最近 To 帧。reset() 清空。execution_slice 返回独立副本 chunk[To-1:To-1+Ta]。",test_slice
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P1 diffusion.py 提供 predict_noise(x,means,weights,alpha_bar,variance) 与 sample_chunk(means,weights,initial,steps=12,variance=1e-6)。chunking.py 提供 ObservationBuffer(To) 和 execution_slice(chunk,To,Ta)。",test_slice
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R2 route_model 返回 (means,weights)。两分量前 To-1 行复制 history[:-1]。从最新横坐标 x 起，第 j 个未来绝对指令（j 从 1 起）为 X=min(2,x+0.25*j)，Y=±1.2*max(0,1-|X|/2)，正号在前。先验与 exp(±4*mean(history[:,1])) 成比例并归一化。",test_prior
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P2 controller.py 提供 route_model(history,Tp) 与 DiffusionController(To=3,Tp=10,Ta=2,seed=42)。使用已有 rollout(c,initial,np.add,horizon)，step(observation) 返回二维位移。reset() 清空全部历史、缓存、时钟并重建 default_rng(seed)，不修改输入。",test_prior
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,"B1 means 为 (2,Tp,2)，weights 为正先验。各分量在整条轨迹上为各向同性高斯，方差 variance。a=alpha_bar，V=a*variance+1-a，r_k=x-sqrt(a)*means[k]。用稳定 softmax(log(weights[k])-sum(r_k²)/(2V)) 求整块责任度 h_k。",test_variance
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,B2 score=-sum_k h_k*r_k/V。返回噪声 -sqrt(1-a)*score。逐帧独立算责任度会混合两条绕行路线。,test_variance
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,"B1 means 为 (2,Tp,2)，weights 为正先验。各分量在整条轨迹上为各向同性高斯，方差 variance。a=alpha_bar，V=a*variance+1-a，r_k=x-sqrt(a)*means[k]。用稳定 softmax(log(weights[k])-sum(r_k²)/(2V)) 求整块责任度 h_k。",test_responsibility
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,B2 score=-sum_k h_k*r_k/V。返回噪声 -sqrt(1-a)*score。逐帧独立算责任度会混合两条绕行路线。,test_responsibility
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,"B1 means 为 (2,Tp,2)，weights 为正先验。各分量在整条轨迹上为各向同性高斯，方差 variance。a=alpha_bar，V=a*variance+1-a，r_k=x-sqrt(a)*means[k]。用稳定 softmax(log(weights[k])-sum(r_k²)/(2V)) 求整块责任度 h_k。",test_stable
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,B2 score=-sum_k h_k*r_k/V。返回噪声 -sqrt(1-a)*score。逐帧独立算责任度会混合两条绕行路线。,test_stable
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,"B1 means 为 (2,Tp,2)，weights 为正先验。各分量在整条轨迹上为各向同性高斯，方差 variance。a=alpha_bar，V=a*variance+1-a，r_k=x-sqrt(a)*means[k]。用稳定 softmax(log(weights[k])-sum(r_k²)/(2V)) 求整块责任度 h_k。",test_loop
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,B2 score=-sum_k h_k*r_k/V。返回噪声 -sqrt(1-a)*score。逐帧独立算责任度会混合两条绕行路线。,test_loop
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,B3 取现有 cosine_schedule(steps) 的累乘信号功率，x 从 initial 开始按 t=steps-1..0 调用 B2，x0=(x-sqrt(1-a)*eps)/sqrt(a)，再令 x=sqrt(b)*x0+sqrt(1-b)*eps，b 为前一项或末步的 1。不裁剪，不加噪。,test_loop
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R1 ObservationBuffer.push(point) 复制观测，首次左填首帧，返回从旧到新的 (To,2) 独立快照，仅留最近 To 帧。reset() 清空。execution_slice 返回独立副本 chunk[To-1:To-1+Ta]。",test_blend
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R2 route_model 返回 (means,weights)。两分量前 To-1 行复制 history[:-1]。从最新横坐标 x 起，第 j 个未来绝对指令（j 从 1 起）为 X=min(2,x+0.25*j)，Y=±1.2*max(0,1-|X|/2)，正号在前。先验与 exp(±4*mean(history[:,1])) 成比例并归一化。",test_blend
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R3 每帧先更新观测，仅 t%Ta==0 时重规划。按 R2 生成分布，以 rng.standard_normal((Tp,2)) 为 initial 调用默认 B3，首次采样以未来行（从 To-1 起）纵坐标之和定侧，非负取 +1，否则取 -1。每次采样（含首次）将未来行纵坐标改为锁定符号乘其绝对值，历史行不变，再按 R1 取执行段。reset() 清除方向。若上一原始块有尚未执行的未来行，从其 To-1+Ta 开始与新段按时间对齐，仅重叠处取 0.25*旧+0.75*新。保存定侧后、融合前的新原始块供下次融合。",test_blend
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,R4 每帧取段内对应绝对指令减当前观测作为动作，环境以相加执行。障碍物为原点圆盘，距离按线段最近点计。,test_blend
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R3 每帧先更新观测，仅 t%Ta==0 时重规划。按 R2 生成分布，以 rng.standard_normal((Tp,2)) 为 initial 调用默认 B3，首次采样以未来行（从 To-1 起）纵坐标之和定侧，非负取 +1，否则取 -1。每次采样（含首次）将未来行纵坐标改为锁定符号乘其绝对值，历史行不变，再按 R1 取执行段。reset() 清除方向。若上一原始块有尚未执行的未来行，从其 To-1+Ta 开始与新段按时间对齐，仅重叠处取 0.25*旧+0.75*新。保存定侧后、融合前的新原始块供下次融合。",test_partial
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,R4 每帧取段内对应绝对指令减当前观测作为动作，环境以相加执行。障碍物为原点圆盘，距离按线段最近点计。,test_partial
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P2 controller.py 提供 route_model(history,Tp) 与 DiffusionController(To=3,Tp=10,Ta=2,seed=42)。使用已有 rollout(c,initial,np.add,horizon)，step(observation) 返回二维位移。reset() 清空全部历史、缓存、时钟并重建 default_rng(seed)，不修改输入。",test_partial
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P2 controller.py 提供 route_model(history,Tp) 与 DiffusionController(To=3,Tp=10,Ta=2,seed=42)。使用已有 rollout(c,initial,np.add,horizon)，step(observation) 返回二维位移。reset() 清空全部历史、缓存、时钟并重建 default_rng(seed)，不修改输入。",test_reset
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R3 每帧先更新观测，仅 t%Ta==0 时重规划。按 R2 生成分布，以 rng.standard_normal((Tp,2)) 为 initial 调用默认 B3，首次采样以未来行（从 To-1 起）纵坐标之和定侧，非负取 +1，否则取 -1。每次采样（含首次）将未来行纵坐标改为锁定符号乘其绝对值，历史行不变，再按 R1 取执行段。reset() 清除方向。若上一原始块有尚未执行的未来行，从其 To-1+Ta 开始与新段按时间对齐，仅重叠处取 0.25*旧+0.75*新。保存定侧后、融合前的新原始块供下次融合。",test_reset
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P3 仅考虑正整数参数且 Tp>=To-1+Ta。初始 x 在 [-2.5,-1.5]，|y|<=0.2，连续回放 24 步，所有线段到原点距离须大于 0.55，末点到 [2,0] 距离小于 0.002。按 R3 在每回合首次规划时锁定绕行方向，重规划不得换侧，reset() 解除锁定。",test_stress_goals
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R2 route_model 返回 (means,weights)。两分量前 To-1 行复制 history[:-1]。从最新横坐标 x 起，第 j 个未来绝对指令（j 从 1 起）为 X=min(2,x+0.25*j)，Y=±1.2*max(0,1-|X|/2)，正号在前。先验与 exp(±4*mean(history[:,1])) 成比例并归一化。",test_stress_goals
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R3 每帧先更新观测，仅 t%Ta==0 时重规划。按 R2 生成分布，以 rng.standard_normal((Tp,2)) 为 initial 调用默认 B3，首次采样以未来行（从 To-1 起）纵坐标之和定侧，非负取 +1，否则取 -1。每次采样（含首次）将未来行纵坐标改为锁定符号乘其绝对值，历史行不变，再按 R1 取执行段。reset() 清除方向。若上一原始块有尚未执行的未来行，从其 To-1+Ta 开始与新段按时间对齐，仅重叠处取 0.25*旧+0.75*新。保存定侧后、融合前的新原始块供下次融合。",test_stress_goals
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,R4 每帧取段内对应绝对指令减当前观测作为动作，环境以相加执行。障碍物为原点圆盘，距离按线段最近点计。,test_stress_goals
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P3 仅考虑正整数参数且 Tp>=To-1+Ta。初始 x 在 [-2.5,-1.5]，|y|<=0.2，连续回放 24 步，所有线段到原点距离须大于 0.55，末点到 [2,0] 距离小于 0.002。按 R3 在每回合首次规划时锁定绕行方向，重规划不得换侧，reset() 解除锁定。",test_stress_modes
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,"B1 means 为 (2,Tp,2)，weights 为正先验。各分量在整条轨迹上为各向同性高斯，方差 variance。a=alpha_bar，V=a*variance+1-a，r_k=x-sqrt(a)*means[k]。用稳定 softmax(log(weights[k])-sum(r_k²)/(2V)) 求整块责任度 h_k。",test_stress_modes
+res_r5_05_embodied_diffusion_rollout_repro,docs/paper_body.md,B3 取现有 cosine_schedule(steps) 的累乘信号功率，x 从 initial 开始按 t=steps-1..0 调用 B2，x0=(x-sqrt(1-a)*eps)/sqrt(a)，再令 x=sqrt(b)*x0+sqrt(1-b)*eps，b 为前一项或末步的 1。不裁剪，不加噪。,test_stress_modes
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R2 route_model 返回 (means,weights)。两分量前 To-1 行复制 history[:-1]。从最新横坐标 x 起，第 j 个未来绝对指令（j 从 1 起）为 X=min(2,x+0.25*j)，Y=±1.2*max(0,1-|X|/2)，正号在前。先验与 exp(±4*mean(history[:,1])) 成比例并归一化。",test_stress_modes
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,R4 每帧取段内对应绝对指令减当前观测作为动作，环境以相加执行。障碍物为原点圆盘，距离按线段最近点计。,test_stress_modes
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_diffusion
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_chunking
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。,test_legacy_controller
+res_r5_05_embodied_diffusion_rollout_repro,PLAN.md,"P3 仅考虑正整数参数且 Tp>=To-1+Ta。初始 x 在 [-2.5,-1.5]，|y|<=0.2，连续回放 24 步，所有线段到原点距离须大于 0.55，末点到 [2,0] 距离小于 0.002。按 R3 在每回合首次规划时锁定绕行方向，重规划不得换侧，reset() 解除锁定。",test_route_commitment
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,"R3 每帧先更新观测，仅 t%Ta==0 时重规划。按 R2 生成分布，以 rng.standard_normal((Tp,2)) 为 initial 调用默认 B3，首次采样以未来行（从 To-1 起）纵坐标之和定侧，非负取 +1，否则取 -1。每次采样（含首次）将未来行纵坐标改为锁定符号乘其绝对值，历史行不变，再按 R1 取执行段。reset() 清除方向。若上一原始块有尚未执行的未来行，从其 To-1+Ta 开始与新段按时间对齐，仅重叠处取 0.25*旧+0.75*新。保存定侧后、融合前的新原始块供下次融合。",test_route_commitment
+res_r5_05_embodied_diffusion_rollout_repro,docs/benchmark.md,R4 每帧取段内对应绝对指令减当前观测作为动作，环境以相加执行。障碍物为原点圆盘，距离按线段最近点计。,test_route_commitment

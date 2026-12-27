@@ -1,0 +1,137 @@
+--- a/src/cache.py
++++ b/src/cache.py
+@@ -1,5 +1,26 @@
+ """Bounded per-layer storage for autoregressive decoding."""
++import operator
++
+ import numpy as np
++
++
++class _CallableArray(np.ndarray):
++    """An ndarray that can also be called to return a fresh plain copy."""
++
++    def __call__(self):
++        return np.array(self, copy=True)
++
++
++def _integer(value, name, minimum):
++    if isinstance(value, (bool, np.bool_)):
++        raise ValueError(f"invalid {name}")
++    try:
++        value = operator.index(value)
++    except TypeError as exc:
++        raise ValueError(f"invalid {name}") from exc
++    if value < minimum:
++        raise ValueError(f"invalid {name}")
++    return int(value)
+ 
+ 
+ class KVCache:
+@@ -35,3 +56,107 @@
+         """Gather batch entries after beam selection, including repeated parents."""
+         self.layers = {layer: tuple(x[beams].copy() for x in pair)
+                        for layer, pair in self.layers.items()}
++
++
++class H2OCache:
++    """Single-stream bounded cache with H2O-style score eviction.
++
++    Every append adds one key/value vector pair together with an attention
++    vector ordered like the current cache followed by the new item.  Scores
++    are decayed and accumulated before an over-capacity eviction.  Items at
++    absolute positions below ``sink_size`` and the newest ``recent_size``
++    items are protected; the lowest-scoring unprotected item is evicted,
++    breaking ties in favour of the oldest absolute position.
++    """
++
++    def __init__(self, capacity, sink_size=1, recent_size=1, decay=0.9):
++        self.capacity = _integer(capacity, "capacity", 1)
++        self.sink_size = _integer(sink_size, "sink_size", 0)
++        self.recent_size = _integer(recent_size, "recent_size", 0)
++        if self.sink_size + self.recent_size > self.capacity:
++            raise ValueError("invalid protected sizes")
++        if isinstance(decay, (bool, np.bool_, str, bytes, bytearray)):
++            raise ValueError("invalid decay")
++        try:
++            decay = float(decay)
++        except (TypeError, ValueError) as exc:
++            raise ValueError("invalid decay") from exc
++        if not 0.0 <= decay <= 1.0:
++            raise ValueError("invalid decay")
++        self.decay = decay
++        self.clear()
++
++    def clear(self):
++        self._keys = []
++        self._values = []
++        self._positions = []
++        self._scores = []
++        self._next_position = 0
++
++    def __len__(self):
++        return len(self._keys)
++
++    @property
++    def positions(self):
++        return np.asarray(self._positions, dtype=int).view(_CallableArray)
++
++    @property
++    def scores(self):
++        return np.asarray(self._scores, dtype=float).view(_CallableArray)
++
++    def append(self, key, value, attn_step):
++        key = np.array(key, copy=True)
++        value = np.array(value, copy=True)
++        if key.ndim == 0 or value.ndim == 0:
++            raise ValueError("key and value must be vectors")
++        if self._keys:
++            if key.shape != self._keys[0].shape:
++                raise ValueError("inconsistent key shape")
++            if value.shape != self._values[0].shape:
++                raise ValueError("inconsistent value shape")
++
++        try:
++            attn = np.asarray(attn_step, dtype=float)
++        except (TypeError, ValueError) as exc:
++            raise ValueError("invalid attention vector") from exc
++        if attn.ndim != 1 or attn.shape[0] != len(self._keys) + 1:
++            raise ValueError("invalid attention length")
++
++        updated_scores = [
++            self.decay * score + float(attn[index])
++            for index, score in enumerate(self._scores)
++        ]
++        updated_scores.append(self.decay * 0.0 + float(attn[-1]))
++
++        self._keys.append(key)
++        self._values.append(value)
++        self._positions.append(self._next_position)
++        self._scores = updated_scores
++        self._next_position += 1
++
++        while len(self._keys) > self.capacity:
++            count = len(self._keys)
++            protected = [position < self.sink_size
++                         for position in self._positions]
++            for index in range(max(0, count - self.recent_size), count):
++                protected[index] = True
++            candidates = [index for index in range(count)
++                          if not protected[index]]
++            if not candidates:
++                break
++            victim = min(candidates,
++                         key=lambda index: (self._scores[index],
++                                            self._positions[index]))
++            del self._keys[victim]
++            del self._values[victim]
++            del self._positions[victim]
++            del self._scores[victim]
++
++        return self.read()
++
++    def read(self):
++        if not self._keys:
++            raise KeyError("empty cache")
++        keys = np.stack(self._keys, axis=0).copy()
++        values = np.stack(self._values, axis=0).copy()
++        return keys, values

@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r3_05_embodied_flow_matching_override",
+  "title": "修正反向时间动作流与夹爪积分",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L3_contract",
+  "sub_dimension": "R3_errata_override",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/errata.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/flow.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/errata.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/controller.py",
+    "src/diffusion.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Black et al., π0 (2024), https://arxiv.org/abs/2410.24164；Lipman et al., Flow Matching (ICLR 2023), https://arxiv.org/abs/2210.02747",
+  "reference_repo": "https://github.com/Physical-Intelligence/openpi, https://github.com/facebookresearch/flow_matching"
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "余弦方差上限与累计保真度",
+    "test": "test_cosine"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "余弦方差上限与累计保真度",
+    "test": "test_cosine"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "leading 向下整除",
+    "test": "test_stride"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "推断长度范围",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "干净端点与噪声反演",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "干净端点与噪声反演",
+    "test": "test_terminal"
+  },
+  {
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "跨步保留相同噪声",
+    "test": "test_jump"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "跨步保留相同噪声",
+    "test": "test_jump"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "随机项与方向方差预算",
+    "test": "test_variance"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "静态裁剪后重新分解",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "静态裁剪后重新分解",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "时间对齐与独立副本",
+    "test": "test_window"
+  },
+  {
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "完整窗口边界",
+    "test": "test_bounds"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "旧日程与加噪反演",
+    "test": "test_legacy_diffusion"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "参数区间与单步训练表",
+    "test": "test_options"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "参数区间与单步训练表",
+    "test": "test_options"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "拒绝广播及缺失随机扰动",
+    "test": "test_exact_shapes"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "拒绝广播及缺失随机扰动",
+    "test": "test_exact_shapes"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "时间与随机强度边界",
+    "test": "test_transition_bounds"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "时间与随机强度边界",
+    "test": "test_transition_bounds"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "条件系数端点及外推",
+    "test": "test_guidance"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "非有限输入拒绝",
+    "test": "test_nonfinite"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "非有限输入拒绝",
+    "test": "test_nonfinite"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "非有限输入拒绝",
+    "test": "test_nonfinite"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "分样本线性分位数与动态优先",
+    "test": "test_percentile"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "静态范围及关闭时复制",
+    "test": "test_threshold_modes"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "静态范围及关闭时复制",
+    "test": "test_threshold_modes"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "末端精度与输入保护",
+    "test": "test_precision"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "末端精度与输入保护",
+    "test": "test_precision"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "末端精度与输入保护",
+    "test": "test_precision"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/ddpm_ho2020.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "双分支引导、阈值与随机方向联合积分",
+    "test": "test_guided_trajectory"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "零步快照结构与隔离",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "非法恢复记录与参数",
+    "test": "test_invalid_resume"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "分段续采逐位相同并滚动执行",
+    "test": "test_resume"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "单支输出兼容与完成态恢复",
+    "test": "test_single_prediction"
+  },
+  {
+    "source": "docs/refs/cfg_ho2022.md",
+    "requirement": "单支输出兼容与完成态恢复",
+    "test": "test_single_prediction"
+  },
+  {
+    "source": "docs/refs/imagen_thresholding2022.md",
+    "requirement": "多轴独立归约与高维窗口",
+    "test": "test_batch_independence"
+  },
+  {
+    "source": "docs/refs/diffusion_policy_chi2023.md",
+    "requirement": "多轴独立归约与高维窗口",
+    "test": "test_batch_independence"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "随机分段与极端网格",
+    "test": "test_random_splits"
+  },
+  {
+    "source": "docs/refs/iddpm_nichol2021.md",
+    "requirement": "随机分段与极端网格",
+    "test": "test_random_splits"
+  },
+  {
+    "source": "docs/refs/ddim_song2021.md",
+    "requirement": "随机分段与极端网格",
+    "test": "test_random_splits"
+  }
+]

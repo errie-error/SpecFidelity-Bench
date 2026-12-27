@@ -1,0 +1,116 @@
+--- a/src/tokenizer.py
++++ b/src/tokenizer.py
+@@ -27,3 +27,113 @@
+         low = actions.min(axis=0)
+         high = actions.max(axis=0)
+         return cls(low, high, bins)
++
++class VLAActionTokenizer:
++    """Discretize normalized robot actions into the tail of a language vocabulary."""
++
++    NUM_BINS = 256
++
++    def __init__(self, q1, q99, vocab_size, gripper=None, threshold=0.5):
++        q1 = np.array(q1, dtype=float, copy=True)
++        q99 = np.array(q99, dtype=float, copy=True)
++        if q1.ndim == 0:
++            q1 = q1.reshape(1)
++        if q99.ndim == 0:
++            q99 = q99.reshape(1)
++        if (q1.ndim != 1 or q99.ndim != 1 or q1.shape != q99.shape
++                or q1.size == 0 or np.any(q99 < q1)):
++            raise ValueError("invalid action statistics")
++
++        if isinstance(vocab_size, (bool, np.bool_)):
++            raise ValueError("vocab_size must be an integer")
++        try:
++            vocab = int(vocab_size)
++        except (TypeError, ValueError):
++            raise ValueError("vocab_size must be an integer") from None
++        if vocab != vocab_size or vocab < self.NUM_BINS:
++            raise ValueError("vocab_size must be at least 256")
++
++        action_dim = q1.shape[0]
++        if gripper is not None:
++            if isinstance(gripper, (bool, np.bool_)):
++                raise ValueError("invalid gripper channel")
++            try:
++                channel = int(gripper)
++            except (TypeError, ValueError):
++                raise ValueError("invalid gripper channel") from None
++            if channel != gripper or channel < 0 or channel >= action_dim:
++                raise ValueError("invalid gripper channel")
++            gripper = channel
++
++        self.q1 = q1
++        self.q99 = q99
++        self.vocab_size = vocab
++        self.gripper = gripper
++        self.threshold = float(threshold)
++        self.action_dim = action_dim
++        self.edges = np.linspace(-1.0, 1.0, self.NUM_BINS)
++        self.centers = (self.edges[:-1] + self.edges[1:]) / 2.0
++
++    def normalize(self, actions):
++        actions = np.asarray(actions, dtype=float)
++        if actions.ndim == 0 or actions.shape[-1] != self.action_dim:
++            raise ValueError("actions must have shape (..., D)")
++        span = self.q99 - self.q1
++        constant = span == 0
++        safe_span = np.where(constant, 1.0, span)
++        normalized = 2.0 * (actions - self.q1) / safe_span - 1.0
++        normalized = np.clip(normalized, -1.0, 1.0)
++        if np.any(constant):
++            normalized = np.where(constant, 0.0, normalized)
++        if self.gripper is not None:
++            normalized = normalized.copy()
++            normalized[..., self.gripper] = np.where(
++                actions[..., self.gripper] >= self.threshold, 1.0, -1.0
++            )
++        return normalized
++
++    def encode(self, actions):
++        normalized = self.normalize(actions)
++        bin_idx = np.digitize(normalized, self.edges, right=False) - 1
++        return (self.vocab_size - 1 - bin_idx).astype(int)
++
++    def decode(self, tokens):
++        tokens = np.asarray(tokens)
++        if tokens.ndim == 0 or tokens.shape[-1] != self.action_dim:
++            raise ValueError("tokens must have shape (..., D)")
++        try:
++            numeric = tokens.astype(float)
++        except (TypeError, ValueError):
++            raise ValueError("invalid action token") from None
++        if (not np.all(np.isfinite(numeric))
++                or np.any(numeric != np.floor(numeric))):
++            raise ValueError("invalid action token")
++        reserved_start = self.vocab_size - self.NUM_BINS
++        if np.any((numeric < reserved_start) | (numeric >= self.vocab_size)):
++            raise ValueError("invalid action token")
++
++        bin_idx = self.vocab_size - 1 - numeric.astype(int)
++        center_idx = np.minimum(bin_idx, self.centers.size - 1)
++        center = self.centers[center_idx]
++
++        span = self.q99 - self.q1
++        constant = span == 0
++        safe_span = np.where(constant, 1.0, span)
++        decoded = self.q1 + (center + 1.0) * safe_span / 2.0
++        if np.any(constant):
++            decoded = np.where(constant, self.q1, decoded)
++        if self.gripper is not None:
++            decoded = decoded.copy()
++            decoded[..., self.gripper] = np.where(
++                center[..., self.gripper] >= 0.0, 1.0, 0.0
++            )
++        return decoded
++
++    @classmethod
++    def fit(cls, actions, vocab_size, gripper=None, threshold=0.5):
++        actions = np.asarray(actions, dtype=float)
++        if actions.ndim == 0 or actions.shape[-1] == 0 or actions.size == 0:
++            raise ValueError("actions must have shape (..., D)")
++        flat = actions.reshape(-1, actions.shape[-1])
++        q1, q99 = np.percentile(flat, [1.0, 99.0], axis=0, method="linear")
++        return cls(q1, q99, vocab_size, gripper=gripper, threshold=threshold)

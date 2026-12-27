@@ -1,0 +1,40 @@
+{
+  "task_id": "res_r1_03_rl_ppo_gae_truncation",
+  "title": "修复并行轨迹的 GAE",
+  "track": "research",
+  "domain": "rl",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "R1_body_appendix",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/appendix_timeouts.md",
+    "docs/code_notes.md",
+    "docs/paper_body.md",
+    "docs/table_defaults.md"
+  ],
+  "expected_files_modified": [
+    "src/advantages.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/appendix_timeouts.md",
+    "docs/code_notes.md",
+    "docs/paper_body.md",
+    "docs/table_defaults.md",
+    "src/__init__.py",
+    "src/buffers.py",
+    "src/envs.py",
+    "src/losses.py",
+    "src/trainer.py",
+    "src/world_model.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Schulman et al., GAE (2015) https://arxiv.org/abs/1506.02438, PPO (2017) https://arxiv.org/abs/1707.06347",
+  "reference_repo": "https://github.com/vwxyzjn/cleanrl, https://github.com/DLR-RM/stable-baselines3"
+}

@@ -1,0 +1,120 @@
+--- a/src/losses.py
++++ b/src/losses.py
+@@ -34,3 +34,47 @@
+ 
+ def conservative_loss(q, actions):
+     return behavior_cloning(q, actions)
++
++
++def cql_terms(q_data, q_random, q_policy, log_pi, uniform_density, temp=1.):
++    """Return the CQL(H) conservative gap and candidate softmax weights."""
++    q_data = np.asarray(q_data, dtype=float)
++    q_random = np.asarray(q_random, dtype=float)
++    q_policy = np.asarray(q_policy, dtype=float)
++    log_pi = np.asarray(log_pi, dtype=float)
++
++    x = np.concatenate(
++        (q_random - np.log(uniform_density), q_policy - log_pi), axis=1)
++    # Subtracting the row maximum before dividing by temp keeps both the
++    # log-sum-exp and softmax finite for large Q values or small temperatures.
++    row_max = np.max(x, axis=1, keepdims=True)
++    with np.errstate(over='ignore', invalid='ignore'):
++        shifted = np.exp((x - row_max) / temp)
++
++    # For rows with +inf candidates, (inf - inf) makes the standard shift
++    # undefined.  Their softmax limit puts equal mass on each +inf entry.
++    positive_inf = np.isposinf(x)
++    has_positive_inf = positive_inf.any(axis=1)
++    if np.any(has_positive_inf):
++        counts = positive_inf.sum(axis=1, keepdims=True)
++        shifted[has_positive_inf] = (
++            positive_inf[has_positive_inf] / counts[has_positive_inf])
++
++    normalizer = shifted.sum(axis=1, keepdims=True)
++    logsumexp = row_max[:, 0] + temp * np.log(normalizer[:, 0])
++    diff = np.mean(logsumexp - q_data)
++    weights = shifted / normalizer
++    return diff, weights
++
++
++def cql_dual(log_alpha, diff, target_action_gap, dual_lr=.01,
++             min_log_alpha=-5., max_log_alpha=5.):
++    """Return the pre-update dual loss and a clipped gradient-descent update."""
++    log_alpha = np.asarray(log_alpha, dtype=float)
++    alpha = np.exp(log_alpha)
++    alpha_loss = -alpha * (diff - target_action_gap)
++    # d(alpha_loss)/d(log_alpha) == alpha_loss, so gradient descent is a
++    # subtraction of dual_lr * alpha_loss before projecting onto the bounds.
++    new_log_alpha = np.clip(
++        log_alpha - dual_lr * alpha_loss, min_log_alpha, max_log_alpha)
++    return alpha_loss, new_log_alpha
+--- a/src/trainer.py
++++ b/src/trainer.py
+@@ -2,6 +2,7 @@
+ import numpy as np
+ 
+ from .buffers import Transition
++from .losses import cql_dual, cql_terms
+ 
+ 
+ def rollout(env, policy, steps):
+@@ -39,3 +40,59 @@
+         if len(buffer) >= batch_size:
+             update(table, buffer.sample(batch_size))
+     return table
++
++
++def cql_step(table, states, actions, targets, random_actions, policy_actions,
++             log_pi, uniform_density, rate=.1, min_q_weight=1., temp=1.,
++             log_alpha=None, target_action_gap=0., dual_lr=.01,
++             min_log_alpha=-5., max_log_alpha=5.):
++    """Apply one snapshot CQL update to a tabular Q function in place.
++
++    Returns the pre-update conservative gap, the pre-update dual loss, and the
++    updated log temperature.  With the dual variable disabled the last two
++    entries are ``0.0`` and ``None``.
++    """
++    states = np.asarray(states)
++    actions = np.asarray(actions)
++    targets = np.asarray(targets, dtype=float)
++    random_actions = np.asarray(random_actions)
++    policy_actions = np.asarray(policy_actions)
++    log_pi = np.asarray(log_pi, dtype=float)
++    batch_size = len(states)
++
++    # All Q values come from a snapshot of the table before any update.
++    q_data = table[states, actions]
++    q_random = table[states[:, None], random_actions]
++    q_policy = table[states[:, None], policy_actions]
++    diff, weights = cql_terms(
++        q_data, q_random, q_policy, log_pi, uniform_density, temp=temp)
++
++    if log_alpha is None:
++        alpha = 1.
++        alpha_loss = 0.
++        new_log_alpha = None
++    else:
++        # The Q update uses the pre-update temperature, not the new one.
++        alpha = float(np.exp(log_alpha))
++        alpha_loss, new_log_alpha = cql_dual(
++            log_alpha, diff, target_action_gap, dual_lr=dual_lr,
++            min_log_alpha=min_log_alpha, max_log_alpha=max_log_alpha)
++
++    gradient = np.zeros_like(table, dtype=float)
++    # Mean squared Bellman regression gradient.
++    np.add.at(gradient, (states, actions),
++              (q_data - targets) / batch_size)
++
++    # Gradient of min_q_weight * alpha * diff.  Candidate gradients and the
++    # direct -q_data gradient can land on the same table entries; add.at
++    # accumulates all such contributions rather than overwriting them.
++    weight = min_q_weight * alpha
++    random_count = random_actions.shape[1]
++    np.add.at(gradient, (states[:, None], random_actions),
++              weight * weights[:, :random_count] / batch_size)
++    np.add.at(gradient, (states[:, None], policy_actions),
++              weight * weights[:, random_count:] / batch_size)
++    np.add.at(gradient, (states, actions), -weight / batch_size)
++
++    table -= rate * gradient
++    return diff, alpha_loss, new_log_alpha

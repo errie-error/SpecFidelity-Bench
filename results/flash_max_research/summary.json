@@ -1,0 +1,214 @@
+{
+  "model": "deepseek-flash",
+  "tasks": {
+    "passed": 19,
+    "total": 20,
+    "rate": 0.95
+  },
+  "submitted_tasks": {
+    "passed": 10,
+    "total": 20,
+    "rate": 0.5
+  },
+  "hidden_cases": {
+    "passed": 260,
+    "total": 261,
+    "rate": 0.9962
+  },
+  "stop": {
+    "Submitted": 10,
+    "LimitsExceeded": 10
+  },
+  "totals": {
+    "prompt_tokens": 12429478,
+    "completion_tokens": 1009269,
+    "turns": 351,
+    "tools": 376,
+    "reasoning_tokens": 798004,
+    "length_stops": 0
+  },
+  "mean_seconds": 169.748,
+  "layer": {
+    "L1": {
+      "passed": 3,
+      "total": 4,
+      "rate": 0.75
+    },
+    "L2": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1
+    },
+    "L3": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1
+    },
+    "L4": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1
+    },
+    "L5": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1
+    }
+  },
+  "domain": {
+    "llm": {
+      "passed": 7,
+      "total": 7,
+      "rate": 1
+    },
+    "rl": {
+      "passed": 6,
+      "total": 6,
+      "rate": 1
+    },
+    "embodied": {
+      "passed": 6,
+      "total": 7,
+      "rate": 0.8571
+    }
+  },
+  "difficulty": {
+    "easy": {
+      "passed": 3,
+      "total": 4,
+      "rate": 0.75
+    },
+    "medium": {
+      "passed": 10,
+      "total": 10,
+      "rate": 1
+    },
+    "hard": {
+      "passed": 6,
+      "total": 6,
+      "rate": 1
+    }
+  },
+  "case_groups": {
+    "standard": {
+      "passed": 234,
+      "total": 235,
+      "rate": 0.9957
+    },
+    "stress": {
+      "passed": 26,
+      "total": 26,
+      "rate": 1
+    }
+  },
+  "mini_swe_agent": "3.1.0",
+  "reasoning_effort": "max",
+  "adapter": "openai_mini",
+  "efficiency": {
+    "prompt_tokens": 12429478,
+    "completion_tokens": 1009269,
+    "turns": 351,
+    "tools": 376,
+    "reasoning_tokens": 798004,
+    "length_stops": 0,
+    "mean_seconds": 169.96,
+    "mean_agent_seconds": 169.748,
+    "mean_turns": 17.55,
+    "mean_tools": 18.8,
+    "mean_diff_lines": 131.75
+  },
+  "track": {
+    "research": {
+      "tasks": {
+        "passed": 19,
+        "total": 20,
+        "rate": 0.95
+      },
+      "submitted_tasks": {
+        "passed": 10,
+        "total": 20,
+        "rate": 0.5
+      },
+      "hidden_cases": {
+        "passed": 260,
+        "total": 261,
+        "rate": 0.9962
+      }
+    }
+  },
+  "track_layer": {
+    "research": {
+      "L1": {
+        "passed": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "L2": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1
+      },
+      "L3": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1
+      },
+      "L4": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1
+      },
+      "L5": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1
+      }
+    }
+  },
+  "track_diagnostics": {
+    "research": {
+      "retrieval": {
+        "passed": 58,
+        "total": 58,
+        "rate": 1
+      },
+      "core_logic": {
+        "passed": 97,
+        "total": 97,
+        "rate": 1
+      },
+      "plan_contract": {
+        "passed": 68,
+        "total": 69,
+        "rate": 0.9855
+      },
+      "regression": {
+        "passed": 37,
+        "total": 37,
+        "rate": 1
+      }
+    }
+  },
+  "diagnostics": {
+    "retrieval": {
+      "passed": 58,
+      "total": 58,
+      "rate": 1
+    },
+    "core_logic": {
+      "passed": 97,
+      "total": 97,
+      "rate": 1
+    },
+    "plan_contract": {
+      "passed": 68,
+      "total": 69,
+      "rate": 0.9855
+    },
+    "regression": {
+      "passed": 37,
+      "total": 37,
+      "rate": 1
+    }
+  }
+}

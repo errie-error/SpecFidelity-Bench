@@ -1,0 +1,97 @@
+[
+  {
+    "source": "docs/refs/deepseek_v2.md",
+    "requirement": "D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。",
+    "test": "test_group_sum"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。",
+    "test": "test_group_sum"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。",
+    "test": "test_selection"
+  },
+  {
+    "source": "docs/refs/deepseek_v2.md",
+    "requirement": "D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。",
+    "test": "test_selection"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。",
+    "test": "test_unbiased"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。",
+    "test": "test_scale"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 route_auxfree_grouped(logits, bias, k, num_groups, n_groups, routed_scaling_factor=1.0, eps=1e-20) 接收 [T,E] 与 [E]，返回 [T,k] 的 (ids, weights)。两级降序，同分小编号优先。组宽至少 2，不能均分、组数或 k 超范围均抛 ValueError。按设备限制接入 V3，借用稀疏分派计数。",
+    "test": "test_ties"
+  },
+  {
+    "source": "docs/refs/deepseek_v2.md",
+    "requirement": "D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。",
+    "test": "test_ties"
+  },
+  {
+    "source": "docs/refs/gshard.md",
+    "requirement": "G1 GShard 将稀疏门控结果分发给多个专家。此处容量无限，不丢弃次选槽，负分候选也必须填满 k 个槽。",
+    "test": "test_negative"
+  },
+  {
+    "source": "docs/refs/deepseek_v2.md",
+    "requirement": "D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。",
+    "test": "test_negative"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。",
+    "test": "test_negative"
+  },
+  {
+    "source": "docs/refs/deepseek_v2.md",
+    "requirement": "D1 设备限制路由把 E 个专家按编号连续均分为 num_groups 组。每个 token 先保留 n_groups 个最高分设备，再仅在其并集中选 k 个专家。",
+    "test": "test_batch"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V1 s=sigmoid(logits)，选择分 u=s+bias。设备分为组内最高两个 u 之和，专家排序也用 u。输出仅取所选原始 s，乘 routed_scaling_factor / (sum(selected_s)+eps)。",
+    "test": "test_batch"
+  },
+  {
+    "source": "docs/refs/deepseek_v3.md",
+    "requirement": "V2 无辅助损失控制器按批修正每个专家，增量为 gamma sign(mean(load)-load)，等于均值时为零。",
+    "test": "test_controller"
+  },
+  {
+    "source": "docs/refs/switch.md",
+    "requirement": "S1 Switch 的分派比例依据硬分派次数而非概率质量。本实验将 GShard 多路分派的所有槽计入 expert_load，包含零负载专家。",
+    "test": "test_controller"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 update_bias(bias, expert_load, gamma) 返回新向量，不修改输入。提供 route_topk 与 route 相同的接口。",
+    "test": "test_controller"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 route_auxfree_grouped(logits, bias, k, num_groups, n_groups, routed_scaling_factor=1.0, eps=1e-20) 接收 [T,E] 与 [E]，返回 [T,k] 的 (ids, weights)。两级降序，同分小编号优先。组宽至少 2，不能均分、组数或 k 超范围均抛 ValueError。按设备限制接入 V3，借用稀疏分派计数。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P3 update_bias(bias, expert_load, gamma) 返回新向量，不修改输入。提供 route_topk 与 route 相同的接口。",
+    "test": "test_alias"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保持原有 route、load 行为。仅修改 src/routing.py。",
+    "test": "test_route"
+  }
+]

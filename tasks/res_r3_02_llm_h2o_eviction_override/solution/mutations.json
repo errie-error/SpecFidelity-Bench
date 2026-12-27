@@ -1,0 +1,34 @@
+[
+  {
+    "id": "sink",
+    "file": "src/cache.py",
+    "old": "np.arange(self.sink,",
+    "new": "np.arange(0,",
+    "reason": "允许淘汰 sink",
+    "test": "test_sink"
+  },
+  {
+    "id": "oldest",
+    "file": "src/cache.py",
+    "old": "np.argmin(self.scores[candidates])",
+    "new": "-1 - np.argmin(self.scores[candidates][::-1])",
+    "reason": "平分淘汰最新",
+    "test": "test_oldest"
+  },
+  {
+    "id": "recent",
+    "file": "src/cache.py",
+    "old": "len(self.entries) - self.recent",
+    "new": "len(self.entries)",
+    "reason": "漏掉近期保护",
+    "test": "test_recent"
+  },
+  {
+    "id": "decay",
+    "file": "src/cache.py",
+    "old": "self.decay * np.append(self.scores, 0.) + attn_step",
+    "new": "self.decay * (np.append(self.scores, 0.) + attn_step)",
+    "reason": "新注意力也被衰减",
+    "test": "test_decay"
+  }
+]

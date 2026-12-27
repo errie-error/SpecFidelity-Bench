@@ -1,0 +1,239 @@
+--- a/src/chunking.py
++++ b/src/chunking.py
+@@ -35,3 +35,36 @@
+             self.queue.reset()
+             self.queue.push(chunk)
+         return self.queue.pop()
++
++
++class ObservationBuffer:
++    """A fixed-length buffer of the most recent 2D observations."""
++
++    def __init__(self, To):
++        if isinstance(To, (bool, np.bool_)) or not isinstance(To, (int, np.integer)):
++            raise ValueError("To must be a positive integer")
++        if To < 1:
++            raise ValueError("To must be a positive integer")
++        self.To = int(To)
++        self.reset()
++
++    def reset(self):
++        self.frames = []
++
++    def push(self, point):
++        point = np.array(point, dtype=float, copy=True)
++        if point.shape != (2,):
++            raise ValueError("point must have shape (2,)")
++        if not self.frames:
++            self.frames = [point.copy() for _ in range(self.To)]
++        else:
++            self.frames.append(point.copy())
++            if len(self.frames) > self.To:
++                self.frames = self.frames[-self.To:]
++        return np.array(self.frames, dtype=float, copy=True)
++
++
++def execution_slice(chunk, To, Ta):
++    """Return an independent copy of the currently executable chunk segment."""
++    chunk = np.asarray(chunk)
++    return np.array(chunk[To - 1:To - 1 + Ta], copy=True)
+--- a/src/controller.py
++++ b/src/controller.py
+@@ -1,5 +1,12 @@
+ """Closed-loop control with a fixed query interval."""
+ import numpy as np
++
++try:
++    from .chunking import ObservationBuffer, execution_slice
++    from .diffusion import sample_chunk
++except ImportError:  # pragma: no cover - direct module execution
++    from chunking import ObservationBuffer, execution_slice
++    from diffusion import sample_chunk
+ 
+ 
+ class Controller:
+@@ -35,3 +42,112 @@
+         states.append(state.copy())
+         actions.append(action)
+     return np.asarray(states), np.asarray(actions)
++
++
++def _positive_integer(value, name):
++    try:
++        integer = int(value)
++    except (TypeError, ValueError) as exc:
++        raise ValueError(f"{name} must be a positive integer") from exc
++    if isinstance(value, (bool, np.bool_)) or integer != value or integer < 1:
++        raise ValueError(f"{name} must be a positive integer")
++    return integer
++
++
++def route_model(history, Tp):
++    """Build the two bimodal absolute-position routes and their priors."""
++    history = np.asarray(history, dtype=float)
++    if history.ndim != 2 or history.shape[1] != 2 or history.shape[0] < 1:
++        raise ValueError("history must have shape (To, 2)")
++    Tp = _positive_integer(Tp, "Tp")
++    To = history.shape[0]
++    if Tp < To - 1:
++        raise ValueError("Tp must be at least To - 1")
++
++    means = np.empty((2, Tp, 2), dtype=float)
++    means[:, :To - 1] = history[:-1]
++
++    latest_x = history[-1, 0]
++    future_count = Tp - (To - 1)
++    for j in range(1, future_count + 1):
++        X = min(2.0, latest_x + 0.25 * j)
++        Y = 1.2 * max(0.0, 1.0 - abs(X) / 2.0)
++        row = To - 2 + j
++        means[0, row] = (X, Y)
++        means[1, row] = (X, -Y)
++
++    mean_y = float(np.mean(history[:, 1]))
++    logits = np.array([4.0 * mean_y, -4.0 * mean_y], dtype=float)
++    logits -= np.max(logits)
++    weights = np.exp(logits)
++    weights /= np.sum(weights)
++    return means, weights
++
++
++class DiffusionController:
++    """Closed-loop trajectory controller using receding diffusion chunks."""
++
++    def __init__(self, To=3, Tp=10, Ta=2, seed=42):
++        self.To = _positive_integer(To, "To")
++        self.Tp = _positive_integer(Tp, "Tp")
++        self.Ta = _positive_integer(Ta, "Ta")
++        if self.Tp < self.To - 1 + self.Ta:
++            raise ValueError("Tp must be at least To - 1 + Ta")
++        self.seed = seed
++        self.reset()
++
++    def reset(self):
++        self.buffer = ObservationBuffer(self.To)
++        self.rng = np.random.default_rng(self.seed)
++        self.time = 0
++        self.direction = None
++        self.previous_raw = None
++        self.segment = None
++        self.segment_index = 0
++
++    def step(self, observation):
++        observation = np.array(observation, dtype=float, copy=True)
++        if observation.shape != (2,):
++            raise ValueError("observation must have shape (2,)")
++
++        history = self.buffer.push(observation)
++
++        if self.time % self.Ta == 0:
++            means, weights = route_model(history, self.Tp)
++            initial = self.rng.standard_normal((self.Tp, 2))
++            raw = sample_chunk(means, weights, initial)
++
++            if self.direction is None:
++                future_y_sum = float(np.sum(raw[self.To - 1:, 1]))
++                self.direction = 1 if future_y_sum >= 0.0 else -1
++
++            raw = np.array(raw, dtype=float, copy=True)
++            raw[self.To - 1:, 1] = (
++                self.direction * np.abs(raw[self.To - 1:, 1])
++            )
++
++            chunk = raw.copy()
++            if self.previous_raw is not None:
++                old_tail = self.previous_raw[self.To - 1 + self.Ta:]
++                if old_tail.shape[0] > 0:
++                    new_future = chunk[self.To - 1:]
++                    overlap = min(old_tail.shape[0], new_future.shape[0])
++                    if overlap > 0:
++                        chunk[self.To - 1:self.To - 1 + overlap] = (
++                            0.25 * old_tail[:overlap]
++                            + 0.75 * new_future[:overlap]
++                        )
++
++            # Keep the side-locked raw chunk, before fusion, for the next replan.
++            self.previous_raw = raw.copy()
++            self.segment = execution_slice(chunk, self.To, self.Ta)
++            self.segment_index = 0
++
++        if self.segment is None or self.segment_index >= self.segment.shape[0]:
++            raise RuntimeError("no executable action available")
++        command = self.segment[self.segment_index]
++        self.segment_index += 1
++
++        action = command - observation
++        self.time += 1
++        return action
+--- a/src/diffusion.py
++++ b/src/diffusion.py
+@@ -30,3 +30,69 @@
+     def recover(self, noisy, predicted_noise, t):
+         signal, scale = self.coefficients(t)
+         return (noisy - scale * predicted_noise) / signal
++
++
++def predict_noise(x, means, weights, alpha_bar, variance):
++    """Predict the noise of a whole trajectory under a Gaussian mixture prior."""
++    x = np.asarray(x, dtype=float)
++    means = np.asarray(means, dtype=float)
++    weights = np.asarray(weights, dtype=float)
++    a = float(alpha_bar)
++    var = float(variance)
++
++    if x.ndim < 1:
++        raise ValueError("x must have at least one dimension")
++    if means.ndim != x.ndim + 1 or means.shape[1:] != x.shape:
++        raise ValueError("means must have shape (components, *x.shape)")
++    if weights.ndim != 1 or weights.shape[0] != means.shape[0]:
++        raise ValueError("weights must have one entry per component")
++    if (not np.all(np.isfinite(weights)) or np.any(weights < 0)
++            or not np.any(weights > 0)):
++        raise ValueError("weights must be finite, nonnegative, and not all zero")
++    if not np.isfinite(a) or a < 0 or a > 1:
++        raise ValueError("alpha_bar must be in [0, 1]")
++    if not np.isfinite(var) or var < 0:
++        raise ValueError("variance must be nonnegative")
++
++    total_variance = a * var + 1.0 - a
++    if total_variance <= 0:
++        raise ValueError("total variance must be positive")
++
++    residual = x[None, ...] - np.sqrt(a) * means
++    energy = np.sum(residual * residual, axis=tuple(range(1, residual.ndim)))
++
++    with np.errstate(divide="ignore"):
++        log_weights = np.log(weights)
++    logits = log_weights - energy / (2.0 * total_variance)
++    logits = logits - np.max(logits)
++    responsibility = np.exp(logits)
++    responsibility /= np.sum(responsibility)
++
++    score = -np.tensordot(responsibility, residual, axes=(0, 0)) / total_variance
++    return -np.sqrt(1.0 - a) * score
++
++
++def sample_chunk(means, weights, initial, steps=12, variance=1e-6):
++    """Sample a trajectory chunk with the cosine-noise denoising loop."""
++    if (isinstance(steps, (bool, np.bool_))
++            or not isinstance(steps, (int, np.integer))
++            or steps < 1):
++        raise ValueError("steps must be a positive integer")
++
++    means = np.asarray(means, dtype=float)
++    weights = np.asarray(weights, dtype=float)
++    x = np.array(initial, dtype=float, copy=True)
++
++    if means.ndim != x.ndim + 1 or means.shape[1:] != x.shape:
++        raise ValueError("means must have shape (components, *initial.shape)")
++    if weights.ndim != 1 or weights.shape[0] != means.shape[0]:
++        raise ValueError("weights must have one entry per component")
++
++    power = np.cumprod(1.0 - cosine_schedule(int(steps)))
++    for t in range(int(steps) - 1, -1, -1):
++        a = power[t]
++        predicted_noise = predict_noise(x, means, weights, a, variance)
++        x0 = (x - np.sqrt(1.0 - a) * predicted_noise) / np.sqrt(a)
++        b = power[t - 1] if t > 0 else 1.0
++        x = np.sqrt(b) * x0 + np.sqrt(1.0 - b) * predicted_noise
++    return x

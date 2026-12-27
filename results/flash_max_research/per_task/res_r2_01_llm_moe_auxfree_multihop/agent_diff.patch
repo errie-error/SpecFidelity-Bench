@@ -1,0 +1,116 @@
+--- a/src/routing.py
++++ b/src/routing.py
+@@ -1,7 +1,9 @@
+ """Top-k routing for a flat batch of token vectors."""
++import operator
++
+ import numpy as np
+ 
+-from .tensor_ops import softmax
++from .tensor_ops import sigmoid, softmax
+ 
+ 
+ def route(logits, k):
+@@ -10,6 +12,11 @@
+     indices = np.argsort(-logits, axis=-1, kind="stable")[..., :k]
+     selected = np.take_along_axis(logits, indices, axis=-1)
+     return indices, softmax(selected)
++
++
++def route_topk(logits, k):
++    """Select experts with the same interface and behavior as :func:`route`."""
++    return route(logits, k)
+ 
+ 
+ def load(indices, experts):
+@@ -27,3 +34,90 @@
+         if tokens.size:
+             output[tokens] += weights[tokens, slots, None] * expert(x[tokens])
+     return output
++
++
++def _as_index(value, name):
++    if isinstance(value, (bool, np.bool_)):
++        raise ValueError(f"{name} must be an integer")
++    try:
++        return operator.index(value)
++    except TypeError as exc:
++        raise ValueError(f"{name} must be an integer") from exc
++
++
++def route_auxfree_grouped(logits, bias, k, num_groups, n_groups,
++                          routed_scaling_factor=1.0, eps=1e-20):
++    """Auxiliary-loss-free grouped top-k routing.
++
++    Experts are split contiguously into ``num_groups`` equally sized groups.
++    For each token the top ``n_groups`` groups (ranked by the sum of their two
++    highest selection scores) are retained, then the top ``k`` experts are
++    selected from the union of those groups.  Selection scores are
++    ``sigmoid(logits) + bias`` while returned weights are normalized versions
++    of the selected raw sigmoid scores.
++
++    Ties are resolved in favor of the smaller group or expert index.
++    """
++    logits = np.asarray(logits, dtype=float)
++    bias = np.asarray(bias, dtype=float)
++    if logits.ndim != 2:
++        raise ValueError("logits must have shape [T, E]")
++    if bias.ndim != 1 or bias.shape[0] != logits.shape[1]:
++        raise ValueError("bias must have shape [E]")
++
++    k = _as_index(k, "k")
++    num_groups = _as_index(num_groups, "num_groups")
++    n_groups = _as_index(n_groups, "n_groups")
++
++    token_count, expert_count = logits.shape
++    if num_groups < 1:
++        raise ValueError("num_groups must be positive")
++    if expert_count % num_groups:
++        raise ValueError("experts must divide evenly into groups")
++    width = expert_count // num_groups
++    if width < 2:
++        raise ValueError("group width must be at least 2")
++    if not 1 <= n_groups <= num_groups:
++        raise ValueError("n_groups out of range")
++    if not 1 <= k <= n_groups * width:
++        raise ValueError("k out of range")
++
++    scores = sigmoid(logits)
++    choice = scores + bias
++
++    grouped = choice.reshape(token_count, num_groups, width)
++    # Sum each group's two highest selection scores.
++    group_scores = np.sort(grouped, axis=-1)[..., -2:].sum(axis=-1)
++
++    selected_groups = np.argsort(-group_scores, axis=-1, kind="stable")[..., :n_groups]
++    group_mask = np.zeros((token_count, num_groups), dtype=bool)
++    np.put_along_axis(group_mask, selected_groups, True, axis=-1)
++    expert_mask = np.repeat(group_mask, width, axis=-1)
++
++    # Masked experts sort after selected ones even when all chosen scores are
++    # negative.  The remaining keys order by descending choice score and then
++    # ascending expert index.
++    expert_indices = np.broadcast_to(
++        np.arange(expert_count, dtype=np.intp), choice.shape
++    )
++    order = np.lexsort((expert_indices, -choice, ~expert_mask), axis=-1)
++    ids = order[..., :k]
++
++    selected_scores = np.take_along_axis(scores, ids, axis=-1)
++    denominator = selected_scores.sum(axis=-1, keepdims=True) + eps
++    weights = selected_scores * routed_scaling_factor / denominator
++    return ids, weights
++
++
++def update_bias(bias, expert_load, gamma):
++    """Return the auxiliary-loss-free bias update without mutating inputs.
++
++    The update for each expert is ``gamma * sign(mean(load) - load)``, which
++    is zero when an expert's load equals the batch mean.
++    """
++    bias = np.asarray(bias, dtype=float)
++    expert_load = np.asarray(expert_load, dtype=float)
++    if bias.ndim != 1 or expert_load.shape != bias.shape:
++        raise ValueError("bias and expert_load must have the same shape [E]")
++    mean_load = expert_load.mean()
++    return bias + gamma * np.sign(mean_load - expert_load)

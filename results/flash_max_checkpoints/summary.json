@@ -1,0 +1,302 @@
+{
+  "model": "deepseek-flash",
+  "tasks": {
+    "passed": 2,
+    "total": 5,
+    "rate": 0.4
+  },
+  "submitted_tasks": {
+    "passed": 0,
+    "total": 5,
+    "rate": 0
+  },
+  "hidden_cases": {
+    "passed": 99,
+    "total": 126,
+    "rate": 0.7857
+  },
+  "stop": {
+    "LimitsExceeded": 4,
+    "RepeatedFormatError": 1
+  },
+  "totals": {
+    "prompt_tokens": 5750966,
+    "completion_tokens": 425803,
+    "turns": 86,
+    "tools": 103,
+    "reasoning_tokens": 358587,
+    "length_stops": 3
+  },
+  "mean_seconds": 319.161,
+  "layer": {
+    "L1": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1
+    },
+    "L2": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0
+    },
+    "L3": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1
+    },
+    "L4": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0
+    },
+    "L5": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0
+    }
+  },
+  "domain": {
+    "llm": {
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "embodied": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0
+    },
+    "rl": {
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5
+    }
+  },
+  "difficulty": {
+    "easy": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1
+    },
+    "medium": {
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "hard": {
+      "passed": 0,
+      "total": 2,
+      "rate": 0
+    }
+  },
+  "checkpoints": {
+    "cp1_contract": {
+      "assertions": {
+        "passed": 30,
+        "total": 35,
+        "rate": 0.8571
+      },
+      "tasks": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "cumulative_tasks": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      }
+    },
+    "cp2_fidelity": {
+      "assertions": {
+        "passed": 30,
+        "total": 40,
+        "rate": 0.75
+      },
+      "tasks": {
+        "passed": 3,
+        "total": 5,
+        "rate": 0.6
+      },
+      "cumulative_tasks": {
+        "passed": 3,
+        "total": 5,
+        "rate": 0.6
+      }
+    },
+    "cp3_stability": {
+      "assertions": {
+        "passed": 19,
+        "total": 23,
+        "rate": 0.8261
+      },
+      "tasks": {
+        "passed": 3,
+        "total": 5,
+        "rate": 0.6
+      },
+      "cumulative_tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
+      }
+    },
+    "cp4_coupled": {
+      "assertions": {
+        "passed": 11,
+        "total": 16,
+        "rate": 0.6875
+      },
+      "tasks": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "cumulative_tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
+      }
+    },
+    "cp5_stress": {
+      "assertions": {
+        "passed": 9,
+        "total": 12,
+        "rate": 0.75
+      },
+      "tasks": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "cumulative_tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
+      }
+    },
+    "mean_checkpoint_level": 2.6
+  },
+  "case_groups": {
+    "standard": {
+      "passed": 99,
+      "total": 123,
+      "rate": 0.8049
+    },
+    "stress": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0
+    }
+  },
+  "mini_swe_agent": "3.1.0",
+  "reasoning_effort": "max",
+  "adapter": "openai_mini",
+  "efficiency": {
+    "prompt_tokens": 5750966,
+    "completion_tokens": 425803,
+    "turns": 86,
+    "tools": 103,
+    "reasoning_tokens": 358587,
+    "length_stops": 3,
+    "mean_seconds": 319.524,
+    "mean_agent_seconds": 319.161,
+    "mean_turns": 17.2,
+    "mean_tools": 20.6,
+    "mean_diff_lines": 274.2
+  },
+  "track": {
+    "research": {
+      "tasks": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
+      },
+      "submitted_tasks": {
+        "passed": 0,
+        "total": 5,
+        "rate": 0
+      },
+      "hidden_cases": {
+        "passed": 99,
+        "total": 126,
+        "rate": 0.7857
+      }
+    }
+  },
+  "track_layer": {
+    "research": {
+      "L1": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1
+      },
+      "L2": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0
+      },
+      "L3": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1
+      },
+      "L4": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0
+      },
+      "L5": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0
+      }
+    }
+  },
+  "track_diagnostics": {
+    "research": {
+      "retrieval": {
+        "passed": 23,
+        "total": 29,
+        "rate": 0.7931
+      },
+      "core_logic": {
+        "passed": 35,
+        "total": 45,
+        "rate": 0.7778
+      },
+      "plan_contract": {
+        "passed": 26,
+        "total": 36,
+        "rate": 0.7222
+      },
+      "regression": {
+        "passed": 15,
+        "total": 16,
+        "rate": 0.9375
+      }
+    }
+  },
+  "diagnostics": {
+    "retrieval": {
+      "passed": 23,
+      "total": 29,
+      "rate": 0.7931
+    },
+    "core_logic": {
+      "passed": 35,
+      "total": 45,
+      "rate": 0.7778
+    },
+    "plan_contract": {
+      "passed": 26,
+      "total": 36,
+      "rate": 0.7222
+    },
+    "regression": {
+      "passed": 15,
+      "total": 16,
+      "rate": 0.9375
+    }
+  }
+}

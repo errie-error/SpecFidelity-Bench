@@ -1,0 +1,180 @@
+--- a/src/chunking.py
++++ b/src/chunking.py
+@@ -18,9 +18,10 @@
+         self.queue.clear()
+ 
+ 
+-
+ class ActionChunkEnsembler:
+     def __init__(self, K, action_dim, q=1, m=0.01):
++        if K < 1 or action_dim < 1 or q < 1:
++            raise ValueError("invalid ensembler configuration")
+         self.K = K
+         self.action_dim = action_dim
+         self.q = q
+@@ -28,10 +29,38 @@
+         self.reset()
+ 
+     def reset(self):
+-        self.queue = ReplayChunkQueue()
++        self.time = 0
++        self.chunks = []
+ 
+     def step(self, chunk=None):
++        t = self.time
+         if chunk is not None:
+-            self.queue.reset()
+-            self.queue.push(chunk)
+-        return self.queue.pop()
++            block = np.array(chunk, dtype=float, copy=True)
++            if block.shape != (self.K, self.action_dim):
++                raise ValueError("invalid action chunk shape")
++            self.chunks.append((t, block))
++
++        active = [
++            (start, block)
++            for start, block in self.chunks
++            if 0 <= t - start < self.K
++        ]
++        active.sort(key=lambda item: item[0])
++        self.chunks = active
++
++        if not active:
++            self.time = t + 1
++            return None
++
++        indices = np.arange(len(active), dtype=float)
++        log_weights = -self.m * indices
++        log_weights -= np.max(log_weights)
++        weights = np.exp(log_weights)
++        weights /= np.sum(weights)
++
++        action = np.zeros(self.action_dim, dtype=float)
++        for weight, (start, block) in zip(weights, active):
++            action += weight * block[t - start]
++
++        self.time = t + 1
++        return action
+--- a/src/controller.py
++++ b/src/controller.py
+@@ -24,6 +24,120 @@
+         return self.last.copy()
+ 
+ 
++def _axis_vector(value, action_dim, name):
++    try:
++        array = np.asarray(value, dtype=float)
++        array = np.array(np.broadcast_to(array, (action_dim,)), dtype=float, copy=True)
++    except (TypeError, ValueError) as exc:
++        raise ValueError(f"invalid {name}") from exc
++    if np.any(np.isnan(array)):
++        raise ValueError(f"invalid {name}")
++    return array
++
++
++def _stopping_cap(room, accel):
++    """Largest u >= 0 with sum_j max(u - j*accel, 0) <= room."""
++    room = np.maximum(np.asarray(room, dtype=float), 0.0)
++    accel = np.asarray(accel, dtype=float)
++    cap = np.zeros_like(room)
++    cap[np.isposinf(room)] = np.inf
++    positive = np.isfinite(room) & (room > 0.0)
++    if not np.any(positive):
++        return cap
++
++    r = room[positive]
++    a = accel[positive]
++    values = np.empty_like(r)
++    infinite_accel = np.isposinf(a)
++    values[infinite_accel] = r[infinite_accel]
++    if np.any(a == 0.0):
++        values[a == 0.0] = 0.0
++
++    finite = np.isfinite(a) & (a > 0.0)
++    if np.any(finite):
++        rf = r[finite]
++        af = a[finite]
++        k = np.ceil((np.sqrt(1.0 + 8.0 * rf / af) - 1.0) / 2.0)
++        k = np.maximum(k, 1.0)
++        # Guard against floating-point roundoff when choosing the active segment.
++        for _ in range(4):
++            too_small = af * k * (k + 1.0) / 2.0 < rf
++            if not np.any(too_small):
++                break
++            k = np.where(too_small, k + 1.0, k)
++        for _ in range(4):
++            too_large = (k > 1.0) & (af * (k - 1.0) * k / 2.0 > rf)
++            if not np.any(too_large):
++                break
++            k = np.where(too_large, k - 1.0, k)
++
++        vals = rf / k
++        more = k > 1.0
++        if np.any(more):
++            vals[more] += af[more] * (k[more] - 1.0) / 2.0
++        values[finite] = vals
++
++    cap[positive] = values
++    return cap
++
++
++class SafeController(Controller):
++    def __init__(self, policy, ensemble, low, high, v_max, a_max, dt):
++        action_dim = ensemble.action_dim
++        self.low = _axis_vector(low, action_dim, "low")
++        self.high = _axis_vector(high, action_dim, "high")
++        self.v_max = _axis_vector(v_max, action_dim, "v_max")
++        self.a_max = _axis_vector(a_max, action_dim, "a_max")
++        self.dt = _axis_vector(dt, action_dim, "dt")
++
++        if np.any(self.low > 0.0) or np.any(self.high < 0.0):
++            raise ValueError("expected low <= 0 <= high")
++        if (
++            np.any(self.v_max <= 0.0)
++            or np.any(self.a_max <= 0.0)
++            or np.any(self.dt <= 0.0)
++        ):
++            raise ValueError("expected positive limits and dt")
++
++        self.V = self.v_max * self.dt
++        self.A = self.a_max * self.dt ** 2
++        super().__init__(policy, ensemble)
++
++    def reset(self):
++        super().reset()
++        action_dim = self.ensemble.action_dim
++        self.position = np.zeros(action_dim, dtype=float)
++        self.displacement = np.zeros(action_dim, dtype=float)
++
++    def step(self, observation):
++        query = self.time % self.ensemble.q == 0
++        chunk = self.policy(observation) if query else None
++        target = self.ensemble.step(chunk)
++        if target is None:
++            target = self.position
++
++        target = np.asarray(target, dtype=float)
++        raw = target - self.position
++
++        # Velocity and acceleration constrain the current displacement.
++        lower = np.maximum(-self.V, self.displacement - self.A)
++        upper = np.minimum(self.V, self.displacement + self.A)
++
++        # Keep enough room to decelerate at a_max without leaving the limits.
++        high_cap = _stopping_cap(self.high - self.position, self.A)
++        low_cap = _stopping_cap(self.position - self.low, self.A)
++        lower = np.maximum(lower, -low_cap)
++        upper = np.minimum(upper, high_cap)
++
++        displacement = np.clip(raw, lower, upper)
++        previous = self.position
++        self.position = np.clip(previous + displacement, self.low, self.high)
++        self.displacement = self.position - previous
++        self.last = self.position.copy()
++        self.time += 1
++        return self.position.copy()
++
++
+ def rollout(controller, initial, dynamics, horizon):
+     controller.reset()
+     state = np.array(initial, copy=True)

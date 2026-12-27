@@ -1,0 +1,34 @@
+[
+  {
+    "id": "center",
+    "file": "src/alignment.py",
+    "old": "centered = groups - groups.mean(1, keepdims=True)",
+    "new": "centered = (groups - groups.mean(1, keepdims=True)) / (groups.std(1, keepdims=True) + 1e-8)",
+    "reason": "恢复标准化",
+    "test": "test_center"
+  },
+  {
+    "id": "higher",
+    "file": "src/alignment.py",
+    "old": "1 + eps_high",
+    "new": "1 + eps_low",
+    "reason": "恢复对称裁剪",
+    "test": "test_higher"
+  },
+  {
+    "id": "global_mean",
+    "file": "src/alignment.py",
+    "old": "np.mean(beta * (p - ref) - objective)",
+    "new": "np.sum(beta * (p - ref) - objective) / mask.size",
+    "reason": "计入填充",
+    "test": "test_global_mean"
+  },
+  {
+    "id": "kone",
+    "file": "src/alignment.py",
+    "old": "(p - ref) - objective",
+    "new": "(np.expm1(ref - p) + p - ref) - objective",
+    "reason": "恢复 k3",
+    "test": "test_kone"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "group_sum",
+    "file": "src/routing.py",
+    "old": "groups[..., -2:]",
+    "new": "groups[..., -1:]",
+    "reason": "仅看组内最大值",
+    "test": "test_group_sum"
+  },
+  {
+    "id": "selection",
+    "file": "src/routing.py",
+    "old": "rank = scores + bias",
+    "new": "rank = scores",
+    "reason": "忽略偏置",
+    "test": "test_selection"
+  },
+  {
+    "id": "unbiased",
+    "file": "src/routing.py",
+    "old": "take_along_axis(scores",
+    "new": "take_along_axis(rank",
+    "reason": "偏置泄漏到门值",
+    "test": "test_unbiased"
+  },
+  {
+    "id": "controller",
+    "file": "src/routing.py",
+    "old": "+ gamma * np.sign",
+    "new": "- gamma * np.sign",
+    "reason": "负载反馈反向",
+    "test": "test_controller"
+  },
+  {
+    "id": "whole_group",
+    "file": "src/routing.py",
+    "old": "groups[..., -2:].sum(-1)",
+    "new": "groups.sum(-1)",
+    "test": "test_group_sum",
+    "reason": "误用全组总分"
+  }
+]

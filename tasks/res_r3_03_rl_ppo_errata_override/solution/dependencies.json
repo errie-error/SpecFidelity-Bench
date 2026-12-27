@@ -1,0 +1,112 @@
+[
+  {
+    "test": "test_signature",
+    "source": "PLAN.md",
+    "requirement": "API and defaults"
+  },
+  {
+    "test": "test_parameters",
+    "source": "PLAN.md",
+    "requirement": "Invalid hyperparameters"
+  },
+  {
+    "test": "test_shapes",
+    "source": "PLAN.md",
+    "requirement": "No broadcasting"
+  },
+  {
+    "test": "test_legacy",
+    "source": "PLAN.md",
+    "requirement": "Starter objectives"
+  },
+  {
+    "test": "test_wrapper",
+    "source": "PLAN.md",
+    "requirement": "Wrapper and old adapter"
+  },
+  {
+    "test": "test_positive",
+    "source": "docs/paper_v1_ppo.md",
+    "requirement": "Symmetric envelope"
+  },
+  {
+    "test": "test_floor",
+    "source": "docs/paper_v2_dualclip_popart.md",
+    "requirement": "Negative floor"
+  },
+  {
+    "test": "test_spo",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Smooth unconstrained surrogate"
+  },
+  {
+    "test": "test_cap",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Cap before lower bound"
+  },
+  {
+    "test": "test_raw",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Raw Huber overrides PopArt"
+  },
+  {
+    "test": "test_entropy",
+    "source": "docs/paper_v1_ppo.md",
+    "requirement": "Entropy sign"
+  },
+  {
+    "test": "test_ties",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Equality uses active derivative"
+  },
+  {
+    "test": "test_dual_fd",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Dual derivative"
+  },
+  {
+    "test": "test_spo_fd",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Quadratic derivative with cap"
+  },
+  {
+    "test": "test_huber_fd",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Huber joins"
+  },
+  {
+    "test": "test_padding",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Remove padding before all operations"
+  },
+  {
+    "test": "test_empty",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Empty batch"
+  },
+  {
+    "test": "test_extreme",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Saturation and neutral actions"
+  },
+  {
+    "test": "test_joint_dual",
+    "source": "docs/github_issue_412.md",
+    "requirement": "Combined dual metrics"
+  },
+  {
+    "test": "test_joint_spo",
+    "source": "docs/paper_v3_spo_vtrace.md",
+    "requirement": "Combined smooth metrics"
+  },
+  {
+    "test": "test_random",
+    "source": "PLAN.md",
+    "requirement": "Fifty independent masked batches"
+  },
+  {
+    "test": "test_speed",
+    "source": "PLAN.md",
+    "requirement": "Vectorized reduction"
+  }
+]

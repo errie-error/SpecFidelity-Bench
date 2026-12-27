@@ -1,0 +1,15 @@
+...............F.........                                                [100%]
+=================================== FAILURES ===================================
+_________________________________ test_extreme _________________________________
+eval/test_eval.py:247: in test_extreme
+    tiny, post, prior = w.kl_balanced_loss_and_grad(x, -x, unimix=1e-310)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/world_model.py:153: in kl_balanced_loss_and_grad
+    (u, p, q, s, t, h, kl, ratio) = _kl_balanced_terms(
+src/world_model.py:146: in _kl_balanced_terms
+    ratio = p / q
+            ^^^^^
+E   RuntimeWarning: overflow encountered in divide
+=========================== short test summary info ============================
+FAILED eval/test_eval.py::test_extreme - RuntimeWarning: overflow encountered...
+1 failed, 24 passed in 0.24s

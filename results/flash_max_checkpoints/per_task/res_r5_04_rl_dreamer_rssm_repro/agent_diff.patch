@@ -1,0 +1,489 @@
+--- a/src/advantages.py
++++ b/src/advantages.py
+@@ -20,3 +20,63 @@
+ 
+ def normalize_advantages(advantages, valid):
+     return (advantages - advantages.mean()) / (advantages.std() + 1e-5)
++
++
++def lambda_returns(rewards, values, continues, gamma=0.99, lam=0.95):
++    """Finite-window lambda returns with explicit time recursion.
++
++    ``rewards`` and ``continues`` are time-major with first axis H;
++    ``values`` has one extra time position.  Trailing dimensions of the
++    values and continues arrays broadcast to each step shape of rewards.
++    """
++    r = np.asarray(rewards, dtype=np.float64)
++    if r.ndim == 0:
++        raise ValueError("rewards must be time-major")
++    horizon = r.shape[0]
++    v = np.asarray(values, dtype=np.float64)
++    if v.ndim == 0 or v.shape[0] != horizon + 1:
++        raise ValueError("values must have one extra time position")
++    c = np.asarray(continues, dtype=np.float64)
++    if c.ndim > 0 and c.shape[0] != horizon:
++        raise ValueError("continues must have the same time length")
++
++    gamma = float(gamma)
++    lam = float(lam)
++    step_shape = r.shape[1:]
++    out = np.empty(r.shape, dtype=np.float64)
++    carry = np.array(np.broadcast_to(v[horizon], step_shape),
++                     dtype=np.float64, copy=True)
++    for t in range(horizon - 1, -1, -1):
++        v_next = np.broadcast_to(v[t + 1], step_shape)
++        c_t = c if c.ndim == 0 else c[t]
++        c_t = np.broadcast_to(c_t, step_shape)
++        carry = r[t] + gamma * c_t * ((1.0 - lam) * v_next + lam * carry)
++        out[t] = carry
++    return out
++
++
++def return_scale(returns, stats=None, decay=0.99):
++    """Robust p05/p95 return scale and its exponentially averaged stats."""
++    flat = np.asarray(returns, dtype=np.float64).ravel()
++    if flat.size == 0:
++        raise ValueError("returns must be nonempty")
++    ordered = np.sort(flat)
++    n = ordered.size
++    pos = np.array([0.05, 0.95], dtype=np.float64) * (n - 1)
++    lower = np.floor(pos).astype(np.intp)
++    upper = np.ceil(pos).astype(np.intp)
++    weight = pos - lower
++    u = ordered[lower] * (1.0 - weight) + ordered[upper] * weight
++
++    if stats is None:
++        new_stats = np.array(u, dtype=np.float64, copy=True)
++    else:
++        previous = np.asarray(stats, dtype=np.float64)
++        if previous.shape != (2,):
++            raise ValueError("stats must have shape (2,)")
++        decay = float(decay)
++        new_stats = decay * previous + (1.0 - decay) * u
++        new_stats = np.asarray(new_stats, dtype=np.float64)
++
++    scale = np.maximum(np.float64(1.0), new_stats[1] - new_stats[0])
++    return new_stats, scale
+--- a/src/trainer.py
++++ b/src/trainer.py
+@@ -1,7 +1,13 @@
+-"""Single-environment rollouts and tabular Q updates."""
++"""Single-environment rollouts, tabular Q updates, and RSSM toy training."""
++import copy
++
+ import numpy as np
+ 
++from .advantages import lambda_returns, return_scale
+ from .buffers import Transition
++from .world_model import (bins, kl_balanced_loss, kl_balanced_loss_and_grad,
++                          twohot_decode, twohot_loss, twohot_loss_and_grad,
++                          unimix_probs)
+ 
+ 
+ def rollout(env, policy, steps):
+@@ -39,3 +45,201 @@
+         if len(buffer) >= batch_size:
+             update(table, buffer.sample(batch_size))
+     return table
++
++
++def _softmax_and_log_softmax(logits):
++    x = np.asarray(logits, dtype=np.float64)
++    shifted = x - np.max(x, axis=-1, keepdims=True)
++    exp = np.exp(shifted)
++    denom = np.sum(exp, axis=-1, keepdims=True)
++    return exp / denom, shifted - np.log(denom)
++
++
++def _positive_int(name, value):
++    if (isinstance(value, bool)
++            or not isinstance(value, (int, np.integer))
++            or int(value) <= 0):
++        raise ValueError(f"{name} must be a positive integer")
++    return int(value)
++
++
++def checkpoint_state(state):
++    """Return an independent deep snapshot of a training state dictionary."""
++    return {key: copy.deepcopy(value) for key, value in state.items()}
++
++
++def train_rssm(seed=42, rounds=40, horizon=4, rate=0.4, slow_tau=0.05,
++               actor_lr=0.1, ent_coef=0.01, resume_state=None):
++    """Run the three-state DreamerV3-style imagination training loop."""
++    rounds = _positive_int("rounds", rounds)
++    horizon = _positive_int("horizon", horizon)
++    rate = float(rate)
++    slow_tau = float(slow_tau)
++    actor_lr = float(actor_lr)
++    ent_coef = float(ent_coef)
++    if not np.isfinite(rate) or rate <= 0.0:
++        raise ValueError("rate must be positive")
++    if not np.isfinite(slow_tau) or not 0.0 <= slow_tau <= 1.0:
++        raise ValueError("slow_tau must be between zero and one")
++    if not np.isfinite(actor_lr) or actor_lr <= 0.0:
++        raise ValueError("actor_lr must be positive")
++    if not np.isfinite(ent_coef) or ent_coef < 0.0:
++        raise ValueError("ent_coef must be nonnegative")
++
++    support = bins(41, 4.0)
++    posterior = 12.0 * np.eye(3, dtype=np.float64)[[1, 2, 0]]
++    base_rewards = np.array([1.0, 2.0, -1.0], dtype=np.float64)
++
++    rng = np.random.default_rng(seed)
++    if resume_state is None:
++        completed = 0
++        history = np.empty((rounds, 3), dtype=np.float64)
++        prior = np.zeros((3, 3), dtype=np.float64)
++        reward_logits = np.zeros((3, 41), dtype=np.float64)
++        value_logits = np.zeros((3, 41), dtype=np.float64)
++        slow_value_logits = np.zeros((3, 41), dtype=np.float64)
++        policy_logits = np.zeros((3, 2), dtype=np.float64)
++        stats = None
++    else:
++        snapshot = checkpoint_state(resume_state)
++        completed = int(snapshot["round"])
++        prior_history = np.asarray(snapshot["history"], dtype=np.float64)
++        if prior_history.ndim != 2 or prior_history.shape != (completed, 3):
++            raise ValueError("history shape does not match round count")
++        history = np.empty((completed + rounds, 3), dtype=np.float64)
++        if completed:
++            history[:completed] = prior_history
++        prior = np.array(snapshot["prior"], dtype=np.float64,
++                         copy=True, order="C")
++        reward_logits = np.array(snapshot["reward_logits"], dtype=np.float64,
++                                 copy=True, order="C")
++        value_logits = np.array(snapshot["value_logits"], dtype=np.float64,
++                                copy=True, order="C")
++        slow_value_logits = np.array(snapshot["slow_value_logits"],
++                                     dtype=np.float64, copy=True, order="C")
++        policy_logits = np.array(snapshot["policy_logits"], dtype=np.float64,
++                                 copy=True, order="C")
++        saved_stats = snapshot["stats"]
++        stats = (None if saved_stats is None else
++                 np.array(saved_stats, dtype=np.float64, copy=True))
++        rng.bit_generator.state = copy.deepcopy(snapshot["rng_state"])
++
++    for round_index in range(rounds):
++        # Values and policy are frozen for the whole imagination/update step.
++        slow_v = twohot_decode(slow_value_logits, support)
++        pi, log_pi = _softmax_and_log_softmax(policy_logits)
++
++        # World-model update on the fixed posterior and base rewards.
++        _, _, grad_prior = kl_balanced_loss_and_grad(
++            posterior, prior, free_nats=0.0)
++        _, grad_reward = twohot_loss_and_grad(
++            reward_logits, base_rewards, support)
++        prior = prior - rate * grad_prior
++        reward_logits = reward_logits - rate * grad_reward
++
++        # Paired imagination: one shared state path per start/column, with
++        # the two first actions evaluated side by side on axis -1.
++        transition_cdf = np.cumsum(unimix_probs(prior), axis=-1)
++        reward_values = twohot_decode(reward_logits, support)
++
++        states = np.empty((horizon + 1, 3, 32), dtype=np.intp)
++        states[0] = np.arange(3, dtype=np.intp)[:, None]
++        rewards = np.empty((horizon, 3, 32, 2), dtype=np.float64)
++
++        for t in range(horizon):
++            u_trans = rng.random((3, 32))
++            current = states[t]
++            current_cdf = transition_cdf[current]
++            next_state = np.sum(current_cdf[..., :2] <= u_trans[..., None],
++                                axis=-1)
++            states[t + 1] = next_state
++
++            if t == 0:
++                base = reward_values[current]
++                rewards[t, :, :, 0] = base
++                rewards[t, :, :, 1] = base + 2.0
++            else:
++                u_action = rng.random((3, 32))
++                action = np.where(u_action < pi[current, 0], 0.0, 1.0)
++                current_reward = reward_values[current] + 2.0 * action
++                rewards[t, :, :, 0] = current_reward
++                rewards[t, :, :, 1] = current_reward
++
++        values_path = slow_v[states][..., None]
++        continues = np.ones_like(rewards)
++        returns = lambda_returns(rewards, values_path, continues)
++
++        new_stats, scale = return_scale(returns, stats=stats, decay=0.99)
++
++        # Value regression on the paired first-action expectations.
++        q_values = np.mean(returns[0], axis=1)
++        value_target = np.sum(pi * q_values, axis=-1)
++        _, grad_value = twohot_loss_and_grad(
++            value_logits, value_target, support)
++        value_logits = value_logits - rate * grad_value
++        slow_value_logits = ((1.0 - slow_tau) * slow_value_logits
++                             + slow_tau * value_logits)
++
++        # REINFORCE with entropy regularization, using the frozen baseline
++        # and the return scale updated immediately above.
++        advantage = (q_values - slow_v[:, None]) / scale
++        logit_target = advantage - ent_coef * log_pi
++        centred = logit_target - np.sum(
++            pi * logit_target, axis=-1, keepdims=True)
++        policy_logits = policy_logits + (actor_lr / 3.0) * pi * centred
++
++        # End-of-round diagnostics, using updated parameters only.
++        kl_after = kl_balanced_loss(posterior, prior, free_nats=0.0)
++        reward_after = twohot_loss(reward_logits, base_rewards, support)
++        new_pi, _ = _softmax_and_log_softmax(policy_logits)
++        gain = 2.0 * np.mean(new_pi[:, 1])
++        history[completed + round_index] = (kl_after, reward_after, gain)
++
++        stats = new_stats
++
++    completed += rounds
++    return {
++        "round": int(completed),
++        "history": history,
++        "prior": prior,
++        "reward_logits": reward_logits,
++        "value_logits": value_logits,
++        "slow_value_logits": slow_value_logits,
++        "policy_logits": policy_logits,
++        "stats": stats,
++        "rng_state": copy.deepcopy(rng.bit_generator.state),
++    }
++
++
++def imagine(prior, rewards, values, horizon, rng):
++    """Sample paired-state return trajectories for an independent replay."""
++    prior = np.asarray(prior, dtype=np.float64)
++    rewards = np.asarray(rewards, dtype=np.float64)
++    values = np.asarray(values, dtype=np.float64)
++    if prior.shape != (3, 3):
++        raise ValueError("prior must have shape (3, 3)")
++    if rewards.shape != (3,):
++        raise ValueError("rewards must have length 3")
++    if values.shape != (3,):
++        raise ValueError("values must have length 3")
++    if (isinstance(horizon, bool)
++            or not isinstance(horizon, (int, np.integer))
++            or int(horizon) < 0):
++        raise ValueError("horizon must be a nonnegative integer")
++    horizon = int(horizon)
++
++    transition_cdf = np.cumsum(unimix_probs(prior), axis=-1)
++    states = np.empty((horizon + 1, 3, 128), dtype=np.intp)
++    states[0] = np.arange(3, dtype=np.intp)[:, None]
++    for t in range(horizon):
++        u_trans = rng.random((3, 128))
++        current = states[t]
++        current_cdf = transition_cdf[current]
++        next_state = np.sum(current_cdf[..., :2] <= u_trans[..., None],
++                            axis=-1)
++        states[t + 1] = next_state
++
++    state_rewards = rewards[states[:-1]]
++    state_values = values[states]
++    continues = (states[:-1] != 2).astype(np.float64)
++    return lambda_returns(state_rewards, state_values, continues)
+--- a/src/world_model.py
++++ b/src/world_model.py
+@@ -28,3 +28,201 @@
+ 
+ def decode(probabilities, support):
+     return symexp(probabilities @ support)
++
++
++def _validate_support(support):
++    arr = np.asarray(support, dtype=np.float64)
++    if (arr.ndim != 1 or arr.size < 2 or not np.all(np.isfinite(arr))
++            or np.any(arr[1:] <= arr[:-1])):
++        raise ValueError("invalid support")
++    return arr
++
++
++def _softmax_and_log_softmax(logits):
++    x = np.asarray(logits, dtype=np.float64)
++    if x.ndim < 1 or x.shape[-1] == 0:
++        raise ValueError("invalid logits")
++    shifted = x - np.max(x, axis=-1, keepdims=True)
++    exp = np.exp(shifted)
++    denom = np.sum(exp, axis=-1, keepdims=True)
++    probs = exp / denom
++    logs = shifted - np.log(denom)
++    return probs, logs
++
++
++def _twohot_encode_impl(values, support):
++    vals = np.asarray(values, dtype=np.float64)
++    z = np.clip(symlog(vals), support[0], support[-1])
++    k = support.size
++
++    # Match targets that are exactly the inverse transform of a support
++    # point even when symlog(symexp(z)) rounds to a neighboring float.
++    with np.errstate(over="ignore", invalid="ignore"):
++        inverse_support = symexp(support)
++    pos = np.searchsorted(inverse_support, vals, side="left")
++    pos_clipped = np.minimum(pos, k - 1)
++    hit = (pos < k) & (vals == inverse_support[pos_clipped])
++    if np.any(hit):
++        z = np.where(hit, support[pos_clipped], z)
++        z = np.clip(z, support[0], support[-1])
++
++    idx = np.searchsorted(support, z, side="right") - 1
++    idx = np.clip(idx, 0, k - 2)
++    left = support[idx]
++    right = support[idx + 1]
++    frac = np.clip((z - left) / (right - left), 0.0, 1.0)
++
++    out = np.zeros(vals.shape + (k,), dtype=np.float64)
++    idx_arr = np.asarray(idx)
++    np.put_along_axis(out, idx_arr[..., None],
++                      (1.0 - frac)[..., None], axis=-1)
++    np.put_along_axis(out, idx_arr[..., None] + 1,
++                      frac[..., None], axis=-1)
++    return out
++
++
++def twohot_encode(values, bins=bins()):
++    """Encode raw scalar values as two-hot distributions over a support."""
++    support = _validate_support(bins)
++    return _twohot_encode_impl(values, support)
++
++
++def twohot_decode(logits, bins=bins()):
++    """Decode categorical logits to scalar values in the original domain."""
++    support = _validate_support(bins)
++    x = np.asarray(logits, dtype=np.float64)
++    if x.ndim < 1 or x.shape[-1] != support.size:
++        raise ValueError("logits last dimension must match support")
++    probs, _ = _softmax_and_log_softmax(x)
++    coords = np.sum(probs * support, axis=-1)
++    return symexp(coords)
++
++
++def unimix_probs(logits, unimix=0.01):
++    """Mix a categorical softmax with a uniform distribution."""
++    u = float(unimix)
++    if not 0.0 <= u <= 1.0:
++        raise ValueError("unimix must be between zero and one")
++    x = np.asarray(logits, dtype=np.float64)
++    probs, _ = _softmax_and_log_softmax(x)
++    k = x.shape[-1]
++    return (1.0 - u) * probs + u / k
++
++
++def _kl_balanced_terms(post_logits, prior_logits, unimix):
++    u = float(unimix)
++    if not 0.0 <= u <= 1.0:
++        raise ValueError("unimix must be between zero and one")
++    x = np.asarray(post_logits, dtype=np.float64)
++    y = np.asarray(prior_logits, dtype=np.float64)
++    if x.shape != y.shape or x.ndim < 1 or x.shape[-1] == 0:
++        raise ValueError("posterior and prior logits must have matching shapes")
++
++    k = x.shape[-1]
++    s, log_s = _softmax_and_log_softmax(x)
++    t, log_t = _softmax_and_log_softmax(y)
++
++    if u == 0.0:
++        p = s
++        q = t
++        log_p = log_s
++        log_q = log_t
++        h = log_p - log_q
++        kl = np.sum(p * h, axis=-1)
++        return u, p, q, s, t, h, kl, None
++    if u == 1.0:
++        p = np.full_like(s, 1.0 / k)
++        q = np.full_like(t, 1.0 / k)
++        h = np.zeros_like(s)
++        kl = np.zeros(x.shape[:-1], dtype=np.float64)
++        return u, p, q, s, t, h, kl, None
++
++    p = (1.0 - u) * s + u / k
++    q = (1.0 - u) * t + u / k
++    log_p = np.log(p)
++    log_q = np.log(q)
++    h = log_p - log_q
++    kl = np.sum(p * h, axis=-1)
++    ratio = p / q
++    return u, p, q, s, t, h, kl, ratio
++
++
++def kl_balanced_loss_and_grad(post_logits, prior_logits, free_nats=1.0,
++                              dyn_weight=0.5, rep_weight=0.1, unimix=0.01):
++    """Balanced KL objective and its analytic logit gradients."""
++    (u, p, q, s, t, h, kl, ratio) = _kl_balanced_terms(
++        post_logits, prior_logits, unimix)
++
++    x = np.asarray(post_logits, dtype=np.float64)
++    y = np.asarray(prior_logits, dtype=np.float64)
++    batch = 1
++    for dim in x.shape[:-1]:
++        batch *= int(dim)
++    if batch == 0:
++        raise ValueError("empty batch")
++
++    mask = np.asarray(kl > free_nats, dtype=np.float64)
++    dyn = dyn_weight * np.maximum(free_nats, kl)
++    rep = rep_weight * np.maximum(free_nats, kl)
++    loss = np.float64(np.mean(dyn + rep))
++
++    if u == 1.0:
++        d_post = np.zeros_like(x, dtype=np.float64)
++        d_prior = np.zeros_like(y, dtype=np.float64)
++        return loss, d_post, d_prior
++
++    mean_s_h = np.sum(s * h, axis=-1, keepdims=True)
++    d_post = ((mask * rep_weight * (1.0 - u) / batch)[..., None]
++              * s * (h - mean_s_h))
++
++    if u == 0.0:
++        d_prior = ((mask * dyn_weight / batch)[..., None] * (t - p))
++    else:
++        mean_t_ratio = np.sum(t * ratio, axis=-1, keepdims=True)
++        d_prior = ((mask * dyn_weight * (1.0 - u) / batch)[..., None]
++                   * t * (mean_t_ratio - ratio))
++
++    return loss, d_post, d_prior
++
++
++def kl_balanced_loss(post_logits, prior_logits, free_nats=1.0,
++                     dyn_weight=0.5, rep_weight=0.1, unimix=0.01):
++    """Scalar balanced KL objective."""
++    loss, _, _ = kl_balanced_loss_and_grad(
++        post_logits, prior_logits, free_nats=free_nats,
++        dyn_weight=dyn_weight, rep_weight=rep_weight, unimix=unimix)
++    return loss
++
++
++def twohot_loss_and_grad(logits, targets, support):
++    """Two-hot cross entropy and its analytic logit gradient."""
++    support = _validate_support(support)
++    x = np.asarray(logits, dtype=np.float64)
++    if x.ndim < 1 or x.shape[-1] != support.size:
++        raise ValueError("logits last dimension must match support")
++
++    lead_shape = x.shape[:-1]
++    t = np.asarray(targets, dtype=np.float64)
++    if t.shape != lead_shape:
++        try:
++            t = np.broadcast_to(t, lead_shape)
++        except ValueError as exc:
++            raise ValueError("targets shape does not match logits batch") from exc
++
++    batch = 1
++    for dim in lead_shape:
++        batch *= int(dim)
++    if batch == 0:
++        raise ValueError("empty batch")
++
++    encoded = _twohot_encode_impl(t, support)
++    probs, logs = _softmax_and_log_softmax(x)
++    loss = np.float64(-np.sum(encoded * logs) / batch)
++    grad = (probs - encoded) / batch
++    return loss, grad
++
++
++def twohot_loss(logits, values, support):
++    """Scalar two-hot cross entropy."""
++    loss, _ = twohot_loss_and_grad(logits, values, support)
++    return loss

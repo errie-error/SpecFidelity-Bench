@@ -1,0 +1,92 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 源 x0 为噪声，目标 x1 为动作。路径 (1-t)*x0+t*x1，速度 x1-x0。训练返回路径点与速度二元组。",
+    "test": "test_path"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 覆盖 B1，标量 t=1 为噪声。返回 t*noise+(1-t)*action 和 noise-action。",
+    "test": "test_path"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E1 覆盖 B1，标量 t=1 为噪声。返回 t*noise+(1-t)*action 和 noise-action。",
+    "test": "test_endpoints"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 按勘误使用噪声端起步、反向偏移网格和 midpoint RK2，禁止照搬正向 Euler。夹爪选用末端吸附，不能提前离散化。输入数组保持不变。",
+    "test": "test_endpoints"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 新增 training_pair(action, noise, t)、time_grid(steps, shift=2.)、sample_actions(field, noise, steps, shift=2., gripper=None)。",
+    "test": "test_shift"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。",
+    "test": "test_shift"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。",
+    "test": "test_grid"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 从 0 到 1 均匀推进，Euler 每步计算 field(x,t)，返回同形速度，采样接口仅返回最终动作。",
+    "test": "test_midpoint"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E3 对相邻点取 dt=t_next-t，先算 k=field(x,t)，再取 x_next=x+dt*field(x+dt*k/2,t+dt/2)。",
+    "test": "test_midpoint"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 按勘误使用噪声端起步、反向偏移网格和 midpoint RK2，禁止照搬正向 Euler。夹爪选用末端吸附，不能提前离散化。输入数组保持不变。",
+    "test": "test_midpoint"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E2 覆盖 B2，i=0..steps，u=1-i/steps，t=shift*u/(1+(shift-1)*u)。steps 为正整数，shift 有限且正，非法值抛 ValueError。",
+    "test": "test_calls"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E3 对相邻点取 dt=t_next-t，先算 k=field(x,t)，再取 x_next=x+dt*field(x+dt*k/2,t+dt/2)。",
+    "test": "test_calls"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 按勘误使用噪声端起步、反向偏移网格和 midpoint RK2，禁止照搬正向 Euler。夹爪选用末端吸附，不能提前离散化。输入数组保持不变。",
+    "test": "test_snap"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E4 gripper 为末轴索引时，全部步结束后仅将该通道 >=0.5 置 1.0，否则置 0.0。None 保持连续。",
+    "test": "test_snap"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E3 对相邻点取 dt=t_next-t，先算 k=field(x,t)，再取 x_next=x+dt*field(x+dt*k/2,t+dt/2)。",
+    "test": "test_late"
+  },
+  {
+    "source": "docs/errata.md",
+    "requirement": "E4 gripper 为末轴索引时，全部步结束后仅将该通道 >=0.5 置 1.0，否则置 0.0。None 保持连续。",
+    "test": "test_late"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P9 保留原有模块全部公开接口及行为（包括复制、异常、返回形状与回合重置）。",
+    "test": "test_legacy_flow"
+  }
+]

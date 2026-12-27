@@ -1,0 +1,81 @@
+{
+  "task_id": "res_r1_05_embodied_act_temporal_ensemble",
+  "passed": false,
+  "started": "2026-12-26T08:14:01.296173+00:00",
+  "stop": "LimitsExceeded",
+  "agent_seconds": 175.453,
+  "violations": [],
+  "pytest_exit": 1,
+  "hidden_passed": 10,
+  "hidden_total": 11,
+  "items": {
+    "tests_public/test_smoke.py::test_first_action": {
+      "hidden": false,
+      "label": "regression",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_oldest": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_expire": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_stride": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_gap": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_default": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_reset": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_snapshot": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_invalid": {
+      "hidden": true,
+      "label": "core_logic",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_schedule": {
+      "hidden": true,
+      "label": "plan_contract",
+      "outcome": "failed",
+      "exception": "Failed"
+    },
+    "eval/test_eval.py::test_parameters": {
+      "hidden": true,
+      "label": "retrieval",
+      "outcome": "passed"
+    },
+    "eval/test_eval.py::test_queue": {
+      "hidden": true,
+      "label": "regression",
+      "outcome": "passed"
+    }
+  },
+  "errors": [],
+  "turns": 20,
+  "tools": 21,
+  "prompt_tokens": 585125,
+  "completion_tokens": 51765,
+  "reasoning_tokens": 40634,
+  "seconds": 175.624
+}

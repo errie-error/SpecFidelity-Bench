@@ -1,0 +1,50 @@
+[
+  {
+    "id": "timeout",
+    "file": "src/advantages.py",
+    "old": "np.where(cut, terminal_values[t], values[t+1])",
+    "new": "values[t+1]",
+    "test": "test_timeout",
+    "reason": "超时用重置值"
+  },
+  {
+    "id": "surrogate",
+    "file": "src/losses.py",
+    "old": "ratio >= 1 - clip",
+    "new": "ratio <= 1 + clip",
+    "test": "test_surrogate",
+    "reason": "负优势裁剪方向颠倒"
+  },
+  {
+    "id": "joint",
+    "file": "src/losses.py",
+    "old": "+ value_grad @ value_grad",
+    "new": "+ 0",
+    "test": "test_joint",
+    "reason": "忽略价值梯度"
+  },
+  {
+    "id": "stop",
+    "file": "src/trainer.py",
+    "old": "kl > target_kl",
+    "new": "kl >= target_kl",
+    "test": "test_stop",
+    "reason": "等号提前停机"
+  },
+  {
+    "id": "stress_tail_batch",
+    "file": "src/trainer.py",
+    "old": "range(0, steps, batch_size)",
+    "new": "range(0, steps-batch_size+1, batch_size)",
+    "test": "test_stress_tail_batch",
+    "reason": "丢弃尾批"
+  },
+  {
+    "id": "stress_snapshot",
+    "file": "src/trainer.py",
+    "old": "rng.permutation(steps)",
+    "new": "np.arange(steps)",
+    "test": "test_stress_snapshot",
+    "reason": "不打乱"
+  }
+]

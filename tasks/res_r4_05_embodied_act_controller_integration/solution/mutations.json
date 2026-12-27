@@ -1,0 +1,42 @@
+[
+  {
+    "id": "newest",
+    "file": "src/chunking.py",
+    "old": "-self.m *",
+    "new": "self.m *",
+    "test": "test_oldest",
+    "reason": "偏重新预测"
+  },
+  {
+    "id": "alias",
+    "file": "src/chunking.py",
+    "old": "np.array(chunk, dtype=float, copy=True)",
+    "new": "np.asarray(chunk)",
+    "test": "test_snapshot",
+    "reason": "未复制"
+  },
+  {
+    "id": "speed",
+    "file": "src/controller.py",
+    "old": "np.asarray(v_max)*dt",
+    "new": "np.asarray(v_max)",
+    "test": "test_speed",
+    "reason": "遗漏时间尺度"
+  },
+  {
+    "id": "accel",
+    "file": "src/controller.py",
+    "old": "dt**2",
+    "new": "dt",
+    "test": "test_acceleration",
+    "reason": "加速度量纲错误"
+  },
+  {
+    "id": "brake",
+    "file": "src/controller.py",
+    "old": "return distance/n + acceleration*(n-1)/2",
+    "new": "return distance",
+    "test": "test_braking",
+    "reason": "无制动余量"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "long_arc",
+    "file": "src/se3.py",
+    "old": "if dot < 0:",
+    "new": "if dot < -1:",
+    "test": "test_hemisphere",
+    "reason": "走长弧"
+  },
+  {
+    "id": "jacobian",
+    "file": "src/se3.py",
+    "old": "- W/2",
+    "new": "+ W/2",
+    "test": "test_twist",
+    "reason": "左右雅可比混淆"
+  },
+  {
+    "id": "cylinder",
+    "file": "src/controller.py",
+    "old": "p[:2], self.radius",
+    "new": "p[:2], 2*self.radius",
+    "test": "test_projection",
+    "reason": "半径放大"
+  },
+  {
+    "id": "linear",
+    "file": "src/controller.py",
+    "old": "v_max*dt",
+    "new": "v_max",
+    "test": "test_limits",
+    "reason": "遗漏 dt"
+  },
+  {
+    "id": "angular",
+    "file": "src/controller.py",
+    "old": "w_max*dt",
+    "new": "w_max",
+    "test": "test_repeated",
+    "reason": "角速度遗漏 dt"
+  }
+]

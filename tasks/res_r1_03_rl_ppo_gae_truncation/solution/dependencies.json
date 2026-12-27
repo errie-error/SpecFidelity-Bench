@@ -1,0 +1,97 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。",
+    "test": "test_tail"
+  },
+  {
+    "source": "docs/table_defaults.md",
+    "requirement": "T1 gamma=0.99，lam=0.95，允许覆盖。normalize_advantages 汇总所有有效格，按 (x-mean)/(std+1e-8) 标准化，ddof=0。常量或无样本返回全零。",
+    "test": "test_tail"
+  },
+  {
+    "source": "docs/appendix_timeouts.md",
+    "requirement": "A1 terminated 时 next_val=0。仅 truncated 时取本步 terminal_values，不能使用重置后的观察值。两标志同时成立按 terminated 处理。",
+    "test": "test_end"
+  },
+  {
+    "source": "docs/appendix_timeouts.md",
+    "requirement": "A2 任一边界都只保留本步 delta，前一步仍可递推到本步。",
+    "test": "test_end"
+  },
+  {
+    "source": "docs/appendix_timeouts.md",
+    "requirement": "A1 terminated 时 next_val=0。仅 truncated 时取本步 terminal_values，不能使用重置后的观察值。两标志同时成立按 terminated 处理。",
+    "test": "test_timeout"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。",
+    "test": "test_timeout"
+  },
+  {
+    "source": "docs/appendix_timeouts.md",
+    "requirement": "A2 任一边界都只保留本步 delta，前一步仍可递推到本步。",
+    "test": "test_cut"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。",
+    "test": "test_cut"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C1 values 为 (T+1,N)，其余均为 (T,N) NumPy 数组，标志与 valid 是布尔数组。各列独立重置。",
+    "test": "test_columns"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。",
+    "test": "test_columns"
+  },
+  {
+    "source": "docs/appendix_timeouts.md",
+    "requirement": "A1 terminated 时 next_val=0。仅 truncated 时取本步 terminal_values，不能使用重置后的观察值。两标志同时成立按 terminated 处理。",
+    "test": "test_columns"
+  },
+  {
+    "source": "docs/appendix_timeouts.md",
+    "requirement": "A2 任一边界都只保留本步 delta，前一步仍可递推到本步。",
+    "test": "test_columns"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C2 valid=False 的格在两函数中输出零，不参与统计并截断递推。前一普通步仍用 V[t] 自举。",
+    "test": "test_padding"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 对每列逆序计算 delta=r+gamma*next_val-V[t]，A[t]=delta+gamma*lam*A[t+1]。批尾后优势为零，普通步 next_val=V[t+1]。",
+    "test": "test_padding"
+  },
+  {
+    "source": "docs/table_defaults.md",
+    "requirement": "T1 gamma=0.99，lam=0.95，允许覆盖。normalize_advantages 汇总所有有效格，按 (x-mean)/(std+1e-8) 标准化，ddof=0。常量或无样本返回全零。",
+    "test": "test_global"
+  },
+  {
+    "source": "docs/code_notes.md",
+    "requirement": "C2 valid=False 的格在两函数中输出零，不参与统计并截断递推。前一普通步仍用 V[t] 自举。",
+    "test": "test_global"
+  },
+  {
+    "source": "docs/table_defaults.md",
+    "requirement": "T1 gamma=0.99，lam=0.95，允许覆盖。normalize_advantages 汇总所有有效格，按 (x-mean)/(std+1e-8) 标准化，ddof=0。常量或无样本返回全零。",
+    "test": "test_constant"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 compute_gae 只返回原始优势。两函数均返回同形浮点数组，不改输入。保留 discounted_returns 的尾值与折扣语义。返回数组不得与任何输入共享内存。",
+    "test": "test_inputs"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 compute_gae 只返回原始优势。两函数均返回同形浮点数组，不改输入。保留 discounted_returns 的尾值与折扣语义。返回数组不得与任何输入共享内存。",
+    "test": "test_bootstrap"
+  }
+]

@@ -1,0 +1,154 @@
+--- a/src/world_model.py
++++ b/src/world_model.py
+@@ -28,3 +28,151 @@
+ 
+ def decode(probabilities, support):
+     return symexp(probabilities @ support)
++
++
++def _default_bins():
++    return bins()
++
++
++def _softmax(logits):
++    """Stable softmax along the last axis, including huge finite logits."""
++    x = np.asarray(logits, dtype=np.float64)
++    max_value = np.max(x, axis=-1, keepdims=True)
++    # For finite rows this is the usual max-shift. Non-finite rows are
++    # repaired below so that extreme finite inputs never produce NaNs.
++    safe_max = np.where(np.isfinite(max_value), max_value, 0.0)
++    with np.errstate(over="ignore", under="ignore", invalid="ignore",
++                     divide="ignore"):
++        shifted = x - safe_max
++        weights = np.exp(shifted)
++        total = np.sum(weights, axis=-1, keepdims=True)
++        probabilities = weights / total
++
++    positive_inf = np.isposinf(x)
++    has_positive_inf = np.any(positive_inf, axis=-1, keepdims=True)
++    if np.any(has_positive_inf):
++        count = np.sum(positive_inf, axis=-1, keepdims=True)
++        safe_count = np.where(count > 0, count, 1.0)
++        inf_probabilities = np.where(positive_inf, 1.0 / safe_count, 0.0)
++        probabilities = np.where(has_positive_inf, inf_probabilities,
++                                 probabilities)
++
++    all_negative_inf = np.isneginf(max_value)
++    if np.any(all_negative_inf):
++        probabilities = np.where(all_negative_inf, 1.0 / x.shape[-1],
++                                 probabilities)
++    return probabilities
++
++
++def _log_softmax(logits):
++    """Stable log-softmax along the last axis."""
++    x = np.asarray(logits, dtype=np.float64)
++    max_value = np.max(x, axis=-1, keepdims=True)
++    safe_max = np.where(np.isfinite(max_value), max_value, 0.0)
++    with np.errstate(over="ignore", under="ignore", invalid="ignore",
++                     divide="ignore"):
++        shifted = x - safe_max
++        weights = np.exp(shifted)
++        total = np.sum(weights, axis=-1, keepdims=True)
++        result = shifted - np.log(total)
++
++    positive_inf = np.isposinf(x)
++    has_positive_inf = np.any(positive_inf, axis=-1, keepdims=True)
++    if np.any(has_positive_inf):
++        count = np.sum(positive_inf, axis=-1, keepdims=True)
++        safe_count = np.where(count > 0, count, 1.0)
++        inf_logs = np.where(positive_inf, -np.log(safe_count), -np.inf)
++        result = np.where(has_positive_inf, inf_logs, result)
++
++    all_negative_inf = np.isneginf(max_value)
++    if np.any(all_negative_inf):
++        result = np.where(all_negative_inf, -np.log(x.shape[-1]), result)
++    return result
++
++
++def twohot_encode(values, bins=None):
++    """Encode scalar targets as two-hot distributions over symlog bins."""
++    if bins is None:
++        bins = _default_bins()
++    support = np.asarray(bins, dtype=np.float64)
++    values = np.asarray(values, dtype=np.float64)
++
++    z = np.clip(symlog(values), support[0], support[-1])
++    right = np.asarray(np.searchsorted(support, z)).clip(
++        1, support.size - 1)
++    left = right - 1
++    frac = (z - support[left]) / (support[right] - support[left])
++    index = np.arange(support.size)
++    return ((index == left[..., None]) * (1.0 - frac[..., None])
++            + (index == right[..., None]) * frac[..., None])
++
++
++def twohot_decode(logits, bins=None):
++    """Decode logits by softmax expectation in symlog space."""
++    if bins is None:
++        bins = _default_bins()
++    support = np.asarray(bins, dtype=np.float64)
++    logits = np.asarray(logits, dtype=np.float64)
++
++    probabilities = _softmax(logits)
++    expected = np.sum(probabilities * support, axis=-1)
++    return symexp(expected)
++
++
++def unimix_probs(logits, unimix=0.01):
++    """Mix a categorical softmax with a uniform distribution."""
++    logits = np.asarray(logits, dtype=np.float64)
++    probabilities = _softmax(logits)
++    if unimix == 0:
++        return probabilities
++    classes = logits.shape[-1]
++    return (1.0 - unimix) * probabilities + unimix / classes
++
++
++def _log_unimix_probs(logits, unimix):
++    log_probs = _log_softmax(logits)
++    if unimix == 0:
++        return log_probs
++    classes = logits.shape[-1]
++    with np.errstate(divide="ignore", invalid="ignore"):
++        mixed_log_probs = (
++            np.log1p(-unimix) + log_probs
++        )
++        uniform_log_prob = np.log(unimix / classes)
++    return np.logaddexp(mixed_log_probs, uniform_log_prob)
++
++
++def _kl_divergence(post_logits, prior_logits, unimix):
++    log_post = _log_unimix_probs(
++        np.asarray(post_logits, dtype=np.float64), unimix)
++    log_prior = _log_unimix_probs(
++        np.asarray(prior_logits, dtype=np.float64), unimix)
++
++    post = np.exp(log_post)
++    # Base the KL on log probabilities so that a prior probability that is
++    # merely too small to represent still yields the correct finite value
++    # instead of log(0) = -inf. Exact zero mass in the prior and positive
++    # posterior mass is genuinely infinite divergence.
++    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
++        difference = np.where(
++            np.isfinite(log_post) & np.isfinite(log_prior),
++            log_post - log_prior, 0.0)
++        difference = np.where(
++            (post > 0) & np.isneginf(log_prior), np.inf, difference)
++        terms = post * difference
++    return np.sum(terms, axis=-1)
++
++
++def kl_balanced_loss(post_logits, prior_logits, free_nats=1., dyn_weight=.5,
++                     rep_weight=.1, unimix=.01):
++    """KL balancing loss for rows of categorical latent variables."""
++    kl = _kl_divergence(post_logits, prior_logits, unimix)
++    dyn_loss = np.mean(np.maximum(kl, free_nats))
++    rep_loss = np.mean(np.maximum(kl, free_nats))
++    # Avoid 0 * inf producing NaN when one of the balancing weights is zero.
++    total = 0.0
++    if dyn_weight != 0:
++        total = total + dyn_weight * dyn_loss
++    if rep_weight != 0:
++        total = total + rep_weight * rep_loss
++    return total

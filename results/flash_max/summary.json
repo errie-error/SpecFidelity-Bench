@@ -5,32 +5,15 @@
     "total": 8,
     "rate": 1
   },
+  "submitted_tasks": {
+    "passed": 0,
+    "total": 8,
+    "rate": 0
+  },
   "hidden_cases": {
     "passed": 195,
     "total": 195,
     "rate": 1
-  },
-  "diagnostics": {
-    "plan_contract": {
-      "passed": 48,
-      "total": 48,
-      "rate": 1
-    },
-    "retrieval": {
-      "passed": 31,
-      "total": 31,
-      "rate": 1
-    },
-    "core_logic": {
-      "passed": 75,
-      "total": 75,
-      "rate": 1
-    },
-    "regression": {
-      "passed": 41,
-      "total": 41,
-      "rate": 1
-    }
   },
   "stop": {
     "LimitsExceeded": 8
@@ -113,5 +96,113 @@
     }
   },
   "mini_swe_agent": "3.1.0",
-  "reasoning_effort": "max"
+  "reasoning_effort": "max",
+  "adapter": "openai_mini",
+  "efficiency": {
+    "prompt_tokens": 9185987,
+    "completion_tokens": 740038,
+    "turns": 160,
+    "tools": 163,
+    "reasoning_tokens": 558900,
+    "length_stops": 3,
+    "mean_seconds": 365.448,
+    "mean_agent_seconds": 364.943,
+    "mean_turns": 20,
+    "mean_tools": 20.375,
+    "mean_diff_lines": 278.5
+  },
+  "track": {
+    "engineering": {
+      "tasks": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1
+      },
+      "submitted_tasks": {
+        "passed": 0,
+        "total": 8,
+        "rate": 0
+      },
+      "hidden_cases": {
+        "passed": 195,
+        "total": 195,
+        "rate": 1
+      }
+    }
+  },
+  "track_layer": {
+    "engineering": {
+      "L1": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "L2": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "L3": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "L4": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1
+      },
+      "L5": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1
+      }
+    }
+  },
+  "track_diagnostics": {
+    "engineering": {
+      "retrieval": {
+        "passed": 31,
+        "total": 31,
+        "rate": 1
+      },
+      "core_logic": {
+        "passed": 75,
+        "total": 75,
+        "rate": 1
+      },
+      "plan_contract": {
+        "passed": 48,
+        "total": 48,
+        "rate": 1
+      },
+      "regression": {
+        "passed": 41,
+        "total": 41,
+        "rate": 1
+      }
+    }
+  },
+  "diagnostics": {
+    "retrieval": {
+      "passed": 31,
+      "total": 31,
+      "rate": 1
+    },
+    "core_logic": {
+      "passed": 75,
+      "total": 75,
+      "rate": 1
+    },
+    "plan_contract": {
+      "passed": 48,
+      "total": 48,
+      "rate": 1
+    },
+    "regression": {
+      "passed": 41,
+      "total": 41,
+      "rate": 1
+    }
+  }
 }

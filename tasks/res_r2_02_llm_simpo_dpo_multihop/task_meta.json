@@ -1,0 +1,52 @@
+{
+  "task_id": "res_r2_02_llm_simpo_dpo_multihop",
+  "title": "组合 SimPO 奖励与保守偏好目标",
+  "track": "research",
+  "domain": "llm",
+  "fidelity_layer": "L2_retrieval_evolution",
+  "sub_dimension": "R2_multihop_refs",
+  "difficulty": "medium",
+  "source_refs": [
+    "PLAN.md",
+    "docs/refs/cdpo.md",
+    "docs/refs/collator.md",
+    "docs/refs/dpo.md",
+    "docs/refs/simpo.md"
+  ],
+  "expected_files_modified": [
+    "src/alignment.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/refs/cdpo.md",
+    "docs/refs/collator.md",
+    "docs/refs/dpo.md",
+    "docs/refs/h2o.md",
+    "docs/refs/kto.md",
+    "docs/refs/moe.md",
+    "docs/refs/ppo.md",
+    "docs/refs/simpo.md",
+    "docs/refs/yarn.md",
+    "src/__init__.py",
+    "src/attention.py",
+    "src/cache.py",
+    "src/decoding.py",
+    "src/routing.py",
+    "src/tensor_ops.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Meng et al. (NeurIPS 2024), SimPO https://arxiv.org/abs/2405.14734 与 DPO https://arxiv.org/abs/2305.18290",
+  "reference_repo": "https://github.com/princeton-nlp/SimPO、https://github.com/eric-mitchell/direct-preference-optimization、https://github.com/huggingface/trl",
+  "distractor_refs": [
+    "docs/refs/h2o.md",
+    "docs/refs/kto.md",
+    "docs/refs/moe.md",
+    "docs/refs/ppo.md",
+    "docs/refs/yarn.md"
+  ]
+}

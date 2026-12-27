@@ -1,0 +1,66 @@
+[
+  {
+    "file": "src/losses.py",
+    "id": "vanilla",
+    "test": "test_floor",
+    "old": "r > dual_clip",
+    "new": "r > np.inf",
+    "reason": "去掉负优势下界"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "quadratic",
+    "test": "test_spo",
+    "old": "(2 * clip_eps)",
+    "new": "(4 * clip_eps)",
+    "reason": "二次罚项减半"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "ignore_cap",
+    "test": "test_cap",
+    "old": "np.inf if rho_bar is None else rho_bar",
+    "new": "np.inf",
+    "reason": "省略重要性上限"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "mse",
+    "test": "test_raw",
+    "old": "np.clip(error, -huber_delta, huber_delta)",
+    "new": "error",
+    "reason": "恢复平方误差"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "entropy_sign",
+    "test": "test_entropy",
+    "old": "- ent_coef * entropy_mean",
+    "new": "+ ent_coef * entropy_mean",
+    "reason": "熵奖励符号反转"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "boundary",
+    "test": "test_ties",
+    "old": "r <= hi",
+    "new": "r < hi",
+    "reason": "边界使用零导数"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "critic_weight",
+    "test": "test_huber_fd",
+    "old": "vf_coef * bounded / n",
+    "new": "bounded / n",
+    "reason": "价值梯度遗漏权重"
+  },
+  {
+    "file": "src/losses.py",
+    "id": "score_only",
+    "test": "test_spo_fd",
+    "old": "-r * slope / n",
+    "new": "-r * a / n",
+    "reason": "忽略二次项的导数"
+  }
+]

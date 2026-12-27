@@ -1,0 +1,1 @@
+"""Offline NumPy reference components."""

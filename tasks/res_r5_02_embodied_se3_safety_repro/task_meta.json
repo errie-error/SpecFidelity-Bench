@@ -1,0 +1,36 @@
+{
+  "task_id": "res_r5_02_embodied_se3_safety_repro",
+  "title": "复现 SE(3) 安全航点跟踪实验",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L5_end_to_end",
+  "sub_dimension": "R5_microbench_repro",
+  "difficulty": "hard",
+  "source_refs": [
+    "PLAN.md",
+    "docs/benchmark.md",
+    "docs/paper_body.md"
+  ],
+  "expected_files_modified": [
+    "src/se3.py",
+    "src/controller.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/benchmark.md",
+    "docs/paper_body.md",
+    "src/__init__.py",
+    "src/chunking.py",
+    "src/diffusion.py",
+    "src/flow.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Lynch & Park, Modern Robotics (2017), Ch. 3, https://modernrobotics.northwestern.edu/；SciPy Rotation/Slerp, https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Slerp.html",
+  "reference_repo": "https://github.com/NxRLab/ModernRobotics, https://github.com/scipy/scipy"
+}

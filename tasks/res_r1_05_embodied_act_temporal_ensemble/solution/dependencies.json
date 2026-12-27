@@ -1,0 +1,97 @@
+[
+  {
+    "source": "docs/appendix_ensemble.md",
+    "requirement": "A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。",
+    "test": "test_oldest"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",
+    "test": "test_oldest"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",
+    "test": "test_expire"
+  },
+  {
+    "source": "docs/appendix_ensemble.md",
+    "requirement": "A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。",
+    "test": "test_expire"
+  },
+  {
+    "source": "docs/appendix_ensemble.md",
+    "requirement": "A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/rollout_notes.md",
+    "requirement": "R1 当且仅当 t 是 q 的倍数时传入块，否则传 None。无覆盖则返回 None，时钟照常推进。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",
+    "test": "test_stride"
+  },
+  {
+    "source": "docs/rollout_notes.md",
+    "requirement": "R1 当且仅当 t 是 q 的倍数时传入块，否则传 None。无覆盖则返回 None，时钟照常推进。",
+    "test": "test_gap"
+  },
+  {
+    "source": "docs/table_params.md",
+    "requirement": "T1 K、action_dim、q 均为正整数，m 为有限非负实数，默认 0.01。非法参数抛 ValueError。",
+    "test": "test_default"
+  },
+  {
+    "source": "docs/appendix_ensemble.md",
+    "requirement": "A1 当前覆盖块按起点从早到晚连续编号，最早 i=0。w_i=exp(-m*i)，输出 sum(w_i*a_i)/sum(w_i)，m=0 时等权。",
+    "test": "test_default"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 从 t=0 开始。起点 s 的块只覆盖 s<=t<s+K，取第 t-s 行，包括零向量。结果为 (action_dim,) 数组。",
+    "test": "test_default"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 ActionChunkEnsembler(K, action_dim, q=1, m=0.01) 每次 step(chunk=None) 前进一步。reset() 清空历史并回到 t=0，实例独立。保留 ReplayChunkQueue 的复制、先进先出、清空和空队列 IndexError。",
+    "test": "test_reset"
+  },
+  {
+    "source": "docs/rollout_notes.md",
+    "requirement": "R2 块为有限实数矩阵 (K,action_dim)，不得改写输入或与调用方共享历史。调度、形状或数值错误抛 ValueError，状态不变。",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 ActionChunkEnsembler(K, action_dim, q=1, m=0.01) 每次 step(chunk=None) 前进一步。reset() 清空历史并回到 t=0，实例独立。保留 ReplayChunkQueue 的复制、先进先出、清空和空队列 IndexError。",
+    "test": "test_snapshot"
+  },
+  {
+    "source": "docs/rollout_notes.md",
+    "requirement": "R2 块为有限实数矩阵 (K,action_dim)，不得改写输入或与调用方共享历史。调度、形状或数值错误抛 ValueError，状态不变。",
+    "test": "test_invalid"
+  },
+  {
+    "source": "docs/rollout_notes.md",
+    "requirement": "R1 当且仅当 t 是 q 的倍数时传入块，否则传 None。无覆盖则返回 None，时钟照常推进。",
+    "test": "test_schedule"
+  },
+  {
+    "source": "docs/rollout_notes.md",
+    "requirement": "R2 块为有限实数矩阵 (K,action_dim)，不得改写输入或与调用方共享历史。调度、形状或数值错误抛 ValueError，状态不变。",
+    "test": "test_schedule"
+  },
+  {
+    "source": "docs/table_params.md",
+    "requirement": "T1 K、action_dim、q 均为正整数，m 为有限非负实数，默认 0.01。非法参数抛 ValueError。",
+    "test": "test_parameters"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 ActionChunkEnsembler(K, action_dim, q=1, m=0.01) 每次 step(chunk=None) 前进一步。reset() 清空历史并回到 t=0，实例独立。保留 ReplayChunkQueue 的复制、先进先出、清空和空队列 IndexError。",
+    "test": "test_queue"
+  }
+]

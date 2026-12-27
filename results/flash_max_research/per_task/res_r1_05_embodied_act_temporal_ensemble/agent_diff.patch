@@ -1,0 +1,124 @@
+--- a/src/chunking.py
++++ b/src/chunking.py
+@@ -1,5 +1,7 @@
+ """Action playback and online prediction fusion."""
+ from collections import deque
++import math
++import numbers
+ 
+ import numpy as np
+ 
+@@ -18,20 +20,106 @@
+         self.queue.clear()
+ 
+ 
++def _positive_integer(value, name):
++    """Validate that value is a positive integer (booleans excluded)."""
++    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
++        raise ValueError(f"{name} must be a positive integer")
++    value = int(value)
++    if value <= 0:
++        raise ValueError(f"{name} must be a positive integer")
++    return value
++
++
++def _nonnegative_finite_real(value, name):
++    """Validate that value is a finite, non-negative real number."""
++    if isinstance(value, (bool, np.bool_)) or not isinstance(value, numbers.Real):
++        raise ValueError(f"{name} must be a finite non-negative real number")
++    try:
++        value = float(value)
++    except (TypeError, ValueError, OverflowError) as exc:
++        raise ValueError(f"{name} must be a finite non-negative real number") from exc
++    if not math.isfinite(value) or value < 0:
++        raise ValueError(f"{name} must be a finite non-negative real number")
++    return value
++
+ 
+ class ActionChunkEnsembler:
+     def __init__(self, K, action_dim, q=1, m=0.01):
+-        self.K = K
+-        self.action_dim = action_dim
+-        self.q = q
+-        self.m = m
++        self.K = _positive_integer(K, "K")
++        self.action_dim = _positive_integer(action_dim, "action_dim")
++        self.q = _positive_integer(q, "q")
++        self.m = _nonnegative_finite_real(m, "m")
+         self.reset()
+ 
+     def reset(self):
++        # Keep the attribute for compatibility with the original interface;
++        # ensemble state lives in _chunks and t below.
+         self.queue = ReplayChunkQueue()
++        self._chunks = []
++        self.t = 0
++
++    @property
++    def time(self):
++        """Current timestep (alias for t)."""
++        return self.t
++
++    def _validate_chunk(self, chunk):
++        try:
++            array = np.asarray(chunk)
++        except Exception as exc:
++            raise ValueError("chunk must be a finite real matrix") from exc
++
++        if array.shape != (self.K, self.action_dim):
++            raise ValueError(f"chunk must have shape ({self.K}, {self.action_dim})")
++        if array.dtype.kind not in "iuf":
++            raise ValueError("chunk must be a real-valued matrix")
++        if not np.all(np.isfinite(array)):
++            raise ValueError("chunk must contain only finite values")
++
++        # Copy, and convert to a predictable floating dtype so that callers
++        # cannot affect stored history through the input array.
++        try:
++            array = np.array(array, dtype=float, copy=True)
++        except Exception as exc:
++            raise ValueError("chunk must be a finite real matrix") from exc
++        if not np.all(np.isfinite(array)):
++            raise ValueError("chunk must contain only finite values")
++        return array
+ 
+     def step(self, chunk=None):
++        t = self.t
++        validated = None
++
+         if chunk is not None:
+-            self.queue.reset()
+-            self.queue.push(chunk)
+-        return self.queue.pop()
++            # Chunks may only be supplied on query timesteps.
++            if t % self.q != 0:
++                raise ValueError("chunk supplied at a non-query timestep")
++            validated = self._validate_chunk(chunk)
++
++        # Remove chunks that no longer cover the current timestep, then add
++        # a newly supplied chunk at its start time t.
++        active = [(start, data) for start, data in self._chunks
++                  if start <= t < start + self.K]
++        if validated is not None:
++            active.append((t, validated))
++        # Active chunks are ordered by start time (insertion order).
++        active.sort(key=lambda item: item[0])
++
++        if not active:
++            action = None
++        else:
++            rows = np.stack([data[t - start] for start, data in active], axis=0)
++            if self.m == 0:
++                action = rows.mean(axis=0)
++            else:
++                indices = np.arange(len(active), dtype=float)
++                weights = np.exp(-self.m * indices)
++                weighted_sum = np.sum(rows * weights[:, None], axis=0)
++                action = weighted_sum / np.sum(weights)
++            action = np.array(action, dtype=float, copy=True)
++
++        # Commit state only after validation and fusion succeed.  The clock
++        # advances on every successful step, including steps with no coverage.
++        self._chunks = active
++        self.t = t + 1
++        return action
