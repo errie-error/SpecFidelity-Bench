@@ -5,7 +5,14 @@ import warnings
 from pathlib import Path
 import sys
 
-import pytest
+try:
+    import pytest
+except ImportError:  # Host runners without pytest only read marker constants.
+    pytest = None
+
+
+def _hookimpl(**kwargs):
+    return pytest.hookimpl(**kwargs) if pytest is not None else (lambda fn: fn)
 
 
 LABELS = {"retrieval", "core_logic", "plan_contract", "regression"}
@@ -66,7 +73,7 @@ class Probe:
             if hidden and (self.strict or checkpoints):
                 self.items[item.nodeid]["checkpoint"] = checkpoints[0] if len(checkpoints) == 1 else None
 
-    @pytest.hookimpl(hookwrapper=True, tryfirst=True)
+    @_hookimpl(hookwrapper=True, tryfirst=True)
     def pytest_runtest_call(self, item):
         if not self.strict or not self.items[item.nodeid]["hidden"]:
             yield
@@ -81,7 +88,7 @@ class Probe:
                for w in caught):
             self.warning_violations.append(item.nodeid)
 
-    @pytest.hookimpl(hookwrapper=True)
+    @_hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(self, item, call):
         report = (yield).get_result()
         if call.when != "call":
