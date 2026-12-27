@@ -30,13 +30,15 @@ def execute(workspace, *, script=None, shell=None, hidden=None, timeout=30, seed
     env = dict(PATH="/opt/py/bin:/usr/bin", PYTHONPATH="/deps", HOME="/tmp",
                PYTHONHASHSEED=str(seed), PYTHONDONTWRITEBYTECODE="1",
                PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="-p no:cacheprovider",
+               OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+               NUMEXPR_NUM_THREADS="1", CUDA_VISIBLE_DEVICES="",
                LANG="C.UTF-8", TZ="UTC", PYTHONHOME="/opt/py")
     for k, v in env.items():
         cmd += ["--setenv", k, v]
     if hidden:
         cmd += ["--ro-bind", str(Path(__file__).with_name("pytest_probe.py").resolve()), "/probe.py",
                 "--ro-bind", str(hidden), "/work/eval"]
-    cmd += ["--", "/usr/bin/prlimit", "--as=1073741824", "--cpu=25", "--fsize=2097152",
+    cmd += ["--", "/usr/bin/prlimit", "--as=2147483648", "--cpu=25", "--fsize=2097152",
             "--nofile=256", "--core=0", "--", "/opt/py/bin/python"]
     with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as log:
         report = Path(tmp) / "probe.json"

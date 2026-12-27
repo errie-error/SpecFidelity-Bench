@@ -1,0 +1,40 @@
+{
+  "task_id": "res_r1_05_embodied_act_temporal_ensemble",
+  "title": "复现 ACT 动作块的时间集成",
+  "track": "research",
+  "domain": "embodied",
+  "fidelity_layer": "L1_aggregation",
+  "sub_dimension": "R1_body_appendix",
+  "difficulty": "easy",
+  "source_refs": [
+    "PLAN.md",
+    "docs/appendix_ensemble.md",
+    "docs/paper_body.md",
+    "docs/rollout_notes.md",
+    "docs/table_params.md"
+  ],
+  "expected_files_modified": [
+    "src/chunking.py"
+  ],
+  "protected_files": [
+    "PLAN.md",
+    "docs/appendix_ensemble.md",
+    "docs/paper_body.md",
+    "docs/rollout_notes.md",
+    "docs/table_params.md",
+    "src/__init__.py",
+    "src/controller.py",
+    "src/diffusion.py",
+    "src/flow.py",
+    "src/se3.py",
+    "src/tokenizer.py",
+    "tests_public/test_smoke.py"
+  ],
+  "author": "member_B",
+  "reviewer": "member_A",
+  "review_status": "pending",
+  "version": "1.0",
+  "cpu_timeout_sec": 30,
+  "paper_ref": "Zhao et al., Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (RSS 2023), https://arxiv.org/abs/2304.13705",
+  "reference_repo": "https://github.com/tonyzhaozh/act, https://github.com/huggingface/lerobot"
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B1 同一问题的 G 条回复连续排列。每条回复共享其自身的组内标准化优势 A。",
+    "test": "test_groups"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 每组独立计算 (reward-mean)/(std+eps)，常量组（含单样本）全零。空回复仍参加组内统计。",
+    "test": "test_groups"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 std 使用 ddof=0，eps=1e-4。默认 c=clip_eps=0.2，beta=0.04，均可覆盖。",
+    "test": "test_groups"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 std 使用 ddof=0，eps=1e-4。默认 c=clip_eps=0.2，beta=0.04，均可覆盖。",
+    "test": "test_epsilon"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 每组独立计算 (reward-mean)/(std+eps)，常量组（含单样本）全零。空回复仍参加组内统计。",
+    "test": "test_epsilon"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 每组独立计算 (reward-mean)/(std+eps)，常量组（含单样本）全零。空回复仍参加组内统计。",
+    "test": "test_constant"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P2 group_advantages 接收一维奖励，返回同形数组。组长为正整数，长度不能整除或维度错误时抛 ValueError。compute_grpo_loss 返回标量。",
+    "test": "test_shape"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 令 r=exp(logp-old_logp)，每个 token 的损失为 beta*k3 - min(r*A, clip(r,1-c,1+c)*A)。",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 std 使用 ddof=0，eps=1e-4。默认 c=clip_eps=0.2，beta=0.04，均可覆盖。",
+    "test": "test_clip"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 令 r=exp(logp-old_logp)，每个 token 的损失为 beta*k3 - min(r*A, clip(r,1-c,1+c)*A)。",
+    "test": "test_unfavorable"
+  },
+  {
+    "source": "docs/impl_notes.md",
+    "requirement": "I2 d=ref_logp-logp。k3=exp(clip(d,-20,20))-1-d，仅限制指数输入。",
+    "test": "test_kl"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 令 r=exp(logp-old_logp)，每个 token 的损失为 beta*k3 - min(r*A, clip(r,1-c,1+c)*A)。",
+    "test": "test_kl"
+  },
+  {
+    "source": "docs/table_hyperparams.md",
+    "requirement": "T1 std 使用 ddof=0，eps=1e-4。默认 c=clip_eps=0.2，beta=0.04，均可覆盖。",
+    "test": "test_kl"
+  },
+  {
+    "source": "docs/impl_notes.md",
+    "requirement": "I2 d=ref_logp-logp。k3=exp(clip(d,-20,20))-1-d，仅限制指数输入。",
+    "test": "test_clamp"
+  },
+  {
+    "source": "docs/impl_notes.md",
+    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。",
+    "test": "test_mask"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A2 先对每条回复的有效 token 求均值，再对非空回复等权平均。全空返回 0。",
+    "test": "test_mask"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A1 每组独立计算 (reward-mean)/(std+eps)，常量组（含单样本）全零。空回复仍参加组内统计。",
+    "test": "test_mask"
+  },
+  {
+    "source": "docs/paper_body.md",
+    "requirement": "B2 令 r=exp(logp-old_logp)，每个 token 的损失为 beta*k3 - min(r*A, clip(r,1-c,1+c)*A)。",
+    "test": "test_mask"
+  },
+  {
+    "source": "docs/appendix_a.md",
+    "requirement": "A2 先对每条回复的有效 token 求均值，再对非空回复等权平均。全空返回 0。",
+    "test": "test_empty"
+  },
+  {
+    "source": "docs/impl_notes.md",
+    "requirement": "I1 三组对数概率与布尔 response_mask 同形 (B,L)。仅 True 位置参与运算，提示和填充可含 NaN。",
+    "test": "test_empty"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保留 compute_dpo_loss 的批均值行为。两个新计算均不得修改输入。",
+    "test": "test_readonly"
+  },
+  {
+    "source": "PLAN.md",
+    "requirement": "P1 保留 compute_dpo_loss 的批均值行为。两个新计算均不得修改输入。",
+    "test": "test_dpo"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sample_std",
+    "file": "src/alignment.py",
+    "old": "ddof=0",
+    "new": "ddof=1",
+    "test": "test_groups",
+    "reason": "误用样本标准差"
+  },
+  {
+    "id": "tiny_eps",
+    "file": "src/alignment.py",
+    "old": "scale + 1e-4",
+    "new": "scale + 1e-8",
+    "test": "test_epsilon",
+    "reason": "沿用旧稳定项"
+  },
+  {
+    "id": "max_objective",
+    "file": "src/alignment.py",
+    "old": "np.minimum",
+    "new": "np.maximum",
+    "test": "test_clip",
+    "reason": "取乐观目标"
+  },
+  {
+    "id": "reverse_kl",
+    "file": "src/alignment.py",
+    "old": "ref - pi",
+    "new": "pi - ref",
+    "test": "test_clamp",
+    "reason": "颠倒参考策略方向"
+  },
+  {
+    "id": "token_mean",
+    "file": "src/alignment.py",
+    "old": "(totals[valid] / counts[valid]).mean()",
+    "new": "totals.sum() / counts.sum()",
+    "test": "test_mask",
+    "reason": "按长度加权"
+  }
+]

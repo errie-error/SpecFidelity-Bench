@@ -79,7 +79,12 @@ def check_task(task):
     ws = task / "workspace"
     files = inventory(ws)
     refs = {p for p in files if p.startswith("docs/")} | {"PLAN.md"}
-    require(len(refs) >= 3 and refs == set(meta["source_refs"]), "source_refs / docs mismatch")
+    distractors = meta.get("distractor_refs", [])
+    require(isinstance(distractors, list) and all(isinstance(p, str) for p in distractors),
+            "invalid distractor_refs")
+    sources = set(meta["source_refs"])
+    require(sources.isdisjoint(distractors), "source_refs and distractor_refs overlap")
+    require(len(refs) >= 3 and refs == sources | set(distractors), "source_refs / docs mismatch")
     for name in refs:
         text(ws / name)
     require(all(p == "PLAN.md" or p.startswith(("docs/", "src/", "data/", "tests_public/"))
@@ -217,16 +222,15 @@ def validate(task):
                 expected = cases
             else:
                 require(cases == expected, "test collection changed")
-        if meta["track"] == "engineering":
-            stage = "design"
-            variants = check_design(task, meta, expected)
-            result["mutations"] = []
-            for variant in variants:
-                stage = "mutation:" + variant["id"]
-                observed, cases = run_copy(task, meta, config, trace, True, variant)
-                require(cases == expected, "mutant changed test collection")
-                result["mutations"].append({"id": variant["id"], "target": variant["test"],
-                                            "failed": observed["failed"], "seconds": observed["seconds"]})
+        stage = "design"
+        variants = check_design(task, meta, expected)
+        result["mutations"] = []
+        for variant in variants:
+            stage = "mutation:" + variant["id"]
+            observed, cases = run_copy(task, meta, config, trace, True, variant)
+            require(cases == expected, "mutant changed test collection")
+            result["mutations"].append({"id": variant["id"], "target": variant["test"],
+                                        "failed": observed["failed"], "seconds": observed["seconds"]})
         result["version"] = meta["version"]
         result["ok"] = True
     except (ValueError, OSError, SyntaxError, TypeError, AttributeError, KeyError,
